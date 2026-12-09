@@ -84,6 +84,16 @@ Seluruh implementasi di masa depan wajib mematuhi kaidah berikut:
    - Auditor Agent wajib mengaudit log trade setiap clone turnamen.
    - Clone yang menghasilkan trade dengan kondisi $\text{entry} \le \text{sl}$ (BUY) atau $\text{entry} \ge \text{sl}$ (SELL) otomatis **DISQUALIFIED (DQ)** dengan alasan `MATH_ANOMALY: Inverted Stop Loss`.
 
+5. **Protokol Wajib Riset *Kage Bunshin* (Anti-Ambiguitas & Anti-Lot Bias)**:
+   - Setiap slot uji *Kage Bunshin* **DILARANG** dijalankan sebelum memiliki 4 elemen tertulis:
+     1. **Hipotesis Spesifik**: Apa perilaku yang diuji dan alasan risetnya.
+     2. **1 Primary Objective (Penentu Pemenang Tunggal)**: Satu metrik utama penentu pemenang (metrik lain hanya sebagai pengawal, bukan penentu ambigu).
+     3. **Hard Guardrails**: Batas minimal jumlah sampel/trade, wajib mengalahkan **Placebo Kotak Acak** (untuk fisika zona), batas `Max Drawdown`, dan minimum `Profit Factor`.
+     4. **Stability & Simplicity Rule**: Pemenang harus konsisten lintas sub-periode In-Sample; jika selisih tipis/tidak signifikan, wajib pilih varian yang lebih sederhana (*Occam's Razor*).
+   - **Aturan Anti-Lot Bias**:
+     - **Uji Fisika Zona / Sinyal**: Murni mengukur reaksi harga — **TANPA lot, TANPA layer, TANPA TP/PF**.
+     - **Uji Trade / Eksekusi**: Wajib menggunakan **`Fixed-Risk 1R` Non-Compounding** (ditambah biaya spread + komisi + slippage nyata). **Dilarang** memakai lot compounding / `% Equity` selama riset Kage Bunshin agar ukuran kotak atau urutan trade tidak memalsukan kurva.
+
 ---
 
 ### 4. Checklist Verifikasi Anti-Regresi
