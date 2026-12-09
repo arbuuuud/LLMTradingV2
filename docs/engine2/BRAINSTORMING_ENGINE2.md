@@ -2,6 +2,7 @@
 
 **Branch**: `docs/engine2-pac-brainstorming`  
 **Target Plan**: `docs/engine2/PLAN_ENGINE2.md`  
+**Review Pra-Stage 1**: `docs/engine2/REVIEW_ENGINE2.md` (`R1–R16` `LOCKED`)  
 **Aturan Main**:
 1. **Zero Assumptions**: Tidak ada angka atau aturan implisit yang dikunci tanpa konfirmasi user atau bukti empiris data historis.
 2. **Diskusi 1-per-1**: Setiap topik dibahas secara skeptis dan tuntas satu demi satu. Setelah solusi terkonfirmasi, langsung dipromosikan ke `docs/engine2/PLAN_ENGINE2.md`.
@@ -141,4 +142,4 @@ Poin faktual yang tercatat langsung dari praktik live trading & edukasi PAC/iSca
    - Uji definisi penghalang (`O1` Semua Virgin vs `O2` Swing Penjemputan Terbaru vs Tanpa Filter) $\times$ `P0..P4` (*Ignore*, *Close All*, *Adaptive Partial + BEP*, *Adaptive Partial Tanpa BEP*, *Reaction-Confirmed*), diukur dari `Profit Factor`, `Net Expectancy (R)`, `Payoff Ratio`, `Opposing Rejection Rate`, dan `Premature BEP Sweep Rate`.
 3. **Kage Bunshin `K6-NAR` (`[NARUTO]` & Clean Path TP)**:
    - Target `TP-50`, `TP-75`, `TP-50 + Runner`; Trailing `T-Pivot`, `T-Control`, `T-ATR`, `T-None`; Reversal Guardian `N1 (Pure PAC)` vs `N2 (Candle Reversal)`; serta `K6-TOUCH-TP` (`Touch #3+` TP lebih konservatif).
-4. **Protokol 2-Lapis**: Entry Topik #5 diuji pada **3 Benchmark TP tetap**, lalu Top Entry $\times$ Top TP masuk **Final Matrix Walk-Forward (`2016–2021` vs `2022–2026`)**.
+4. **Protokol 2-Lapis**: Entry Topik #5 diuji pada **3 Benchmark TP tetap**, lalu Top Entry $\times$ Top TP masuk **Final Matrix Walk-Forward** (`M1 2020–2025` + fraktal `M5 2016–2024` & `M30 2016–2019` In-Sample vs `M1 2026` Out-of-Sample Disegel — disempurnakan melalui `REVIEW_ENGINE2.md` `R1–R16`).
