@@ -261,7 +261,7 @@ class Engine2Config(BaseModel):
     layer_shift_rule: LayerShiftRule = LayerShiftRule.K4_D1_ADAPTIVE
     require_2_plus_2: bool = False  # Q1 (1+1) vs Q2 (2+2)
     enable_closely: bool = True
-    closely_fibo_rule: CloselyFiboRule = CloselyFiboRule.K4_F0_OFF
+    closely_fibo_rule: CloselyFiboRule = CloselyFiboRule.K4_F38_382
 
     # Q5: TradingArea, Entry, Virgin & Cut Loss
     entry_mode: EntryMode = EntryMode.E1_GRID

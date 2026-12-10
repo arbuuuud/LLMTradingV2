@@ -711,9 +711,10 @@ class InstitutionalDashboardHandler(BaseHTTPRequestHandler):
             entry_mode = qs.get("entry_mode", ["E1_GRID"])[0]
             reset_rule = qs.get("reset_rule", ["R1"])[0]
             opp_action = qs.get("opp_action", ["P2_PARTIAL_BEP"])[0]
+            closely_rule = qs.get("closely", ["K4_F38_382"])[0]
             refresh = qs.get("refresh", ["0"])[0] == "1"
 
-            cache_key = (tf, target_date, bars, entry_mode, reset_rule, opp_action)
+            cache_key = (tf, target_date, bars, entry_mode, reset_rule, opp_action, closely_rule)
             try:
                 if refresh or cache_key not in _ENGINE2_REPLAY_CACHE:
                     from src.engine2.visual_replay import build_engine2_replay_payload
@@ -724,6 +725,7 @@ class InstitutionalDashboardHandler(BaseHTTPRequestHandler):
                         entry_mode=entry_mode,
                         reset_rule=reset_rule,
                         opp_action=opp_action,
+                        closely_rule=closely_rule,
                     )
                     _ENGINE2_REPLAY_CACHE[cache_key] = payload
                 self._set_json_headers(200)

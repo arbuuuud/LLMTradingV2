@@ -6,6 +6,7 @@ import pytest
 
 from src.engine2.models import (
     Candle,
+    CloselyFiboRule,
     ControlStatus,
     ControlType,
     ControlZone,
@@ -199,3 +200,38 @@ def test_k4_e_fibo_discount_premium_and_k4_b_age_minutes() -> None:
     f0, f1, _, _ = creg.select_layers(2622.0, 2.0, None, None, 0, 0, cfg)
     assert f0 is not None and f0.control_id == 1
     assert f1 is None
+
+
+def test_closely_fibo_distance_and_intervening_control_guard() -> None:
+    """Verify Closely measures (prior_pivot vs distal)/span and never hijacks across an active control."""
+    preg = PivotRegistry()
+    # Swing span = 2620.0 - 2600.0 = 20.0
+    preg.add_pivots([
+        Pivot(1, "LOW", 5, 7, 2600.0, 2601.0, 2600.5, 2602.0, 2600.0, "A", "A_STRICT", 2.0),
+        Pivot(2, "HIGH", 10, 12, 2620.0, 2619.0, 2619.5, 2620.0, 2618.0, "A", "A_STRICT", 2.0),
+    ])
+
+    # Case 1: DBD distal=2618.0 is close to swing high 2620.0 -> depth = (2620 - 2618) / 20 = 0.10 <= 0.236
+    cfg_20 = Engine2Config(enable_closely=True, closely_fibo_rule=CloselyFiboRule.K4_F20_236)
+    creg = ControlRegistry()
+    c_near = ControlZone(
+        control_id=1, control_type=ControlType.DBD, birth_bar=15, birth_minute=15,
+        leg_in_bar=12, base_start_bar=13, base_end_bar=14, leg_out_bar=15,
+        proximal=2616.5, distal=2618.0, base_width=1.5, atr_birth=2.0, point=2618.0,
+    )
+    creg.add_control(c_near, preg, cfg_20)
+    assert c_near.closely_fibo_depth == pytest.approx(0.10)
+    assert c_near.has_extreme_swing_close is True
+    assert c_near.point == 2620.0
+
+    # Case 2: Second DBD below c_near (distal=2614.0) is blocked BOTH by depth 0.30 > 0.236
+    # AND by intervening c_near (2614.0 < 2618.0 < 2620.0) even under K4_F0_OFF!
+    c_far = ControlZone(
+        control_id=2, control_type=ControlType.DBD, birth_bar=17, birth_minute=17,
+        leg_in_bar=15, base_start_bar=16, base_end_bar=16, leg_out_bar=17,
+        proximal=2612.5, distal=2614.0, base_width=1.5, atr_birth=2.0, point=2614.0,
+    )
+    creg.add_control(c_far, preg, Engine2Config(enable_closely=True, closely_fibo_rule=CloselyFiboRule.K4_F0_OFF))
+    assert c_far.has_extreme_swing_close is False
+    assert c_far.point == 2614.0
+

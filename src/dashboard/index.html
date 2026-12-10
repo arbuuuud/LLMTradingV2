@@ -427,6 +427,17 @@
               <option value="R3">Reset: R3 (1x ATR)</option>
               <option value="R4">Reset: R4 (Pivot)</option>
             </select>
+            <select id="e2-ctrl-closely" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" title="Closely Rule (K4-F)">
+              <option value="K4_F38_382" selected>Closely: <=0.382</option>
+              <option value="K4_F20_236">Closely: <=0.236</option>
+              <option value="K4_F0_OFF">Closely: Unbounded</option>
+              <option value="OFF">Closely: OFF</option>
+            </select>
+            <select id="e2-ctrl-zoom" onchange="drawEngine2Chart()" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" title="Viewport Bars">
+              <option value="60">View: 60 bars</option>
+              <option value="100" selected>View: 100 bars</option>
+              <option value="150">View: 150 bars</option>
+            </select>
             <button onclick="loadEngine2Replay(true)" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-semibold transition flex items-center gap-1.5">
               <i class="fa-solid fa-play"></i> Load Replay
             </button>
@@ -447,6 +458,7 @@
           <div class="flex flex-wrap items-center gap-4 text-[11px] font-mono text-slate-300">
             <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="e2-ov-pivots" type="checkbox" checked onchange="drawEngine2Chart()" class="accent-amber-500"> Pivots (c_ext)</label>
             <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="e2-ov-controls" type="checkbox" checked onchange="drawEngine2Chart()" class="accent-amber-500"> Control Zones (RBR/DBD)</label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="e2-ov-expired" type="checkbox" onchange="drawEngine2Chart()" class="accent-slate-400"> Show Expired History</label>
             <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="e2-ov-area" type="checkbox" checked onchange="drawEngine2Chart()" class="accent-amber-500"> TradingArea (0-25% / 75-100% / CL / HSL)</label>
             <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="e2-ov-trades" type="checkbox" checked onchange="drawEngine2Chart()" class="accent-amber-500"> Orders &amp; Trades</label>
           </div>
@@ -2622,11 +2634,12 @@
       const targetDate = document.getElementById('e2-ctrl-date')?.value || '2024-01-15';
       const entryMode = document.getElementById('e2-ctrl-entry')?.value || 'E1_GRID';
       const resetRule = document.getElementById('e2-ctrl-reset')?.value || 'R1';
+      const closelyRule = document.getElementById('e2-ctrl-closely')?.value || 'K4_F38_382';
       const titleEl = document.getElementById('e2-chart-title');
       if (titleEl) titleEl.innerText = `Memuat Replay XAUUSD ${tf} (${targetDate})...`;
 
       try {
-        const url = `/api/engine2/replay?tf=${encodeURIComponent(tf)}&date=${encodeURIComponent(targetDate)}&bars=150&entry_mode=${encodeURIComponent(entryMode)}&reset_rule=${encodeURIComponent(resetRule)}&refresh=${forceRefresh ? '1' : '0'}`;
+        const url = `/api/engine2/replay?tf=${encodeURIComponent(tf)}&date=${encodeURIComponent(targetDate)}&bars=150&entry_mode=${encodeURIComponent(entryMode)}&reset_rule=${encodeURIComponent(resetRule)}&closely=${encodeURIComponent(closelyRule)}&refresh=${forceRefresh ? '1' : '0'}`;
         const res = await fetch(url);
         const data = await res.json();
         if (data.error) {
@@ -2649,7 +2662,7 @@
         nrEl.className = nr >= 0 ? 'text-emerald-400' : 'text-rose-400';
         document.getElementById('e2-sum-exp1r').innerText = `${Number(sum.expectancy_per_1r_deployed || 0).toFixed(3)}R`;
         document.getElementById('e2-sum-counts').innerText = `${sum.pivots_count || 0} / ${sum.controls_count || 0} (${sum.proven_count || 0}P)`;
-        if (titleEl) titleEl.innerText = `XAUUSD ${data.timeframe} | ${data.target_date} | ${data.entry_mode} + ${data.reset_rule} (Causal Replay)`;
+        if (titleEl) titleEl.innerText = `XAUUSD ${data.timeframe} | ${data.target_date} | ${data.entry_mode} + ${data.reset_rule} + ${data.closely_rule || 'K4_F38'} (Causal Replay)`;
         setEngine2Frame(e2CurrentFrameIdx);
       } catch (err) {
         console.error('Engine 2 replay error:', err);
@@ -2686,27 +2699,31 @@
       const frame = e2ReplayData.frames[e2CurrentFrameIdx];
       const curBarIdx = frame.bar_index;
       const allBars = e2ReplayData.bars || [];
-      const visibleBars = allBars.filter(b => b.bar_index >= (e2ReplayData.display_offset || 0) && b.bar_index <= curBarIdx);
+      const dispStart = e2ReplayData.display_offset || 0;
+      const zoomBars = Number(document.getElementById('e2-ctrl-zoom')?.value || 100);
+      const minBarIdx = Math.max(dispStart, curBarIdx - zoomBars + 1);
+      const visibleBars = allBars.filter(b => b.bar_index >= minBarIdx && b.bar_index <= curBarIdx);
       if (visibleBars.length === 0) return;
 
       const curBar = visibleBars[visibleBars.length - 1];
+      const curDt = new Date(curBar.time * 1000).toISOString().slice(11, 16);
       const ohlcEl = document.getElementById('e2-bar-ohlc');
-      if (ohlcEl) ohlcEl.innerText = `O:${curBar.open} H:${curBar.high} L:${curBar.low} C:${curBar.close} | Spr:${curBar.spread} ATR:${curBar.atr14}`;
+      if (ohlcEl) ohlcEl.innerText = `${curDt} UTC | O:${curBar.open} H:${curBar.high} L:${curBar.low} C:${curBar.close} | Spr:${curBar.spread} ATR:${curBar.atr14}`;
 
-      const minBarIdx = visibleBars[0].bar_index;
-      const maxBarIdx = Math.max(curBarIdx, minBarIdx + 30);
+      const maxBarIdx = Math.max(curBarIdx, minBarIdx + Math.min(visibleBars.length + 4, 24));
       let pMin = Math.min(...visibleBars.map(b => b.low));
       let pMax = Math.max(...visibleBars.map(b => b.high));
       const ta = frame.trading_area;
       if (ta && ta.is_valid && document.getElementById('e2-ov-area')?.checked) {
-        pMin = Math.min(pMin, ta.hard_sl_buy, ta.cl_buy);
-        pMax = Math.max(pMax, ta.hard_sl_sell, ta.cl_sell);
+        pMin = Math.min(pMin, ta.cl_buy);
+        pMax = Math.max(pMax, ta.cl_sell);
       }
-      const pad = Math.max(0.5, (pMax - pMin) * 0.08);
+      const rawSpan = Math.max(0.5, pMax - pMin);
+      const pad = Math.max(0.35, rawSpan * 0.10);
       pMin -= pad; pMax += pad;
       const pSpan = Math.max(0.01, pMax - pMin);
 
-      const padL = 12, padR = 62, padT = 16, padB = 22;
+      const padL = 12, padR = 64, padT = 16, padB = 26;
       const plotW = W - padL - padR, plotH = H - padT - padB;
       const totalCols = Math.max(1, maxBarIdx - minBarIdx + 1);
       const colW = plotW / totalCols;
@@ -2725,55 +2742,81 @@
         ctx.fillText(px.toFixed(2), W - padR + 5, y + 3);
       }
 
+      // X-Axis UTC Time Ticks
+      const tickStep = Math.max(1, Math.floor(visibleBars.length / 6));
+      for (let i = 0; i < visibleBars.length; i += tickStep) {
+        const b = visibleBars[i];
+        const x = xOf(b.bar_index);
+        const hm = new Date(b.time * 1000).toISOString().slice(11, 16);
+        ctx.strokeStyle = 'rgba(51,65,85,0.28)';
+        ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, H - padB); ctx.stroke();
+        ctx.fillStyle = '#64748b';
+        ctx.fillText(hm, Math.max(padL, x - 14), H - 8);
+      }
+
       // TradingArea Overlay
       if (ta && ta.is_valid && document.getElementById('e2-ov-area')?.checked) {
-        // Buy 0-25%
         const yBTop = yOf(ta.buy_top_25), yBBot = yOf(ta.floor_point);
         ctx.fillStyle = 'rgba(16,185,129,0.10)';
         ctx.fillRect(padL, yBTop, plotW, Math.max(2, yBBot - yBTop));
-        // Sell 75-100%
         const ySTop = yOf(ta.roof_point), ySBot = yOf(ta.sell_bot_75);
         ctx.fillStyle = 'rgba(244,63,94,0.10)';
         ctx.fillRect(padL, ySTop, plotW, Math.max(2, ySBot - ySTop));
-        // Mid 50%
         ctx.setLineDash([4, 4]);
         ctx.strokeStyle = 'rgba(148,163,184,0.5)';
         ctx.beginPath(); ctx.moveTo(padL, yOf(ta.mid_50)); ctx.lineTo(W - padR, yOf(ta.mid_50)); ctx.stroke();
-        // CL lines
         ctx.strokeStyle = '#f59e0b';
         ctx.beginPath(); ctx.moveTo(padL, yOf(ta.cl_buy)); ctx.lineTo(W - padR, yOf(ta.cl_buy)); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(padL, yOf(ta.cl_sell)); ctx.lineTo(W - padR, yOf(ta.cl_sell)); ctx.stroke();
-        // Hard SL lines
         ctx.setLineDash([2, 3]);
         ctx.strokeStyle = '#ef4444';
-        ctx.beginPath(); ctx.moveTo(padL, yOf(ta.hard_sl_buy)); ctx.lineTo(W - padR, yOf(ta.hard_sl_buy)); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(padL, yOf(ta.hard_sl_sell)); ctx.lineTo(W - padR, yOf(ta.hard_sl_sell)); ctx.stroke();
+        if (ta.hard_sl_buy >= pMin && ta.hard_sl_buy <= pMax) {
+          ctx.beginPath(); ctx.moveTo(padL, yOf(ta.hard_sl_buy)); ctx.lineTo(W - padR, yOf(ta.hard_sl_buy)); ctx.stroke();
+        }
+        if (ta.hard_sl_sell >= pMin && ta.hard_sl_sell <= pMax) {
+          ctx.beginPath(); ctx.moveTo(padL, yOf(ta.hard_sl_sell)); ctx.lineTo(W - padR, yOf(ta.hard_sl_sell)); ctx.stroke();
+        }
         ctx.setLineDash([]);
       }
 
       // Control Zones Overlay
+      const showExpired = Boolean(document.getElementById('e2-ov-expired')?.checked);
       if (document.getElementById('e2-ov-controls')?.checked) {
         (frame.controls || []).forEach(c => {
+          const isExp = c.status === 'EXPIRED';
+          if (isExp && !showExpired) return;
+          const endBar = isExp && c.expired_bar !== null ? Math.min(curBarIdx, c.expired_bar) : curBarIdx;
+          if (endBar < minBarIdx) return;
           const x1 = xOf(Math.max(minBarIdx, c.base_start_bar));
-          const x2 = xOf(curBarIdx);
+          const x2 = xOf(endBar);
           const yTop = yOf(Math.max(c.proximal, c.distal));
           const yBot = yOf(Math.min(c.proximal, c.distal));
           const isRbr = c.control_type === 'RBR';
           const isProven = c.status === 'PROVEN';
-          const isExp = c.status === 'EXPIRED';
           ctx.fillStyle = isExp ? 'rgba(100,116,139,0.08)' : (isRbr ? 'rgba(16,185,129,0.16)' : 'rgba(244,63,94,0.16)');
           ctx.fillRect(x1, yTop, Math.max(6, x2 - x1), Math.max(2, yBot - yTop));
           ctx.strokeStyle = isExp ? '#64748b' : (isRbr ? '#10b981' : '#f43f5e');
           ctx.setLineDash(isProven ? [] : [4, 3]);
           ctx.strokeRect(x1, yTop, Math.max(6, x2 - x1), Math.max(2, yBot - yTop));
           ctx.setLineDash([]);
+
+          // Draw Closely point extension if active
+          if (!isExp && c.has_extreme_swing_close && Math.abs(c.point - c.distal) > 1e-6) {
+            const yPt = yOf(c.point);
+            const yDist = yOf(c.distal);
+            ctx.setLineDash([2, 2]);
+            ctx.strokeStyle = '#fbbf24';
+            ctx.beginPath(); ctx.moveTo(x1, yDist); ctx.lineTo(x1, yPt); ctx.lineTo(x2, yPt); ctx.stroke();
+            ctx.setLineDash([]);
+          }
+
           ctx.fillStyle = isExp ? '#94a3b8' : (isRbr ? '#6ee7b7' : '#fda4af');
           ctx.fillText(`#${c.control_id} ${c.status[0]} T${c.physical_touch}${c.has_extreme_swing_close ? ' CLY' : ''}`, x1 + 3, yTop + 10);
         });
       }
 
-      // Candlesticks
-      const bodyW = Math.max(2, Math.min(10, colW * 0.65));
+      // Candlesticks (proportional width, crisp gaps)
+      const bodyW = Math.max(3, Math.min(18, colW * 0.78));
       visibleBars.forEach(b => {
         const x = xOf(b.bar_index);
         const bull = b.close >= b.open;

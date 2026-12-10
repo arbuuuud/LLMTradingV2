@@ -159,20 +159,36 @@ class ControlRegistry:
                 ctrl.control_type, ctrl.leg_in_bar, ctrl.distal
             )
             if prior_pivot is not None:
-                c_fibo_ok = True
-                if pair is not None and cfg.closely_fibo_rule != CloselyFiboRule.K4_F0_OFF:
+                # Prevent hijacking a swing across another active same-type control
+                blocked_by_intervening = False
+                for existing in self.active_controls.values():
+                    if existing.control_type != ctrl.control_type:
+                        continue
+                    if ctrl.control_type == ControlType.RBR:
+                        if prior_pivot.price < existing.distal < ctrl.distal:
+                            blocked_by_intervening = True
+                            break
+                    else:
+                        if ctrl.distal < existing.distal < prior_pivot.price:
+                            blocked_by_intervening = True
+                            break
+
+                c_fibo_ok = not blocked_by_intervening
+                if c_fibo_ok and pair is not None and cfg.closely_fibo_rule != CloselyFiboRule.K4_F0_OFF:
                     s_low, s_high = pair
                     span = s_high.price - s_low.price
                     if span > 0.0:
                         if ctrl.control_type == ControlType.RBR:
-                            c_depth = (prior_pivot.price - s_low.price) / span
+                            c_depth = (ctrl.distal - prior_pivot.price) / span
                         else:
-                            c_depth = (s_high.price - prior_pivot.price) / span
+                            c_depth = (prior_pivot.price - ctrl.distal) / span
                         ctrl.closely_fibo_depth = c_depth
-                        c_fibo_ok = passes_closely_fibo(c_depth, cfg.closely_fibo_rule)
+                        c_fibo_ok = c_depth >= 0.0 and passes_closely_fibo(
+                            c_depth, cfg.closely_fibo_rule
+                        )
                     else:
                         c_fibo_ok = False
-                elif cfg.closely_fibo_rule != CloselyFiboRule.K4_F0_OFF:
+                elif c_fibo_ok and cfg.closely_fibo_rule != CloselyFiboRule.K4_F0_OFF:
                     c_fibo_ok = False
 
                 if c_fibo_ok:

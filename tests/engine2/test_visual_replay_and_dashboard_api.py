@@ -45,6 +45,15 @@ def test_replay_runs_on_real_parquet_2019_and_2024_m1_m5() -> None:
     )
     assert res_m5["timeframe"] == "M5"
     assert len(res_m5["frames"]) >= 80
+
+    # M3 sequential roof expiry regression: lower #41 must expire BEFORE upper #40
+    res_m3 = build_engine2_replay_payload(
+        target_date="2024-01-15", timeframe="M3", display_bars=150, warmup_bars=1440
+    )
+    ctrls_m3 = {c["control_id"]: c for c in res_m3["frames"][-1]["controls"]}
+    assert ctrls_m3[41]["status"] == "EXPIRED" and ctrls_m3[40]["status"] == "EXPIRED"
+    assert ctrls_m3[41]["expired_bar"] < ctrls_m3[40]["expired_bar"]
+
     # Verify causal alignment: no frame references bar_index < 0
     for fr in res_m5["frames"]:
         assert fr["bar_index"] >= 0
@@ -131,9 +140,10 @@ def test_dashboard_multi_engine_isolation_and_r31_accounts_api(
         assert "OOS_SEAL_VIOLATION" in err_oos["error"]
 
         if DEFAULT_PARQUET_PATH.exists():
-            st_rep, rep = _http_json(f"{base}/api/engine2/replay?tf=M1&date=2024-01-15&bars=80")
+            st_rep, rep = _http_json(f"{base}/api/engine2/replay?tf=M3&date=2024-01-15&bars=80&closely=K4_F38_382")
             assert st_rep == 200
             assert rep["engine_id"] == "engine2_pac"
+            assert rep["closely_rule"] == "K4_F38_382"
             assert len(rep["frames"]) >= 80
 
         # 3. R31 independent engine_2_active & engine_2_timeframes

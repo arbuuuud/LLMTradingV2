@@ -16,6 +16,7 @@ from src.engine2.detectors import detect_control_at_bar, detect_pivots_at_bar
 from src.engine2.indicators import build_candles_from_polars, resample_m1_to_tf
 from src.engine2.models import (
     Candle,
+    CloselyFiboRule,
     ControlStatus,
     ControlZone,
     Direction,
@@ -170,15 +171,24 @@ def build_engine2_replay_payload(
     entry_mode: str = "E1_GRID",
     reset_rule: str = "R1",
     opp_action: str = "P2_PARTIAL_BEP",
+    closely_rule: str = "K4_F38_382",
     candles_override: Optional[Sequence[Candle]] = None,
     display_offset_override: int = 0,
 ) -> dict[str, Any]:
     """Run causal bar-by-bar simulation and emit frame-by-frame visual sanity payload."""
+    enable_closely = closely_rule != "OFF"
+    closely_enum = (
+        CloselyFiboRule(closely_rule)
+        if enable_closely and closely_rule in {e.value for e in CloselyFiboRule}
+        else CloselyFiboRule.K4_F38_382
+    )
     cfg = Engine2Config(
         timeframe=timeframe.upper(),
         entry_mode=EntryMode(entry_mode),
         reset_rule=ResetRule(reset_rule),
         opp_action_rule=OppActionRule(opp_action),
+        enable_closely=enable_closely,
+        closely_fibo_rule=closely_enum,
     )
 
     if candles_override is not None:
@@ -386,14 +396,14 @@ def build_engine2_replay_payload(
 
         # Capture display frames strictly from display_offset onward
         if t >= display_offset:
-            # Include active controls + recently expired controls overlapping display window
+            # Include active controls + controls that expired inside display window
             visible_controls = [
                 _serialize_zone(c, candles)
                 for c in list(sim.control_registry.active_controls.values())
                 + [
                     ac
                     for ac in sim.control_registry.archived_controls.values()
-                    if ac.expired_bar is not None and ac.expired_bar >= max(0, display_offset - 30)
+                    if ac.expired_bar is not None and ac.expired_bar >= display_offset
                 ]
             ]
             ta = sim.current_area
@@ -486,6 +496,7 @@ def build_engine2_replay_payload(
         "entry_mode": cfg.entry_mode.value,
         "reset_rule": cfg.reset_rule.value,
         "opp_action": cfg.opp_action_rule.value,
+        "closely_rule": "OFF" if not cfg.enable_closely else cfg.closely_fibo_rule.value,
         "display_offset": display_offset,
         "total_bars": len(bars_json),
         "bars": bars_json,
