@@ -33,8 +33,15 @@ def test_replay_runs_on_real_parquet_2019_and_2024_m1_m5() -> None:
     assert len(res_2019["frames"]) >= 80
     assert res_2019["summary"]["pivots_count"] > 0
 
+    res_m1 = build_engine2_replay_payload(
+        target_date="2024-01-15", timeframe="M1", display_bars=150, warmup_bars=1440
+    )
+    assert res_m1["timeframe"] == "M1"
+    assert len(res_m1["frames"]) == 150
+    assert any(fr["trading_area"] is not None and fr["trading_area"]["is_valid"] for fr in res_m1["frames"])
+
     res_m5 = build_engine2_replay_payload(
-        target_date="2024-01-15", timeframe="M5", display_bars=80, warmup_bars=120
+        target_date="2024-01-15", timeframe="M5", display_bars=80, warmup_bars=600
     )
     assert res_m5["timeframe"] == "M5"
     assert len(res_m5["frames"]) >= 80

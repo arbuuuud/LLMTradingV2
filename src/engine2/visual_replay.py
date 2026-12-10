@@ -30,6 +30,7 @@ from src.engine2.simulator import Engine2Simulator
 from src.engine2.trading_area import (
     build_cycle_orders,
     build_trading_area,
+    compute_hard_sl_prices,
     should_cancel_pending_on_layer_change,
 )
 
@@ -108,7 +109,7 @@ def load_replay_candles(
     target_date: str | date,
     timeframe: str = "M1",
     display_bars: int = 160,
-    warmup_bars: int = 180,
+    warmup_bars: int = 1440,
 ) -> tuple[list[Candle], int]:
     """Load warmup + display window candles strictly <= 2025-12-31."""
     if not parquet_path.exists():
@@ -165,7 +166,7 @@ def build_engine2_replay_payload(
     target_date: str | date = "2024-01-15",
     timeframe: str = "M1",
     display_bars: int = 160,
-    warmup_bars: int = 180,
+    warmup_bars: int = 1440,
     entry_mode: str = "E1_GRID",
     reset_rule: str = "R1",
     opp_action: str = "P2_PARTIAL_BEP",
@@ -383,8 +384,8 @@ def build_engine2_replay_payload(
             "atr14": round(candle.atr14, 3),
         })
 
-        # Capture display frames from display_offset onward (plus last warmup frame if offset > 0)
-        if t >= max(0, display_offset - 1):
+        # Capture display frames strictly from display_offset onward
+        if t >= display_offset:
             # Include active controls + recently expired controls overlapping display window
             visible_controls = [
                 _serialize_zone(c, candles)
@@ -396,6 +397,29 @@ def build_engine2_replay_payload(
                 ]
             ]
             ta = sim.current_area
+            if ta is not None:
+                if ta.is_valid:
+                    hsl_buy, hsl_sell = compute_hard_sl_prices(
+                        ta.floor_point, ta.roof_point, ta.area_width, cfg.hard_sl_rule
+                    )
+                else:
+                    hsl_buy, hsl_sell = ta.cl_buy, ta.cl_sell
+                ta_payload = {
+                    "is_valid": ta.is_valid,
+                    "invalid_reason": ta.invalid_reason,
+                    "floor_point": round(ta.floor_point, 3),
+                    "roof_point": round(ta.roof_point, 3),
+                    "area_width": round(ta.area_width, 3),
+                    "buy_top_25": round(ta.buy_zone_top, 3),
+                    "sell_bot_75": round(ta.sell_zone_bottom, 3),
+                    "mid_50": round(ta.tp50, 3),
+                    "cl_buy": round(ta.cl_buy, 3),
+                    "cl_sell": round(ta.cl_sell, 3),
+                    "hard_sl_buy": round(hsl_buy, 3),
+                    "hard_sl_sell": round(hsl_sell, 3),
+                }
+            else:
+                ta_payload = None
             frames.append({
                 "bar_index": candle.bar_index,
                 "time": t_sec,
@@ -403,20 +427,7 @@ def build_engine2_replay_payload(
                 "floor_1": _serialize_zone(floor_1, candles),
                 "roof_0": _serialize_zone(roof_0, candles),
                 "roof_1": _serialize_zone(roof_1, candles),
-                "trading_area": {
-                    "is_valid": ta.is_valid,
-                    "invalid_reason": ta.invalid_reason,
-                    "floor_point": round(ta.floor_point, 3),
-                    "roof_point": round(ta.roof_point, 3),
-                    "area_width": round(ta.area_width, 3),
-                    "buy_top_25": round(ta.buy_top_25, 3),
-                    "sell_bot_75": round(ta.sell_bot_75, 3),
-                    "mid_50": round(ta.mid_50, 3),
-                    "cl_buy": round(ta.cl_buy, 3),
-                    "cl_sell": round(ta.cl_sell, 3),
-                    "hard_sl_buy": round(ta.hard_sl_buy, 3),
-                    "hard_sl_sell": round(ta.hard_sl_sell, 3),
-                } if ta is not None else None,
+                "trading_area": ta_payload,
                 "controls": [c for c in visible_controls if c is not None],
                 "pending_orders": [
                     {
