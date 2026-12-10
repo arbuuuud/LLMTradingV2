@@ -27,6 +27,11 @@ class ControlType(str, Enum):
     DBD = "DBD"  # Supply -> Roof
 
 
+class ControlBoundaryRule(str, Enum):
+    BASE_ONLY = "BASE_ONLY"
+    BASE_PLUS_LEGOUT_DISTAL = "BASE_PLUS_LEGOUT_DISTAL"
+
+
 class ControlStatus(str, Enum):
     CANDIDATE = "CANDIDATE"
     PROVEN = "PROVEN"
@@ -246,6 +251,8 @@ class Engine2Config(BaseModel):
     min_leg_out_atr: float = Field(default=0.50, ge=0.0)
     min_base_candles: int = Field(default=1, ge=1, le=3)
     max_base_candles: int = Field(default=3, ge=1, le=3)
+    control_boundary_rule: ControlBoundaryRule = ControlBoundaryRule.BASE_ONLY
+    require_leg_out_break_leg_in: bool = False
 
     # Q3: Touch & Expiry
     reset_rule: ResetRule = ResetRule.R1

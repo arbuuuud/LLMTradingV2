@@ -11,7 +11,13 @@ from src.engine2.detectors import (
     detect_pivots_at_bar,
 )
 from src.engine2.indicators import compute_causal_atr14_wilder_rma, sanitize_spreads
-from src.engine2.models import Candle, ControlType, Engine2Config, JalurARule
+from src.engine2.models import (
+    Candle,
+    ControlBoundaryRule,
+    ControlType,
+    Engine2Config,
+    JalurARule,
+)
 
 
 def _c(
@@ -158,3 +164,59 @@ def test_causal_atr_and_spread_sanitizer() -> None:
     assert clean[3] == pytest.approx(0.30)  # median([0.20, 0.30, 0.40])
     assert clean[4] == pytest.approx(0.30)
     assert clean[5] == pytest.approx(0.50)
+
+
+def test_detect_control_q2_kage_bunshin_boundary_and_legin_break_variants() -> None:
+    base = [_c(i, 2600.0, 2601.0, 2599.0, 2600.5) for i in range(14)]
+    # RBR where Leg-In has a high upper wick (2605.0 > base_high=2604.0),
+    # Leg-Out sweeps below base_low=2602.5 (low=2602.0) and closes at 2604.6 (> base_high, <= leg_in.high)
+    seq_rbr = base + [
+        _c(14, 2600.0, 2605.0, 2599.9, 2603.1),  # body=3.1 / rng=5.1 = 0.6078 (dom body)
+        _c(15, 2603.0, 2604.0, 2602.5, 2603.1),  # body=0.1 / rng=1.5 -> wick=0.933 (dom wick)
+        _c(16, 2603.1, 2604.8, 2602.0, 2604.6),  # body=1.5 / rng=2.8? wait -> 1.9/2.8=0.678
+    ]
+    # Ensure Leg-Out has >= 0.60 body ratio: open=2602.2, close=2604.6 -> body=2.4, low=2602.0, high=2604.8 -> rng=2.8 -> 2.4/2.8=0.857
+    seq_rbr[-1] = _c(16, 2602.2, 2604.8, 2602.0, 2604.6)
+
+    cfg_base = Engine2Config(
+        control_boundary_rule=ControlBoundaryRule.BASE_ONLY,
+        require_leg_out_break_leg_in=False,
+        atr_period=14,
+    )
+    cfg_legout_dis = Engine2Config(
+        control_boundary_rule=ControlBoundaryRule.BASE_PLUS_LEGOUT_DISTAL,
+        require_leg_out_break_leg_in=False,
+        atr_period=14,
+    )
+    cfg_strict_break = Engine2Config(
+        control_boundary_rule=ControlBoundaryRule.BASE_ONLY,
+        require_leg_out_break_leg_in=True,
+        atr_period=14,
+    )
+
+    c_base = detect_control_at_bar(seq_rbr, 16, cfg_base, lambda: 1)
+    assert c_base is not None
+    assert c_base.proximal == pytest.approx(2604.0)
+    assert c_base.distal == pytest.approx(2602.5)
+    assert c_base.point == pytest.approx(2602.5)
+
+    c_lo = detect_control_at_bar(seq_rbr, 16, cfg_legout_dis, lambda: 2)
+    assert c_lo is not None
+    assert c_lo.proximal == pytest.approx(2604.0)  # proximal stays on Base
+    assert c_lo.distal == pytest.approx(2602.0)    # distal extends to Leg-Out sweep low
+    assert c_lo.point == pytest.approx(2602.0)
+
+    assert detect_control_at_bar(seq_rbr, 16, cfg_strict_break, lambda: 3) is None
+
+    # DBD mirror check
+    seq_dbd = base + [
+        _c(14, 2610.0, 2610.1, 2605.0, 2606.9),  # body=3.1 / rng=5.1 = 0.6078, low=2605.0
+        _c(15, 2607.0, 2607.5, 2606.0, 2606.9),  # base: [2606.0..2607.5]
+        _c(16, 2607.8, 2608.0, 2605.2, 2605.4),  # high=2608.0 (>2607.5), close=2605.4 (<2606.0, >=2605.0)
+    ]
+    d_lo = detect_control_at_bar(seq_dbd, 16, cfg_legout_dis, lambda: 4)
+    assert d_lo is not None
+    assert d_lo.control_type == ControlType.DBD
+    assert d_lo.proximal == pytest.approx(2606.0)
+    assert d_lo.distal == pytest.approx(2608.0)
+    assert detect_control_at_bar(seq_dbd, 16, cfg_strict_break, lambda: 5) is None
