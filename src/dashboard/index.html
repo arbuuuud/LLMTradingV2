@@ -57,11 +57,16 @@
       </button>
     </nav>
 
-    <!-- System Status Badge -->
+    <!-- Global Engine Switcher + System Status Badge -->
     <div class="flex items-center space-x-3 text-xs font-mono">
-      <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-        <span>DAEMON LIVE (PORT 5555)</span>
+      <div class="hidden xl:flex items-center gap-1 bg-slate-900/90 border border-slate-800 rounded-xl p-1" title="Global Engine Switcher">
+        <button onclick="setGlobalEngineScope('all')" id="btn-global-eng-all" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition">All Fleet</button>
+        <button onclick="setGlobalEngineScope('engine1')" id="btn-global-eng-1" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-600 text-white shadow transition">Engine 1: PAC v1</button>
+        <button onclick="setGlobalEngineScope('engine2')" id="btn-global-eng-2" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition">Engine 2: PAC Clean</button>
+      </div>
+      <div id="daemon-status-badge" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-300">
+        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <span>CHECKING DAEMON...</span>
       </div>
       <span id="clock" class="text-slate-400">00:00:00 UTC</span>
     </div>
@@ -370,30 +375,117 @@
       </div>
       </div> <!-- /radar-pac-container -->
 
-      <!-- Plug-in Engine #2 Standby Slot Container (Hidden by default) -->
-      <div id="radar-eng2-container" class="hidden space-y-6">
-        <div class="glass-card rounded-2xl p-8 border border-dashed border-amber-500/40 bg-amber-950/5 text-center space-y-4">
-          <div class="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center mx-auto text-amber-400 text-2xl">
-            <i class="fa-solid fa-layer-group"></i>
-          </div>
-          <div class="max-w-xl mx-auto space-y-2">
-            <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/10 text-amber-300 border border-amber-500/30">
-              MODULAR ENGINE SLOT #2 READY
-            </span>
-            <h3 class="text-xl font-bold text-white">Plug-in Strategy Engine #2 (Standby Corridor)</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Koridor arsitektur Tier 2 (DEC-021) telah disiapkan. Ketika modul strategi baru didaftarkan ke sistem (misal: <em>ICT Silver Bullet</em> atau <em>Asian Liquidity Sweep</em>), sinyal matematis deterministik dan kuadran radar live akan langsung dirender di sini tanpa mengganggu operasional PAC Scalper.
-            </p>
-          </div>
-          <div class="pt-4 flex flex-wrap items-center justify-center gap-4 text-xs font-mono">
-            <div class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300">
-              Asset Support: <strong class="text-white">XAUUSD / Forex Majors</strong>
+      <!-- Engine 2: PAC Clean-Slate Visual Sanity Check & Live/Replay Workspace -->
+      <div id="radar-eng2-container" class="hidden space-y-5">
+        <!-- Header & Replay Controls -->
+        <div class="glass-card rounded-2xl p-4 border border-amber-500/30 bg-gradient-to-r from-amber-950/20 via-slate-900/80 to-slate-950/90 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                <i class="fa-solid fa-flask mr-1"></i> OFFLINE RESEARCH / REPLAY (OOS 2026 SEALED)
+              </span>
+              <h2 class="text-lg font-bold text-white">Engine 2 — PAC Clean-Slate Visual Sanity Check</h2>
+              <span id="e2-mode-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">STAGE 2A</span>
             </div>
-            <div class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300">
-              Primary TF: <strong class="text-amber-400">M5 / M15</strong>
+            <div class="flex items-center gap-2 text-xs font-mono flex-wrap">
+              <div class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800">
+                <span class="text-slate-500">Cycles:</span> <strong id="e2-sum-cycles" class="text-white">0</strong>
+              </div>
+              <div class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800">
+                <span class="text-slate-500">Net R:</span> <strong id="e2-sum-netr" class="text-emerald-400">0.00R</strong>
+              </div>
+              <div class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800">
+                <span class="text-slate-500">Per 1R Dep:</span> <strong id="e2-sum-exp1r" class="text-blue-400">0.00R</strong>
+              </div>
+              <div class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800">
+                <span class="text-slate-500">Pivots / Ctrls:</span> <strong id="e2-sum-counts" class="text-amber-400">0 / 0</strong>
+              </div>
             </div>
-            <div class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300">
-              Status: <strong class="text-amber-400">Staging Blueprint</strong>
+          </div>
+
+          <!-- Parameter & Date Controls (Strictly <= 2025-12-31) -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-slate-800/80 text-xs font-mono">
+            <select id="e2-ctrl-tf" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+              <option value="M1" selected>TF: M1</option>
+              <option value="M3">TF: M3</option>
+              <option value="M5">TF: M5</option>
+            </select>
+            <select id="e2-ctrl-date" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+              <option value="2024-01-15" selected>2024-01-15 (IS-Train M1)</option>
+              <option value="2024-06-12">2024-06-12 (IS-Train Volatile)</option>
+              <option value="2025-02-03">2025-02-03 (IS-Val 2025)</option>
+              <option value="2019-01-03">2019-01-03 (Zero-Range Guard)</option>
+            </select>
+            <select id="e2-ctrl-entry" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+              <option value="E1_GRID" selected>Entry: E1 Grid (4L)</option>
+              <option value="E2_SINGLE">Entry: E2 Single</option>
+              <option value="E3_REACTION">Entry: E3 Reaction</option>
+            </select>
+            <select id="e2-ctrl-reset" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+              <option value="R1" selected>Reset: R1 (Bounce Exit)</option>
+              <option value="R2">Reset: R2 (1x Base)</option>
+              <option value="R3">Reset: R3 (1x ATR)</option>
+              <option value="R4">Reset: R4 (Pivot)</option>
+            </select>
+            <button onclick="loadEngine2Replay(true)" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-semibold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-play"></i> Load Replay
+            </button>
+
+            <!-- Causal Stepper Anti-Repaint Controls -->
+            <div class="flex items-center gap-1.5 ml-auto bg-slate-900/90 border border-slate-800 rounded-xl px-2.5 py-1">
+              <span class="text-[10px] text-slate-400 mr-1">CAUSAL STEP:</span>
+              <button onclick="stepEngine2Frame(-9999)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300" title="Start">|&lt;</button>
+              <button onclick="stepEngine2Frame(-1)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300" title="Prev Bar">&lt;</button>
+              <input id="e2-frame-slider" type="range" min="0" max="0" value="0" oninput="setEngine2Frame(Number(this.value))" class="w-28 accent-amber-500">
+              <button onclick="stepEngine2Frame(1)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300" title="Next Bar">&gt;</button>
+              <button onclick="stepEngine2Frame(9999)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300" title="End">&gt;|</button>
+              <span id="e2-frame-label" class="text-[11px] text-amber-400 font-bold ml-1">Bar 0/0</span>
+            </div>
+          </div>
+
+          <!-- Overlay Toggles -->
+          <div class="flex flex-wrap items-center gap-4 text-[11px] font-mono text-slate-300">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="e2-ov-pivots" type="checkbox" checked onchange="drawEngine2Chart()" class="accent-amber-500"> Pivots (c_ext)</label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="e2-ov-controls" type="checkbox" checked onchange="drawEngine2Chart()" class="accent-amber-500"> Control Zones (RBR/DBD)</label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="e2-ov-area" type="checkbox" checked onchange="drawEngine2Chart()" class="accent-amber-500"> TradingArea (0-25% / 75-100% / CL / HSL)</label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="e2-ov-trades" type="checkbox" checked onchange="drawEngine2Chart()" class="accent-amber-500"> Orders &amp; Trades</label>
+          </div>
+        </div>
+
+        <!-- Split Workspace: 65% Chart Left + 35% Compact 3-Subtab Inspector Right -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left 65% (8 cols) -->
+          <div class="lg:col-span-8 glass-card rounded-2xl p-4 border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+              <span id="e2-chart-title">XAUUSD — Klik "Load Replay" atau pindah ke Engine 2 untuk memuat chart...</span>
+              <span id="e2-bar-ohlc" class="text-slate-300">-</span>
+            </div>
+            <div class="relative w-full bg-slate-950/90 rounded-xl border border-slate-800/80 overflow-hidden">
+              <canvas id="e2-candle-canvas" height="440" class="w-full block"></canvas>
+            </div>
+            <div class="flex flex-wrap gap-3 text-[10px] font-mono text-slate-400 pt-1">
+              <span><span class="inline-block w-2.5 h-2.5 bg-emerald-500/30 border border-emerald-400 mr-1"></span>RBR Floor (PROVEN solid / CANDIDATE dashed)</span>
+              <span><span class="inline-block w-2.5 h-2.5 bg-rose-500/30 border border-rose-400 mr-1"></span>DBD Roof</span>
+              <span><span class="inline-block w-3 h-0.5 bg-amber-400 mr-1 align-middle"></span>CL Line</span>
+              <span><span class="inline-block w-3 h-0.5 bg-rose-500 mr-1 align-middle"></span>Hard SL</span>
+            </div>
+          </div>
+
+          <!-- Right 35% (4 cols) -->
+          <div class="lg:col-span-4 glass-card rounded-2xl p-4 border border-slate-800 flex flex-col space-y-3">
+            <div class="flex items-center gap-1.5 border-b border-slate-800 pb-2 text-xs font-mono">
+              <button onclick="switchE2InspectorTab('layers')" id="e2-insp-btn-layers" class="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-semibold">Langit 2-Layer</button>
+              <button onclick="switchE2InspectorTab('positions')" id="e2-insp-btn-positions" class="px-2.5 py-1 rounded-lg bg-slate-900 text-slate-400 hover:text-white">Posisi &amp; Naruto</button>
+              <button onclick="switchE2InspectorTab('events')" id="e2-insp-btn-events" class="px-2.5 py-1 rounded-lg bg-slate-900 text-slate-400 hover:text-white">Log Event</button>
+            </div>
+            <div id="e2-insp-layers" class="space-y-2.5 text-xs overflow-y-auto max-h-[430px] pr-1">
+              <div class="text-slate-500 font-mono text-center py-8">Memuat state 2-Layer Roof/Floor...</div>
+            </div>
+            <div id="e2-insp-positions" class="hidden space-y-2.5 text-xs overflow-y-auto max-h-[430px] pr-1">
+              <div class="text-slate-500 font-mono text-center py-8">Belum ada posisi/order pada frame ini.</div>
+            </div>
+            <div id="e2-insp-events" class="hidden space-y-1.5 text-[11px] font-mono overflow-y-auto max-h-[430px] pr-1">
+              <div class="text-slate-500 text-center py-8">Belum ada event tercatat.</div>
             </div>
           </div>
         </div>
@@ -678,6 +770,22 @@
           </div>
         </div>
 
+        <!-- Kage Bunshin Engine & Wave Filter -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-xs font-mono">
+          <div class="flex items-center gap-2">
+            <span class="text-slate-400">ENGINE:</span>
+            <button onclick="setKbFilter('engine1', kbWaveFilter)" id="kb-btn-eng1" class="px-3 py-1 rounded-lg bg-indigo-600 text-white font-semibold">Engine 1 (PAC v1)</button>
+            <button onclick="setKbFilter('engine2', kbWaveFilter)" id="kb-btn-eng2" class="px-3 py-1 rounded-lg bg-slate-800 text-slate-400 hover:text-white">Engine 2 (PAC Clean-Slate)</button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-400">WAVE:</span>
+            <button onclick="setKbFilter(kbEngineFilter, 'all')" id="kb-btn-w-all" class="px-2.5 py-1 rounded-lg bg-purple-600 text-white">All</button>
+            <button onclick="setKbFilter(kbEngineFilter, '1')" id="kb-btn-w-1" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400">Gelombang 1 (Fisika)</button>
+            <button onclick="setKbFilter(kbEngineFilter, '2')" id="kb-btn-w-2" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400">Gelombang 2 (Entry)</button>
+            <button onclick="setKbFilter(kbEngineFilter, '3')" id="kb-btn-w-3" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400">Gelombang 3 (Naruto/OOS)</button>
+          </div>
+        </div>
+
         <!-- Tournaments List Accordion / Cards Container -->
         <div id="kb-tournaments-list" class="space-y-4">
           <!-- Dynamically populated from /api/kage-bunshin/history -->
@@ -687,100 +795,11 @@
         </div>
       </div> <!-- /spec-kb-view -->
 
-      <!-- Spec View Container for Plug-in Engine #2 (Slot) -->
+      <!-- Spec View Container for Engine 2 PAC Clean-Slate (Dynamically loaded from /api/engine/spec?id=engine_2_slot) -->
       <div id="spec-eng2-view" class="hidden space-y-6">
-        <!-- Engine Header Card -->
-        <div class="glass-card rounded-2xl p-6 border border-amber-500/30 bg-gradient-to-r from-amber-950/20 via-slate-900/60 to-slate-950/80 shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 uppercase tracking-wider">
-                TIER 2 PLUG-IN ENGINE #2
-              </span>
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                STATUS: STAGING BLUEPRINT (DEC-021)
-              </span>
-            </div>
-            <h2 class="text-2xl font-bold text-white mt-1.5 flex items-center gap-2">
-              <i class="fa-solid fa-cubes-stacked text-amber-400"></i> Plug-in Strategy Engine #2
-            </h2>
-            <p class="text-xs text-slate-300 mt-1 max-w-3xl leading-relaxed">
-              Koridor modular siap-pakai untuk strategi plug-in kedua. Engine ini memiliki struktur independen untuk aturan entry, exit, kognisi penjaga, dan matriks 4 profil risiko tanpa mencemari sistem PAC Scalper.
-            </p>
-          </div>
-          <div class="flex items-center gap-2 flex-shrink-0">
-            <div class="text-center px-4 py-2 rounded-xl bg-slate-900/80 border border-slate-800">
-              <span class="text-[10px] text-slate-400 font-mono block">ASSET</span>
-              <span class="text-sm font-bold text-white font-mono">XAUUSD / FX</span>
-            </div>
-            <div class="text-center px-4 py-2 rounded-xl bg-slate-900/80 border border-slate-800">
-              <span class="text-[10px] text-slate-400 font-mono block">PRIMARY TF</span>
-              <span class="text-sm font-bold text-amber-400 font-mono">M5</span>
-            </div>
-            <div class="text-center px-4 py-2 rounded-xl bg-amber-500/10 border border-amber-500/20">
-              <span class="text-[10px] text-amber-400 font-mono block">STAGE</span>
-              <span class="text-sm font-bold text-amber-400 font-mono">SLOT READY</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3 Pillars Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div class="glass-card p-5 rounded-2xl border border-slate-800 space-y-3">
-            <div class="flex items-center gap-2 text-amber-400 font-bold text-sm border-b border-slate-800 pb-2.5">
-              <i class="fa-solid fa-code-branch"></i> 1. Entry & Confirmation Logic
-            </div>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Logika kalkulasi deterministik (Polars/NumPy) akan ditancapkan di modul fitur. Evaluasi checklist mandiri dengan ambang batas skor kelayakan sebelum sinyal dikirim ke bridge.
-            </p>
-          </div>
-          <div class="glass-card p-5 rounded-2xl border border-slate-800 space-y-3">
-            <div class="flex items-center gap-2 text-rose-400 font-bold text-sm border-b border-slate-800 pb-2.5">
-              <i class="fa-solid fa-shield-halved"></i> 2. Risk Sentinel & Safeguard
-            </div>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Pengawasan risiko terisolasi: circuit breaker harian, trailing profit dinamis, dan hak veto kognitif jika kondisi struktur pasar membatalkan skenario entry.
-            </p>
-          </div>
-          <div class="glass-card p-5 rounded-2xl border border-slate-800 space-y-3">
-            <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm border-b border-slate-800 pb-2.5">
-              <i class="fa-solid fa-bullseye"></i> 3. Order Execution Model
-            </div>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Mendukung limit order diskon maupun momentum stop dengan kompensasi asimetris spread dan proteksi slippage eksekusi riil broker.
-            </p>
-          </div>
-        </div>
-
-        <!-- 4 Profiles Placeholder -->
-        <div class="space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-              <i class="fa-solid fa-layer-group text-amber-400"></i> Empat Profil Risiko Terdedikasi (Engine #2 Presets)
-            </h3>
-            <span class="text-xs text-slate-400 font-mono">Dikonfigurasi per Akun MT5</span>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="glass-card p-5 rounded-2xl border border-blue-500/20 bg-blue-950/5 space-y-2">
-              <span class="text-xs font-bold text-blue-400 uppercase tracking-wider font-mono">PRESET 1</span>
-              <h4 class="text-base font-bold text-white">Prop Firm Ultra-Safe</h4>
-              <p class="text-[11px] text-slate-400">Risk 0.25% per trade, Max Daily Loss -1.0%, target profit prop firm.</p>
-            </div>
-            <div class="glass-card p-5 rounded-2xl border border-emerald-500/20 bg-emerald-950/5 space-y-2">
-              <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider font-mono">PRESET 2</span>
-              <h4 class="text-base font-bold text-white">Sweet Spot Balanced</h4>
-              <p class="text-[11px] text-slate-400">Risk 0.50% per trade, profil standar institusional seimbang.</p>
-            </div>
-            <div class="glass-card p-5 rounded-2xl border border-amber-500/20 bg-amber-950/5 space-y-2">
-              <span class="text-xs font-bold text-amber-400 uppercase tracking-wider font-mono">PRESET 3</span>
-              <h4 class="text-base font-bold text-white">Aggressive Growth</h4>
-              <p class="text-[11px] text-slate-400">Risk 1.00% per trade, pemanfaatan momentum untuk compounding cepat.</p>
-            </div>
-            <div class="glass-card p-5 rounded-2xl border border-purple-500/20 bg-purple-950/5 space-y-2">
-              <span class="text-xs font-bold text-purple-400 uppercase tracking-wider font-mono">PRESET 4</span>
-              <h4 class="text-base font-bold text-white">YOLO Mode</h4>
-              <p class="text-[11px] text-slate-400">Risk 2.00% per trade, frekuensi tinggi untuk pengujian ekstrem.</p>
-            </div>
+        <div id="spec-eng2-dynamic-container" class="space-y-5">
+          <div class="p-8 text-center text-slate-500 font-mono">
+            <i class="fa-solid fa-spinner fa-spin text-amber-400 mr-2"></i> Memuat spesifikasi Engine 2...
           </div>
         </div>
       </div> <!-- /spec-eng2-view -->
@@ -1673,6 +1692,7 @@
 
   <script>
     let activeTab = 'radar';
+    let globalEngineScope = 'engine1'; // 'all' | 'engine1' | 'engine2'
     let currentRadarData = null;
     let currentChartData = null;
     let selectedRadarTf = 'M1';
@@ -1680,6 +1700,41 @@
     let activeRadarEngine = 'pac_scalper';
     let activeSpecEngine = 'pac_scalper';
     let activeIncubationEngine = 'pac_scalper';
+    let kbEngineFilter = 'engine1';
+    let kbWaveFilter = 'all';
+
+    // Engine 2 Visual Replay State
+    let e2ReplayData = null;
+    let e2CurrentFrameIdx = 0;
+    let e2ActiveInspectorTab = 'layers';
+
+    function setGlobalEngineScope(scope) {
+      globalEngineScope = scope;
+      const bAll = document.getElementById('btn-global-eng-all');
+      const b1 = document.getElementById('btn-global-eng-1');
+      const b2 = document.getElementById('btn-global-eng-2');
+      const baseBtn = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition';
+      if (bAll) bAll.className = scope === 'all' ? 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-600 text-white shadow transition' : baseBtn;
+      if (b1) b1.className = scope === 'engine1' ? 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-600 text-white shadow transition' : baseBtn;
+      if (b2) b2.className = scope === 'engine2' ? 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-600 text-white shadow transition' : baseBtn;
+
+      const mappedSub = scope === 'engine2' ? 'engine_2_slot' : 'pac_scalper';
+      switchRadarEngine(mappedSub);
+      if (activeSpecEngine !== 'kage_bunshin_history') {
+        switchSpecEngine(mappedSub);
+      } else {
+        setKbFilter(scope === 'engine2' ? 'engine2' : 'engine1', kbWaveFilter);
+      }
+      switchIncubationEngine(mappedSub);
+
+      if (activeTab === 'radar') fetchRadarData();
+      if (activeTab === 'forward') fetchForwardData();
+      if (activeTab === 'roadmap') fetchRoadmapData();
+      if (activeTab === 'ledger') {
+        fetchPerformanceLedger();
+        fetchBenchmarkMatrix();
+      }
+    }
 
     // Multi-Engine Switching Functions
     function switchRadarEngine(engineId) {
@@ -1699,6 +1754,11 @@
         if (btnEng2) btnEng2.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-600 text-white shadow-lg shadow-amber-500/20 border border-amber-400/30 flex items-center gap-2 transition';
         if (pacView) pacView.classList.add('hidden');
         if (eng2View) eng2View.classList.remove('hidden');
+        if (!e2ReplayData) {
+          loadEngine2Replay(false);
+        } else {
+          drawEngine2Chart();
+        }
       }
     }
 
@@ -1731,6 +1791,57 @@
       } else {
         if (btnEng2) btnEng2.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-600 text-white shadow-lg shadow-amber-500/20 border border-amber-400/30 flex items-center gap-2 transition';
         if (eng2View) eng2View.classList.remove('hidden');
+        fetchEngine2Spec();
+      }
+    }
+
+    async function fetchEngine2Spec() {
+      const container = document.getElementById('spec-eng2-dynamic-container');
+      if (!container) return;
+      try {
+        const res = await fetch('/api/engine/spec?id=engine_2_slot');
+        const data = await res.json();
+        const eng = data.engine || {};
+        const entry = data.entry_rules || {};
+        const exit = data.exit_and_risk_rules || {};
+        const profiles = data.risk_profiles || {};
+
+        const triggerHtml = (entry.trigger_conditions || []).map(t => `<li class="flex items-start gap-2 text-xs text-slate-300"><i class="fa-solid fa-check text-amber-400 mt-0.5"></i><span>${t}</span></li>`).join('');
+        const profCards = Object.entries(profiles).map(([k, p]) => `
+          <div class="glass-card p-4 rounded-2xl border border-slate-800 space-y-1.5">
+            <span class="text-[10px] font-mono uppercase text-amber-400 font-bold">${k}</span>
+            <h4 class="text-sm font-bold text-white">${p.label || k}</h4>
+            <p class="text-[11px] text-slate-400">${p.description || ''}</p>
+            <div class="text-[11px] font-mono text-emerald-400 pt-1">Risk: ${p.risk_per_trade_pct}% | Daily Max Loss: ${p.max_daily_loss_pct}%</div>
+          </div>
+        `).join('');
+
+        container.innerHTML = `
+          <div class="glass-card rounded-2xl p-6 border border-amber-500/30 bg-gradient-to-r from-amber-950/20 via-slate-900/60 to-slate-950/80 space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">${eng.version || '2.0.0'}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">${eng.status || 'STAGE_2'}</span>
+            </div>
+            <h2 class="text-2xl font-bold text-white">${eng.name || 'Engine 2 — PAC Clean-Slate'}</h2>
+            <p class="text-xs text-slate-300 leading-relaxed">${eng.description || ''}</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="glass-card p-5 rounded-2xl border border-slate-800 space-y-3">
+              <div class="text-sm font-bold text-amber-400 border-b border-slate-800 pb-2">Entry & Structure Rules (${entry.order_mode || 'E1/E2/E3'})</div>
+              <ul class="space-y-2">${triggerHtml}</ul>
+            </div>
+            <div class="glass-card p-5 rounded-2xl border border-slate-800 space-y-2.5 text-xs">
+              <div class="text-sm font-bold text-rose-400 border-b border-slate-800 pb-2">Exit, Broker Invariant & Sizing</div>
+              <div><strong class="text-slate-200">SL / CL Guard:</strong> <span class="text-slate-300">${(exit.guardian_sentinel || {}).rule || ''}</span></div>
+              <div><strong class="text-slate-200">Opposing & Naruto:</strong> <span class="text-slate-300">${(exit.opposing_and_naruto || {}).rule || ''}</span></div>
+              <div><strong class="text-slate-200">Research Sizing:</strong> <span class="text-blue-300 font-mono">${exit.research_sizing || ''}</span></div>
+              <div><strong class="text-slate-200">Live Sizing:</strong> <span class="text-emerald-300 font-mono">${exit.live_sizing || ''}</span></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">${profCards}</div>
+        `;
+      } catch (err) {
+        container.innerHTML = `<div class="text-rose-400 font-mono text-xs">Gagal memuat Engine 2 spec: ${err}</div>`;
       }
     }
 
@@ -1752,6 +1863,7 @@
         if (pacView) pacView.classList.add('hidden');
         if (eng2View) eng2View.classList.remove('hidden');
       }
+      if (activeTab === 'forward') fetchForwardData();
     }
 
     function showToast(title, message, type = 'BUY') {
@@ -2452,7 +2564,8 @@
 
     async function fetchForwardData() {
       try {
-        const res = await fetch('/api/forward-trades');
+        const engParam = activeIncubationEngine === 'engine_2_slot' ? 'engine2' : (globalEngineScope === 'all' ? 'all' : 'engine1');
+        const res = await fetch(`/api/forward-trades?engine=${engParam}`);
         const d = await res.json();
         cachedForwardData = { local: d.local || [], vps: d.vps || [] };
 
@@ -2490,12 +2603,301 @@
     }
 
     // ==========================================
+    // ENGINE 2 VISUAL REPLAY & SANITY CHECK (STAGE 2A)
+    // ==========================================
+    function switchE2InspectorTab(tab) {
+      e2ActiveInspectorTab = tab;
+      ['layers', 'positions', 'events'].forEach(t => {
+        const panel = document.getElementById(`e2-insp-${t}`);
+        const btn = document.getElementById(`e2-insp-btn-${t}`);
+        if (panel) panel.classList.toggle('hidden', t !== tab);
+        if (btn) btn.className = t === tab
+          ? 'px-2.5 py-1 rounded-lg bg-amber-600 text-white font-semibold'
+          : 'px-2.5 py-1 rounded-lg bg-slate-900 text-slate-400 hover:text-white';
+      });
+    }
+
+    async function loadEngine2Replay(forceRefresh = false) {
+      const tf = document.getElementById('e2-ctrl-tf')?.value || 'M1';
+      const targetDate = document.getElementById('e2-ctrl-date')?.value || '2024-01-15';
+      const entryMode = document.getElementById('e2-ctrl-entry')?.value || 'E1_GRID';
+      const resetRule = document.getElementById('e2-ctrl-reset')?.value || 'R1';
+      const titleEl = document.getElementById('e2-chart-title');
+      if (titleEl) titleEl.innerText = `Memuat Replay XAUUSD ${tf} (${targetDate})...`;
+
+      try {
+        const url = `/api/engine2/replay?tf=${encodeURIComponent(tf)}&date=${encodeURIComponent(targetDate)}&bars=150&entry_mode=${encodeURIComponent(entryMode)}&reset_rule=${encodeURIComponent(resetRule)}&refresh=${forceRefresh ? '1' : '0'}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.error) {
+          showToast('Replay Error', data.error, 'FORCE_CLOSE');
+          return;
+        }
+        e2ReplayData = data;
+        const frames = data.frames || [];
+        e2CurrentFrameIdx = Math.max(0, frames.length - 1);
+        const slider = document.getElementById('e2-frame-slider');
+        if (slider) {
+          slider.max = Math.max(0, frames.length - 1);
+          slider.value = e2CurrentFrameIdx;
+        }
+        const sum = data.summary || {};
+        document.getElementById('e2-sum-cycles').innerText = sum.total_cycles ?? 0;
+        const nr = Number(sum.net_pnl_r || 0);
+        const nrEl = document.getElementById('e2-sum-netr');
+        nrEl.innerText = `${nr >= 0 ? '+' : ''}${nr.toFixed(2)}R`;
+        nrEl.className = nr >= 0 ? 'text-emerald-400' : 'text-rose-400';
+        document.getElementById('e2-sum-exp1r').innerText = `${Number(sum.expectancy_per_1r_deployed || 0).toFixed(3)}R`;
+        document.getElementById('e2-sum-counts').innerText = `${sum.pivots_count || 0} / ${sum.controls_count || 0} (${sum.proven_count || 0}P)`;
+        if (titleEl) titleEl.innerText = `XAUUSD ${data.timeframe} | ${data.target_date} | ${data.entry_mode} + ${data.reset_rule} (Causal Replay)`;
+        setEngine2Frame(e2CurrentFrameIdx);
+      } catch (err) {
+        console.error('Engine 2 replay error:', err);
+      }
+    }
+
+    function stepEngine2Frame(delta) {
+      if (!e2ReplayData || !e2ReplayData.frames?.length) return;
+      setEngine2Frame(e2CurrentFrameIdx + delta);
+    }
+
+    function setEngine2Frame(idx) {
+      if (!e2ReplayData || !e2ReplayData.frames?.length) return;
+      const frames = e2ReplayData.frames;
+      e2CurrentFrameIdx = Math.max(0, Math.min(frames.length - 1, idx));
+      const slider = document.getElementById('e2-frame-slider');
+      if (slider) slider.value = e2CurrentFrameIdx;
+      const frame = frames[e2CurrentFrameIdx];
+      const lbl = document.getElementById('e2-frame-label');
+      if (lbl) lbl.innerText = `Bar ${e2CurrentFrameIdx + 1}/${frames.length} (#${frame.bar_index})`;
+      drawEngine2Chart();
+      renderEngine2Inspector();
+    }
+
+    function drawEngine2Chart() {
+      const canvas = document.getElementById('e2-candle-canvas');
+      if (!canvas || !e2ReplayData || !e2ReplayData.frames?.length) return;
+      canvas.width = canvas.parentElement?.clientWidth || 820;
+      canvas.height = 440;
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const frame = e2ReplayData.frames[e2CurrentFrameIdx];
+      const curBarIdx = frame.bar_index;
+      const allBars = e2ReplayData.bars || [];
+      const visibleBars = allBars.filter(b => b.bar_index >= (e2ReplayData.display_offset || 0) && b.bar_index <= curBarIdx);
+      if (visibleBars.length === 0) return;
+
+      const curBar = visibleBars[visibleBars.length - 1];
+      const ohlcEl = document.getElementById('e2-bar-ohlc');
+      if (ohlcEl) ohlcEl.innerText = `O:${curBar.open} H:${curBar.high} L:${curBar.low} C:${curBar.close} | Spr:${curBar.spread} ATR:${curBar.atr14}`;
+
+      const minBarIdx = visibleBars[0].bar_index;
+      const maxBarIdx = Math.max(curBarIdx, minBarIdx + 30);
+      let pMin = Math.min(...visibleBars.map(b => b.low));
+      let pMax = Math.max(...visibleBars.map(b => b.high));
+      const ta = frame.trading_area;
+      if (ta && ta.is_valid && document.getElementById('e2-ov-area')?.checked) {
+        pMin = Math.min(pMin, ta.hard_sl_buy, ta.cl_buy);
+        pMax = Math.max(pMax, ta.hard_sl_sell, ta.cl_sell);
+      }
+      const pad = Math.max(0.5, (pMax - pMin) * 0.08);
+      pMin -= pad; pMax += pad;
+      const pSpan = Math.max(0.01, pMax - pMin);
+
+      const padL = 12, padR = 62, padT = 16, padB = 22;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const totalCols = Math.max(1, maxBarIdx - minBarIdx + 1);
+      const colW = plotW / totalCols;
+      const xOf = (bIdx) => padL + (bIdx - minBarIdx + 0.5) * colW;
+      const yOf = (px) => padT + ((pMax - px) / pSpan) * plotH;
+
+      // Grid & Price Axis
+      ctx.strokeStyle = 'rgba(51,65,85,0.45)';
+      ctx.lineWidth = 1;
+      ctx.font = '10px monospace';
+      ctx.fillStyle = '#94a3b8';
+      for (let i = 0; i <= 5; i++) {
+        const px = pMin + (pSpan * i) / 5;
+        const y = yOf(px);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+        ctx.fillText(px.toFixed(2), W - padR + 5, y + 3);
+      }
+
+      // TradingArea Overlay
+      if (ta && ta.is_valid && document.getElementById('e2-ov-area')?.checked) {
+        // Buy 0-25%
+        const yBTop = yOf(ta.buy_top_25), yBBot = yOf(ta.floor_point);
+        ctx.fillStyle = 'rgba(16,185,129,0.10)';
+        ctx.fillRect(padL, yBTop, plotW, Math.max(2, yBBot - yBTop));
+        // Sell 75-100%
+        const ySTop = yOf(ta.roof_point), ySBot = yOf(ta.sell_bot_75);
+        ctx.fillStyle = 'rgba(244,63,94,0.10)';
+        ctx.fillRect(padL, ySTop, plotW, Math.max(2, ySBot - ySTop));
+        // Mid 50%
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = 'rgba(148,163,184,0.5)';
+        ctx.beginPath(); ctx.moveTo(padL, yOf(ta.mid_50)); ctx.lineTo(W - padR, yOf(ta.mid_50)); ctx.stroke();
+        // CL lines
+        ctx.strokeStyle = '#f59e0b';
+        ctx.beginPath(); ctx.moveTo(padL, yOf(ta.cl_buy)); ctx.lineTo(W - padR, yOf(ta.cl_buy)); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(padL, yOf(ta.cl_sell)); ctx.lineTo(W - padR, yOf(ta.cl_sell)); ctx.stroke();
+        // Hard SL lines
+        ctx.setLineDash([2, 3]);
+        ctx.strokeStyle = '#ef4444';
+        ctx.beginPath(); ctx.moveTo(padL, yOf(ta.hard_sl_buy)); ctx.lineTo(W - padR, yOf(ta.hard_sl_buy)); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(padL, yOf(ta.hard_sl_sell)); ctx.lineTo(W - padR, yOf(ta.hard_sl_sell)); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Control Zones Overlay
+      if (document.getElementById('e2-ov-controls')?.checked) {
+        (frame.controls || []).forEach(c => {
+          const x1 = xOf(Math.max(minBarIdx, c.base_start_bar));
+          const x2 = xOf(curBarIdx);
+          const yTop = yOf(Math.max(c.proximal, c.distal));
+          const yBot = yOf(Math.min(c.proximal, c.distal));
+          const isRbr = c.control_type === 'RBR';
+          const isProven = c.status === 'PROVEN';
+          const isExp = c.status === 'EXPIRED';
+          ctx.fillStyle = isExp ? 'rgba(100,116,139,0.08)' : (isRbr ? 'rgba(16,185,129,0.16)' : 'rgba(244,63,94,0.16)');
+          ctx.fillRect(x1, yTop, Math.max(6, x2 - x1), Math.max(2, yBot - yTop));
+          ctx.strokeStyle = isExp ? '#64748b' : (isRbr ? '#10b981' : '#f43f5e');
+          ctx.setLineDash(isProven ? [] : [4, 3]);
+          ctx.strokeRect(x1, yTop, Math.max(6, x2 - x1), Math.max(2, yBot - yTop));
+          ctx.setLineDash([]);
+          ctx.fillStyle = isExp ? '#94a3b8' : (isRbr ? '#6ee7b7' : '#fda4af');
+          ctx.fillText(`#${c.control_id} ${c.status[0]} T${c.physical_touch}${c.has_extreme_swing_close ? ' CLY' : ''}`, x1 + 3, yTop + 10);
+        });
+      }
+
+      // Candlesticks
+      const bodyW = Math.max(2, Math.min(10, colW * 0.65));
+      visibleBars.forEach(b => {
+        const x = xOf(b.bar_index);
+        const bull = b.close >= b.open;
+        ctx.strokeStyle = bull ? '#10b981' : '#f43f5e';
+        ctx.fillStyle = bull ? '#10b981' : '#f43f5e';
+        ctx.beginPath(); ctx.moveTo(x, yOf(b.high)); ctx.lineTo(x, yOf(b.low)); ctx.stroke();
+        const yO = yOf(b.open), yC = yOf(b.close);
+        ctx.fillRect(x - bodyW / 2, Math.min(yO, yC), bodyW, Math.max(1.5, Math.abs(yC - yO)));
+      });
+
+      // Causal Pivots confirmed up to curBarIdx
+      if (document.getElementById('e2-ov-pivots')?.checked) {
+        (e2ReplayData.pivots || []).filter(p => p.c0_bar <= curBarIdx && p.c_ext_bar >= minBarIdx).forEach(p => {
+          const x = xOf(p.c_ext_bar), y = yOf(p.price);
+          ctx.fillStyle = p.direction === 'LOW' ? '#34d399' : '#fb7185';
+          ctx.beginPath();
+          if (p.direction === 'LOW') {
+            ctx.moveTo(x, y + 4); ctx.lineTo(x - 4, y + 11); ctx.lineTo(x + 4, y + 11);
+          } else {
+            ctx.moveTo(x, y - 4); ctx.lineTo(x - 4, y - 11); ctx.lineTo(x + 4, y - 11);
+          }
+          ctx.closePath(); ctx.fill();
+        });
+      }
+
+      // Orders & Trades
+      if (document.getElementById('e2-ov-trades')?.checked) {
+        (frame.pending_orders || []).forEach(o => {
+          ctx.setLineDash([2, 2]);
+          ctx.strokeStyle = o.direction === 'BUY' ? '#38bdf8' : '#fb923c';
+          const yE = yOf(o.entry_price);
+          ctx.beginPath(); ctx.moveTo(xOf(curBarIdx) - 18, yE); ctx.lineTo(W - padR, yE); ctx.stroke();
+          ctx.setLineDash([]);
+        });
+        (e2ReplayData.trades || []).filter(tr => tr.exit_bar <= curBarIdx && tr.exit_bar >= minBarIdx).forEach(tr => {
+          const x1 = xOf(Math.max(minBarIdx, tr.entry_bar)), y1 = yOf(tr.entry_price);
+          const x2 = xOf(tr.exit_bar), y2 = yOf(tr.exit_price);
+          ctx.strokeStyle = tr.pnl_r >= 0 ? '#22c55e' : '#ef4444';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+          ctx.lineWidth = 1;
+        });
+      }
+    }
+
+    function renderEngine2Inspector() {
+      if (!e2ReplayData || !e2ReplayData.frames?.length) return;
+      const frame = e2ReplayData.frames[e2CurrentFrameIdx];
+      const layersEl = document.getElementById('e2-insp-layers');
+      const posEl = document.getElementById('e2-insp-positions');
+      const evEl = document.getElementById('e2-insp-events');
+
+      const fmtZone = (lbl, z, col) => z ? `
+        <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1">
+          <div class="flex justify-between font-mono"><span class="${col} font-bold">${lbl} (#${z.control_id})</span><span class="text-slate-400">${z.status} | T${z.physical_touch}</span></div>
+          <div class="text-[11px] font-mono text-slate-300">Prox: ${z.proximal} | Dist: ${z.distal} | Pt: <strong class="text-white">${z.point}</strong>${z.has_extreme_swing_close ? ' <span class="text-amber-400">[Closely]</span>' : ''}</div>
+        </div>
+      ` : `<div class="p-2 rounded-xl bg-slate-900/40 border border-slate-800/60 text-slate-500 font-mono text-[11px]">${lbl}: None</div>`;
+
+      if (layersEl) {
+        const ta = frame.trading_area;
+        const taHtml = ta ? (ta.is_valid
+          ? `<div class="p-2.5 rounded-xl bg-indigo-950/30 border border-indigo-500/30 font-mono text-[11px] space-y-1">
+               <div class="text-indigo-300 font-bold">TradingArea Valid (W=${ta.area_width.toFixed(2)})</div>
+               <div class="text-emerald-300">BUY 0-25%: ${ta.floor_point} .. ${ta.buy_top_25} | CL: ${ta.cl_buy} | HSL: ${ta.hard_sl_buy}</div>
+               <div class="text-rose-300">SELL 75-100%: ${ta.sell_bot_75} .. ${ta.roof_point} | CL: ${ta.cl_sell} | HSL: ${ta.hard_sl_sell}</div>
+             </div>`
+          : `<div class="p-2 rounded-xl bg-rose-950/20 border border-rose-500/30 text-rose-300 font-mono text-[11px]">Area INVALID: ${ta.invalid_reason}</div>`)
+          : '<div class="text-slate-500 font-mono text-[11px]">TradingArea belum terbentuk</div>';
+        layersEl.innerHTML = fmtZone('Roof[1]', frame.roof_1, 'text-rose-300')
+          + fmtZone('Roof[0]', frame.roof_0, 'text-rose-400')
+          + taHtml
+          + fmtZone('Floor[0]', frame.floor_0, 'text-emerald-400')
+          + fmtZone('Floor[1]', frame.floor_1, 'text-emerald-300');
+      }
+
+      if (posEl) {
+        const closedSoFar = (e2ReplayData.trades || []).filter(t => t.exit_bar <= frame.bar_index);
+        const openHtml = (frame.open_positions || []).map(p => `<div class="p-2 rounded bg-emerald-950/20 border border-emerald-500/30 font-mono text-[11px]">OPEN ${p.direction} L${p.layer_idx} @ ${p.entry_price} | CL:${p.cl_price} SL:${p.hard_sl}</div>`).join('');
+        const pendHtml = (frame.pending_orders || []).map(o => `<div class="p-2 rounded bg-slate-900 border border-slate-800 font-mono text-[11px]">PEND ${o.direction} L${o.layer_idx} @ ${o.entry_price} (${o.comment})</div>`).join('');
+        const trHtml = closedSoFar.slice(-10).reverse().map(t => `<div class="p-2 rounded bg-slate-900/70 border border-slate-800 font-mono text-[11px] flex justify-between"><span>${t.direction} L${t.layer_idx} ${t.exit_reason}</span><span class="${t.pnl_r >= 0 ? 'text-emerald-400' : 'text-rose-400'} font-bold">${t.pnl_r >= 0 ? '+' : ''}${t.pnl_r.toFixed(2)}R</span></div>`).join('');
+        posEl.innerHTML = (openHtml || '<div class="text-slate-500 font-mono text-[11px]">0 Open Positions</div>')
+          + (pendHtml || '<div class="text-slate-500 font-mono text-[11px] mt-1">0 Pending Orders</div>')
+          + `<div class="text-[10px] font-mono text-slate-400 pt-2">Closed Trades (${closedSoFar.length}):</div>`
+          + (trHtml || '<div class="text-slate-500 font-mono text-[11px]">Belum ada trade close.</div>');
+      }
+
+      if (evEl) {
+        const logs = [];
+        for (let i = Math.max(0, e2CurrentFrameIdx - 25); i <= e2CurrentFrameIdx; i++) {
+          const f = e2ReplayData.frames[i];
+          (f.events || []).forEach(ev => logs.push(`<div class="p-1.5 rounded bg-slate-900/70 border border-slate-800/80"><span class="text-amber-400">#${f.bar_index}</span> [${ev.kind}] ${ev.msg}</div>`));
+        }
+        evEl.innerHTML = logs.length ? logs.reverse().join('') : '<div class="text-slate-500 text-center py-6">Tidak ada event pada window terakhir.</div>';
+      }
+    }
+
+    // ==========================================
     // RADAR DATA FETCHING & RENDERING
     // ==========================================
     async function fetchRadarData() {
       try {
-        const res = await fetch('/api/radar');
+        const engQuery = activeRadarEngine === 'engine_2_slot' ? '?engine=engine2' : '';
+        const res = await fetch(`/api/radar${engQuery}`);
         const data = await res.json();
+
+        // Update Dynamic Daemon Status Badge in Header
+        const daemonBadge = document.getElementById('daemon-status-badge');
+        if (daemonBadge) {
+          if (data.daemon_live) {
+            daemonBadge.className = 'flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400';
+            daemonBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span><span>DAEMON LIVE (${data.daemon_age_sec ?? 0}s)</span>`;
+          } else {
+            daemonBadge.className = 'flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-300';
+            daemonBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>${data.mode === 'OFFLINE_RESEARCH_REPLAY' ? 'REPLAY / STANDBY' : 'DAEMON STANDBY'}</span>`;
+          }
+        }
+
+        if (activeRadarEngine === 'engine_2_slot') {
+          const mb = document.getElementById('e2-mode-badge');
+          if (mb) mb.innerText = data.mode || 'STAGE 2A';
+          return;
+        }
+
         currentRadarData = data;
 
         document.getElementById('radar-price').innerText = `$${data.current_price.toFixed(2)}`;
@@ -2837,6 +3239,9 @@
         const currentProfile = (acc.risk_profile || 'none').toLowerCase();
         const currentEng2Profile = (acc.engine_2_profile || 'none').toLowerCase();
         const isActive = acc.active === true;
+        const isEng2Active = acc.engine_2_active === true;
+        const eng2Tfs = Array.isArray(acc.engine_2_timeframes) ? acc.engine_2_timeframes : ['M1', 'M3', 'M5'];
+        const dualEngineWarning = isActive && isEng2Active;
         const isConnected = acc.status === 'CONNECTED';
 
         const profileOptions = [
@@ -2854,13 +3259,24 @@
         `;
 
         const selectEng2Html = `
-          <select onchange="updateAccountEng2Profile('${id}', this.value)" class="bg-slate-900 border border-slate-700 text-xs rounded-lg px-2.5 py-1.5 text-amber-300/80 font-mono focus:border-amber-500 focus:outline-none">
-            <option value="none" ${currentEng2Profile === 'none' ? 'selected' : ''}>⛔ None (Disabled)</option>
-            <option value="prop_firm" ${currentEng2Profile === 'prop_firm' ? 'selected' : ''}>🛡️ Prop Firm (0.25%)</option>
-            <option value="sweet_spot" ${currentEng2Profile === 'sweet_spot' ? 'selected' : ''}>📈 Sweet Spot (0.50%)</option>
-            <option value="aggressive" ${currentEng2Profile === 'aggressive' ? 'selected' : ''}>⚡ Aggressive (1.00%)</option>
-            <option value="yolo" ${currentEng2Profile === 'yolo' ? 'selected' : ''}>🚀 YOLO (2.00%)</option>
-          </select>
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-1.5">
+              <select onchange="updateAccountEng2Profile('${id}', this.value)" class="bg-slate-900 border border-slate-700 text-xs rounded-lg px-2 py-1 text-amber-300/90 font-mono focus:border-amber-500 focus:outline-none">
+                <option value="none" ${currentEng2Profile === 'none' ? 'selected' : ''}>⛔ None</option>
+                <option value="prop_firm" ${currentEng2Profile === 'prop_firm' ? 'selected' : ''}>🛡️ Prop (0.25%)</option>
+                <option value="sweet_spot" ${currentEng2Profile === 'sweet_spot' ? 'selected' : ''}>📈 Sweet (0.50%)</option>
+                <option value="aggressive" ${currentEng2Profile === 'aggressive' ? 'selected' : ''}>⚡ Aggr (1.00%)</option>
+                <option value="yolo" ${currentEng2Profile === 'yolo' ? 'selected' : ''}>🚀 YOLO (2.00%)</option>
+              </select>
+              <button onclick="toggleAccountEngine2Active('${id}', ${!isEng2Active})" class="px-2 py-1 rounded text-[10px] font-bold font-mono border ${
+                isEng2Active ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-slate-800 text-slate-400 border-slate-700'
+              }">${isEng2Active ? 'E2 ON' : 'E2 OFF'}</button>
+            </div>
+            <div class="flex items-center gap-1">
+              <input type="text" value="${eng2Tfs.join(',')}" onchange="updateAccountEng2Timeframes('${id}', this.value)" class="w-36 bg-slate-950 border border-slate-800 rounded px-1.5 py-0.5 text-[10px] font-mono text-slate-300" title="Engine 2 Timeframes (pisahkan koma, mis. M1,M3,M5)">
+              ${dualEngineWarning ? '<span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[9px] font-mono" title="Engine 1 & Engine 2 aktif bersamaan di login yang sama">⚠ DUAL</span>' : ''}
+            </div>
+          </div>
         `;
 
         const toggleBtn = `
@@ -3001,6 +3417,35 @@
       }
     }
 
+    async function toggleAccountEngine2Active(accId, nextState) {
+      try {
+        await fetch('/api/accounts/update-settings', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ account_id: accId, engine_2_active: nextState })
+        });
+        showToast('Engine #2 Toggle', `Akun ${accId} Engine 2 ${nextState ? 'DIAKTIFKAN' : 'DINONAKTIFKAN'}`, 'BEP');
+        fetchAccountsData();
+      } catch (err) {
+        console.error("Gagal toggle Engine 2:", err);
+      }
+    }
+
+    async function updateAccountEngine2Timeframes(accId, rawCsv) {
+      const tfs = rawCsv.split(',').map(s => s.trim().toUpperCase()).filter(Boolean);
+      try {
+        await fetch('/api/accounts/update-settings', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ account_id: accId, engine_2_timeframes: tfs })
+        });
+        showToast('Engine #2 Timeframes', `Akun ${accId} E2 TF: ${tfs.join(', ')}`, 'BEP');
+        fetchAccountsData();
+      } catch (err) {
+        console.error("Gagal update Engine 2 TF:", err);
+      }
+    }
+
     function renderRiskProfiles(profiles) {
       const grid = document.getElementById('risk-profiles-grid');
       if (!grid) return;
@@ -3064,6 +3509,7 @@
       const srv = document.getElementById('form-server').value.trim();
       const type = document.getElementById('form-acc-type').value;
       const prof = document.getElementById('form-risk-profile').value;
+      const prof2 = document.getElementById('form-risk-profile-eng2').value;
 
       if (!num) return alert('Nomor akun wajib diisi!');
 
@@ -3076,6 +3522,9 @@
           server: srv || 'Demo-Server',
           account_type: type,
           risk_profile: prof,
+          engine_2_profile: prof2,
+          engine_2_active: prof2 !== 'none',
+          engine_2_timeframes: ['M1', 'M3', 'M5'],
           balance: 10000.0,
           equity: 10000.0,
           assigned_timeframes: ['M1', 'M2', 'M3', 'M5', 'M15']
@@ -3101,10 +3550,34 @@
     // ==========================================
     async function fetchRoadmapData() {
       try {
-        const res = await fetch('/api/state');
+        const engQuery = globalEngineScope === 'engine2' ? '?engine=engine2' : '';
+        const res = await fetch(`/api/state${engQuery}`);
         const state = await res.json();
         const container = document.getElementById('phases-container');
         container.innerHTML = '';
+
+        // Engine 2 Isolated Roadmap format (data/project_state_engine2.json)
+        if (state.engine_id === 'engine2_pac' && Array.isArray(state.tasks)) {
+          const hdr = document.createElement('div');
+          hdr.className = 'glass-card p-5 rounded-2xl border border-amber-500/30 bg-amber-950/15 flex items-center justify-between';
+          hdr.innerHTML = `
+            <div>
+              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">${state.current_stage}</span>
+              <h2 class="text-lg font-bold text-white mt-1">${state.project_name} Roadmap (Stage 0-5)</h2>
+            </div>
+            <div class="text-2xl font-black font-mono text-amber-400">${state.overall_progress_pct || 0}%</div>
+          `;
+          container.appendChild(hdr);
+          state.tasks.forEach(t => {
+            const c = document.createElement('div');
+            const badgeCls = t.status === 'COMPLETED' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+              : (t.status === 'IN_PROGRESS' ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' : 'bg-slate-800 text-slate-400 border-slate-700');
+            c.className = 'glass-card p-4 rounded-xl border border-slate-800 flex items-center justify-between gap-4';
+            c.innerHTML = `<div><div class="text-xs font-mono text-amber-400 font-bold">${t.id} — ${t.phase}</div><div class="text-sm font-bold text-white">${t.title}</div><div class="text-xs text-slate-400 mt-0.5">${t.details}</div></div><span class="px-2.5 py-1 rounded text-[10px] font-mono font-bold border ${badgeCls}">${t.status}</span>`;
+            container.appendChild(c);
+          });
+          return;
+        }
 
         // Header Summary Card
         const stats = state.stats || {};
@@ -3218,12 +3691,26 @@
     // ==========================================
     // HISTORICAL KAGE BUNSHIN TOURNAMENTS
     // ==========================================
+    function setKbFilter(eng, wave) {
+      kbEngineFilter = eng;
+      kbWaveFilter = wave;
+      const b1 = document.getElementById('kb-btn-eng1');
+      const b2 = document.getElementById('kb-btn-eng2');
+      if (b1) b1.className = eng === 'engine1' ? 'px-3 py-1 rounded-lg bg-indigo-600 text-white font-semibold' : 'px-3 py-1 rounded-lg bg-slate-800 text-slate-400 hover:text-white';
+      if (b2) b2.className = eng === 'engine2' ? 'px-3 py-1 rounded-lg bg-amber-600 text-white font-semibold' : 'px-3 py-1 rounded-lg bg-slate-800 text-slate-400 hover:text-white';
+      ['all', '1', '2', '3'].forEach(w => {
+        const wb = document.getElementById(`kb-btn-w-${w}`);
+        if (wb) wb.className = wave === w ? 'px-2.5 py-1 rounded-lg bg-purple-600 text-white' : 'px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400';
+      });
+      fetchKageBunshinHistory();
+    }
+
     async function fetchKageBunshinHistory() {
       const container = document.getElementById('kb-tournaments-list');
       if (!container) return;
 
       try {
-        const res = await fetch('/api/kage-bunshin/history');
+        const res = await fetch(`/api/kage-bunshin/history?engine=${encodeURIComponent(kbEngineFilter)}&wave=${encodeURIComponent(kbWaveFilter)}`);
         const data = await res.json();
         const tournaments = data.tournaments || [];
 
@@ -3436,7 +3923,7 @@
 
     async function fetchPerformanceLedger() {
       try {
-        const res = await fetch('/api/performance-ledger');
+        const res = await fetch(`/api/performance-ledger?engine=${encodeURIComponent(globalEngineScope)}`);
         const data = await res.json();
         cachedLedgerData = data;
 
@@ -3670,9 +4157,17 @@
       if (!tbody) return;
 
       try {
-        const url = milestoneId ? `/api/benchmark-matrix?milestone=${encodeURIComponent(milestoneId)}` : '/api/benchmark-matrix';
+        const params = new URLSearchParams();
+        if (milestoneId) params.set('milestone', milestoneId);
+        params.set('engine', globalEngineScope);
+        const url = `/api/benchmark-matrix?${params.toString()}`;
         const res = await fetch(url);
         const data = await res.json();
+        if (data.engine_id === 'engine2_pac') {
+          tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-amber-300 font-mono text-xs">${data.message || 'Menunggu hasil Stage 3 Engine 2.'}</td></tr>`;
+          if (timelineContainer) timelineContainer.innerHTML = '';
+          return;
+        }
 
         // Populate milestone selector if not populated
         if (selector && selector.options.length <= 1) {

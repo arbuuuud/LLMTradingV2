@@ -1,78 +1,82 @@
-# Engine Specification Template for Future Plug-in Engines
-# Architecture Reference: DEC-021 (Tier 2 Plug-in Engine Architecture)
+# Engine 2 Specification: PAC Clean-Slate (Pivot & Control Deterministic Engine)
+# Architecture Reference: docs/engine2/PLAN_ENGINE2.md (Q1-Q6 + R1-R31 LOCKED)
 
 engine:
   id: "engine_2_slot"
-  name: "Plug-in Engine #2 (Modular Slot)"
-  version: "0.1.0-alpha"
-  asset: "XAUUSD / Cross-Majors"
-  primary_timeframe: "M5"
-  supported_timeframes: ["M1", "M5", "M15"]
-  status: "STAGING_BLUEPRINT"
+  alias: "engine2_pac"
+  name: "Engine 2 — PAC Clean-Slate (Pivot & Control)"
+  version: "2.0.0-stage2"
+  asset: "XAUUSD"
+  primary_timeframe: "DAILY_R25_SELECTOR"
+  supported_timeframes: ["M1", "M3", "M5", "M15", "M30"]
+  status: "STAGE_2_VISUAL_CHECK"
   description: >
-    Slot koridor siap-pakai untuk Plug-in Strategy Engine #2. Mengadopsi standar arsitektur DEC-021:
-    logika matematika deterministik dihitung di layer features, evaluasi checklist mandiri,
-    dan memiliki 4 preset profil risiko tersendiri.
+    Engine 2 Clean-Slate berbasis logika deterministik PAC (DetectPIVOT + DetectControl +
+    2-Layer Roof[0..1]/Floor[0..1] + TradingArea + Opposing Control & Naruto).
+    Seluruh parameter dievaluasi secara empiris di Kage Bunshin dengan Fixed-Risk 1R ke CL
+    (per 1R Deployed) dan segel OOS mutlak M1 2026.
 
 entry_rules:
-  setup_type: "Structure Liquidity / Sweep Pattern"
+  setup_type: "PAC 2-Layer Control (RBR / DBD) + Proving Pivot (Timeline A)"
   trigger_conditions:
-    - "Primary Timeframe confirmation trigger"
-    - "Clean liquidity sweep / structural orderblock bounce"
-    - "Spread & slippage friction tolerance check"
-  order_mode: "PENDING_LIMIT_OR_STOP"
+    - "DetectPIVOT(window=5): Jalur A (2+ Counter Close) & Jalur B (Engulfing / RBD / DBR)"
+    - "DetectControl(window=5): 1 Leg-In + (1..3) Base + 1 Leg-Out (RBR / DBD) rasio eksklusif R1"
+    - "Promosi CANDIDATE -> PROVEN via proving_pivot terikat zona (R17.1 + R22.4)"
+    - "TradingArea valid: 0% Floor.point < 100% Roof.point, lebar > 2*Spread, min(Entry_to_CL) >= max(0.50, Spread)"
+    - "Buy Zone 0%-25% (Bid/Ask compensated) | Sell Zone 75%-100% | Snapshot Siklus + Virgin Area Guard"
+  order_mode: "E1_GRID / E2_SINGLE / E3_REACTION (Kage Bunshin Slot)"
 
 exit_and_risk_rules:
   guardian_sentinel:
     enabled: true
-    rule: "Force-close upon structural invalidation or counter momentum"
-  session_budgeting:
+    rule: "Atomic Close CL (by candle close) + Emergency Hard SL Broker (MinBuffer >= 0.50 pt, No Fallback)"
+  opposing_and_naruto:
     enabled: true
-    rule: "Independent session risk allocation"
-  take_profit_target: "Dynamic structural liquidity level / R:R >= 1:2"
-  hard_stop_loss: "Invalidation swing point"
+    rule: "Live Opposing Control (proximal) P0..P4 + Trailing (T-Pivot/T-Control/T-ATR) + N1/N2 Guard"
+  research_sizing: "Fixed-Risk 1R Non-Compounding (diukur ke jarak CL, metrik per 1R Deployed)"
+  live_sizing: "Equity % Risk-Based ke CL + Hard Ceiling lot_max_HardSL + Daily Circuit Breaker -1.0%"
 
 risk_profiles:
   prop_firm:
-    label: "Prop Firm (Ultra-Safe)"
-    description: "Khusus evaluasi prop firm dengan batasan ketat drawdown (Max DD < 5%)."
+    label: "Sentinel Prop Firm (0.25%)"
+    description: "Profil aman untuk evaluasi prop firm (Max Daily Loss -1.0%, Daily Goal +1.0%)."
     risk_per_trade_pct: 0.25
     max_daily_loss_pct: -1.0
-    daily_profit_target_pct: 2.0
-    active_sessions: "LONDON + NY_OVERLAP"
-    historical_win_rate: "TBD (Awaiting Tournament)"
+    daily_profit_target_pct: 1.0
+    active_sessions: "DAILY_R25_UTC"
+    historical_win_rate: "TBD (Stage 3 Kage Bunshin)"
     historical_profit_factor: 0.0
     historical_max_drawdown: "0.0%"
 
   sweet_spot:
-    label: "Sweet Spot (Balanced)"
-    description: "Keseimbangan seimbang antara pertumbuhan profit dan proteksi modal institusional."
+    label: "Sweet Spot Balanced (0.50%)"
+    description: "Keseimbangan pertumbuhan & proteksi modal dengan Daily Circuit Breaker -1.0%."
     risk_per_trade_pct: 0.50
     max_daily_loss_pct: -1.0
-    daily_profit_target_pct: 2.5
-    active_sessions: "ALL_DAY (24 Hours)"
-    historical_win_rate: "TBD (Awaiting Tournament)"
+    daily_profit_target_pct: 2.0
+    active_sessions: "DAILY_R25_UTC"
+    historical_win_rate: "TBD (Stage 3 Kage Bunshin)"
     historical_profit_factor: 0.0
     historical_max_drawdown: "0.0%"
 
   aggressive:
-    label: "Aggressive (High Compounding)"
-    description: "Akumulasi pertumbuhan cepat dengan toleransi risiko lebih tinggi."
+    label: "Aggressive Compounding (1.00%)"
+    description: "Risiko 1.00% per siklus dengan hard ceiling terhadap emergency Hard SL."
     risk_per_trade_pct: 1.00
     max_daily_loss_pct: -2.0
     daily_profit_target_pct: 4.0
-    active_sessions: "ALL_DAY (24 Hours)"
-    historical_win_rate: "TBD (Awaiting Tournament)"
+    active_sessions: "DAILY_R25_UTC"
+    historical_win_rate: "TBD (Stage 3 Kage Bunshin)"
     historical_profit_factor: 0.0
     historical_max_drawdown: "0.0%"
 
   yolo:
-    label: "YOLO (Apex High-Frequency)"
-    description: "Mode ekspansif maksimal untuk kontes trading atau akselerasi modal mikro."
+    label: "YOLO High-Frequency (2.00%)"
+    description: "Mode eksperimen agresif untuk kontes / akselerasi akun kecil."
     risk_per_trade_pct: 2.00
     max_daily_loss_pct: -4.0
     daily_profit_target_pct: 8.0
-    active_sessions: "ALL_DAY (24 Hours)"
-    historical_win_rate: "TBD (Awaiting Tournament)"
+    active_sessions: "DAILY_R25_UTC"
+    historical_win_rate: "TBD (Stage 3 Kage Bunshin)"
     historical_profit_factor: 0.0
     historical_max_drawdown: "0.0%"

@@ -1,0 +1,50 @@
+{
+  "engine_id": "engine2_pac",
+  "project_name": "Engine 2 (PAC Clean-Slate)",
+  "current_stage": "Stage 2: Visual Sanity Check & Multi-Engine Dashboard",
+  "overall_progress_pct": 40,
+  "tasks": [
+    {
+      "id": "E2-S0",
+      "phase": "Stage 0",
+      "title": "Brainstorming & Pre-Stage 1 Final Gate (Q1-Q6 + R1-R31)",
+      "status": "COMPLETED",
+      "details": "Seluruh spesifikasi deterministik, anti-leakage, dan broker invariants terkunci di docs/engine2/."
+    },
+    {
+      "id": "E2-S1",
+      "phase": "Stage 1",
+      "title": "Core Deterministik Python (src/engine2/) & Unit Tests",
+      "status": "COMPLETED",
+      "details": "models, indicators (ATR RMA + R25 selector), detectors, registry, trading_area, naruto, simulator (18/18 pytest PASS)."
+    },
+    {
+      "id": "E2-S2",
+      "phase": "Stage 2",
+      "title": "Chart Sanity Check (Replay) & Pemisahan UI Multi-Engine (R31)",
+      "status": "IN_PROGRESS",
+      "details": "Visual Replay causal pra-OOS + Global Engine Switcher + engine_2_active/engine_2_timeframes."
+    },
+    {
+      "id": "E2-S3",
+      "phase": "Stage 3",
+      "title": "Riset Empiris Kage Bunshin Gelombang 1-3 & OOS M1 2026",
+      "status": "PENDING",
+      "details": "IS-Train (M5 2016-2024 + M3 2020-2024 + M1 2024), IS-Val (2025), fraktal M5/M30, Placebo > P95, lalu 1x OOS M1 2026."
+    },
+    {
+      "id": "E2-S4",
+      "phase": "Stage 4",
+      "title": "Refactor MT5 Bridge (R21.1-R21.8) & Forward Test Inkubasi",
+      "status": "PENDING",
+      "details": "OHLC Bid UTC TimeGMT(), comment dedup, mapping tiket, PARTIAL_CLOSE step rounding, & Disparity Audit."
+    },
+    {
+      "id": "E2-S5",
+      "phase": "Stage 5",
+      "title": "Live Trading & Monitoring Terisolasi",
+      "status": "PENDING",
+      "details": "Promosi ke live setelah lulus Inkubasi Stage 4."
+    }
+  ]
+}
