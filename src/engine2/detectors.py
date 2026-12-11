@@ -6,6 +6,7 @@ from typing import Callable, Optional, Sequence
 
 from src.engine2.models import (
     Candle,
+    ControlBoundaryRule,
     ControlStatus,
     ControlType,
     ControlZone,
@@ -350,15 +351,27 @@ def detect_control_at_bar(
                 continue
             if not (base_low > leg_in.open and leg_out.close > base_high):
                 continue
+            if cfg.require_leg_out_break_leg_in and leg_out.close <= leg_in.high:
+                continue
             proximal = base_high
-            distal = base_low
+            distal = (
+                min(base_low, leg_out.low)
+                if cfg.control_boundary_rule == ControlBoundaryRule.BASE_PLUS_LEGOUT_DISTAL
+                else base_low
+            )
         else:
             if not (leg_in.close < leg_in.open):
                 continue
             if not (base_high < leg_in.open and leg_out.close < base_low):
                 continue
+            if cfg.require_leg_out_break_leg_in and leg_out.close >= leg_in.low:
+                continue
             proximal = base_low
-            distal = base_high
+            distal = (
+                max(base_high, leg_out.high)
+                if cfg.control_boundary_rule == ControlBoundaryRule.BASE_PLUS_LEGOUT_DISTAL
+                else base_high
+            )
 
         base_width = abs(proximal - distal)
         if base_width <= 0.0:

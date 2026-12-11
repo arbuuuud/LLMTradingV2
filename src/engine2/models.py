@@ -27,6 +27,11 @@ class ControlType(str, Enum):
     DBD = "DBD"  # Supply -> Roof
 
 
+class ControlBoundaryRule(str, Enum):
+    BASE_ONLY = "BASE_ONLY"
+    BASE_PLUS_LEGOUT_DISTAL = "BASE_PLUS_LEGOUT_DISTAL"
+
+
 class ControlStatus(str, Enum):
     CANDIDATE = "CANDIDATE"
     PROVEN = "PROVEN"
@@ -246,6 +251,8 @@ class Engine2Config(BaseModel):
     min_leg_out_atr: float = Field(default=0.50, ge=0.0)
     min_base_candles: int = Field(default=1, ge=1, le=3)
     max_base_candles: int = Field(default=3, ge=1, le=3)
+    control_boundary_rule: ControlBoundaryRule = ControlBoundaryRule.BASE_ONLY
+    require_leg_out_break_leg_in: bool = False
 
     # Q3: Touch & Expiry
     reset_rule: ResetRule = ResetRule.R1
@@ -261,7 +268,7 @@ class Engine2Config(BaseModel):
     layer_shift_rule: LayerShiftRule = LayerShiftRule.K4_D1_ADAPTIVE
     require_2_plus_2: bool = False  # Q1 (1+1) vs Q2 (2+2)
     enable_closely: bool = True
-    closely_fibo_rule: CloselyFiboRule = CloselyFiboRule.K4_F0_OFF
+    closely_fibo_rule: CloselyFiboRule = CloselyFiboRule.K4_F38_382
 
     # Q5: TradingArea, Entry, Virgin & Cut Loss
     entry_mode: EntryMode = EntryMode.E1_GRID

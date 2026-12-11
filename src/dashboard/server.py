@@ -24,13 +24,67 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 CONFIGS_DIR = PROJECT_ROOT / "configs"
 ACCOUNTS_CONFIG_PATH = CONFIGS_DIR / "accounts.yaml"
 STATE_FILE = PROJECT_ROOT / "data" / "project_state.json"
+ENGINE2_STATE_FILE = PROJECT_ROOT / "data" / "project_state_engine2.json"
 RADAR_STATE_PATH = PROJECT_ROOT / "reports" / "radar_state.json"
+ENGINE2_RADAR_STATE_PATH = PROJECT_ROOT / "reports" / "radar_state_engine2.json"
+ENGINE2_REPLAY_PATH = PROJECT_ROOT / "reports" / "engine2_replay_state.json"
 REPORTS_DIR = PROJECT_ROOT / "reports"
 CACHE_FILE = PROJECT_ROOT / "data" / "cache" / "live_snapshot_xauusd.json"
 FORWARD_TRADES_FILE = PROJECT_ROOT / "data" / "forward_trades_live.json"
 FORWARD_TRADES_LOCAL = PROJECT_ROOT / "data" / "forward_trades_local.json"
 FORWARD_TRADES_VPS = PROJECT_ROOT / "data" / "forward_trades_vps.json"
+ENGINE2_FORWARD_TRADES_LOCAL = PROJECT_ROOT / "data" / "forward_trades_engine2_local.json"
+ENGINE2_FORWARD_TRADES_VPS = PROJECT_ROOT / "data" / "forward_trades_engine2_vps.json"
+ENGINE2_KB_HISTORY_PATH = REPORTS_DIR / "engine2_kage_bunshin_history.json"
 HTML_FILE = Path(__file__).resolve().parent / "index.html"
+
+_ENGINE2_REPLAY_CACHE: Dict[tuple, Dict[str, Any]] = {}
+
+
+def normalize_engine_scope(raw: Optional[str]) -> str:
+    val = (raw or "engine1").strip().lower()
+    if val in ("engine2", "engine_2", "engine_2_slot", "engine2_pac"):
+        return "engine2"
+    if val in ("all", "fleet"):
+        return "all"
+    return "engine1"
+
+
+def _compute_daemon_liveness(updated_at_iso: Optional[str], max_age_sec: int = 120) -> Dict[str, Any]:
+    if not updated_at_iso:
+        return {"daemon_live": False, "daemon_age_sec": None}
+    try:
+        dt = datetime.fromisoformat(str(updated_at_iso).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            now_dt = datetime.now()
+        else:
+            now_dt = datetime.now(timezone.utc)
+        age = max(0, int((now_dt - dt).total_seconds()))
+        return {"daemon_live": age <= max_age_sec, "daemon_age_sec": age}
+    except Exception:
+        return {"daemon_live": False, "daemon_age_sec": None}
+
+
+def get_engine2_radar_status() -> Dict[str, Any]:
+    if ENGINE2_RADAR_STATE_PATH.exists():
+        try:
+            data = json.loads(ENGINE2_RADAR_STATE_PATH.read_text(encoding="utf-8"))
+            live_meta = _compute_daemon_liveness(data.get("updated_at"))
+            data["engine_id"] = "engine2_pac"
+            data["mode"] = "LIVE_MT5" if live_meta["daemon_live"] else "STANDBY_OFFLINE"
+            data.update(live_meta)
+            return data
+        except Exception:
+            pass
+    return {
+        "engine_id": "engine2_pac",
+        "mode": "OFFLINE_RESEARCH_REPLAY",
+        "daemon_live": False,
+        "daemon_age_sec": None,
+        "symbol": "XAUUSD",
+        "status": "STAGE_2_REPLAY_READY",
+        "message": "Engine 2 belum live di MT5 (Stage 2 Visual Replay aktif).",
+    }
 
 
 def load_accounts_config() -> Dict[str, Any]:
@@ -631,11 +685,57 @@ class InstitutionalDashboardHandler(BaseHTTPRequestHandler):
             self.end_headers()
             return
 
-        # 2. Tactical Radar API (M1, M2, M3, M4, M5 for PAC Engine)
+        # 2. Tactical Radar API (Engine 1 PAC or isolated Engine 2)
         if path == "/api/radar":
-            radar_data = build_tactical_radar_pac()
+            qs = parse_qs(parsed.query)
+            scope = normalize_engine_scope(qs.get("engine", ["engine1"])[0])
+            if scope == "engine2":
+                radar_data = get_engine2_radar_status()
+            else:
+                radar_data = build_tactical_radar_pac()
+                live_meta = _compute_daemon_liveness(radar_data.get("updated_at") or radar_data.get("timestamp"))
+                radar_data["engine_id"] = "pac_scalper"
+                radar_data.update(live_meta)
             self._set_json_headers(200)
             self.wfile.write(json.dumps(radar_data, indent=2).encode("utf-8"))
+            return
+
+        elif path == "/api/engine2/replay":
+            qs = parse_qs(parsed.query)
+            tf = qs.get("tf", ["M1"])[0].upper()
+            target_date = qs.get("date", ["2024-01-15"])[0]
+            try:
+                bars = max(60, min(240, int(qs.get("bars", ["150"])[0])))
+            except ValueError:
+                bars = 150
+            entry_mode = qs.get("entry_mode", ["E1_GRID"])[0]
+            reset_rule = qs.get("reset_rule", ["R1"])[0]
+            opp_action = qs.get("opp_action", ["P2_PARTIAL_BEP"])[0]
+            closely_rule = qs.get("closely", ["K4_F38_382"])[0]
+            refresh = qs.get("refresh", ["0"])[0] == "1"
+
+            cache_key = (tf, target_date, bars, entry_mode, reset_rule, opp_action, closely_rule)
+            try:
+                if refresh or cache_key not in _ENGINE2_REPLAY_CACHE:
+                    from src.engine2.visual_replay import build_engine2_replay_payload
+                    payload = build_engine2_replay_payload(
+                        target_date=target_date,
+                        timeframe=tf,
+                        display_bars=bars,
+                        entry_mode=entry_mode,
+                        reset_rule=reset_rule,
+                        opp_action=opp_action,
+                        closely_rule=closely_rule,
+                    )
+                    _ENGINE2_REPLAY_CACHE[cache_key] = payload
+                self._set_json_headers(200)
+                self.wfile.write(json.dumps(_ENGINE2_REPLAY_CACHE[cache_key]).encode("utf-8"))
+            except ValueError as ve:
+                self._set_json_headers(400)
+                self.wfile.write(json.dumps({"error": str(ve)}).encode("utf-8"))
+            except Exception as e:
+                self._set_json_headers(500)
+                self.wfile.write(json.dumps({"error": str(e)}).encode("utf-8"))
             return
 
         elif path == "/api/radar/chart":
@@ -693,6 +793,10 @@ class InstitutionalDashboardHandler(BaseHTTPRequestHandler):
                 
                 if perf_live:
                     acc_data["performance_live"] = perf_live
+                # R31: Backward-compatible defaults for independent Engine 2 controls
+                acc_data.setdefault("engine_2_profile", "none")
+                acc_data.setdefault("engine_2_active", False)
+                acc_data.setdefault("engine_2_timeframes", ["M1", "M3", "M5"])
 
             self._set_json_headers(200)
             self.wfile.write(json.dumps({
@@ -706,10 +810,24 @@ class InstitutionalDashboardHandler(BaseHTTPRequestHandler):
         elif path == "/api/performance-ledger":
             query = parse_qs(parsed.query)
             acc_id = query.get("account", [None])[0]
+            scope = normalize_engine_scope(query.get("engine", ["engine1"])[0])
+            if scope == "engine2":
+                self._set_json_headers(200)
+                self.wfile.write(json.dumps({
+                    "engine_id": "engine2_pac",
+                    "status": "AWAITING_STAGE_3_4",
+                    "message": "Ledger Engine 2 terisolasi (menunggu Stage 3 Kage Bunshin & Stage 4 Forward Test).",
+                    "accounts": {},
+                    "daily_history": [],
+                    "weekly_history": [],
+                    "totals": {"total_trades": 0, "net_pnl": 0.0, "net_pnl_r": 0.0},
+                }, indent=2).encode("utf-8"))
+                return
             try:
                 from src.analytics.performance_ledger import get_performance_ledger
                 ledger = get_performance_ledger()
                 summary = ledger.get_summary_payload(acc_id=acc_id)
+                summary["engine_id"] = "all" if scope == "all" else "pac_scalper"
                 self._set_json_headers(200)
                 self.wfile.write(json.dumps(summary, indent=2).encode("utf-8"))
             except Exception as e:
@@ -720,10 +838,22 @@ class InstitutionalDashboardHandler(BaseHTTPRequestHandler):
         elif path == "/api/benchmark-matrix":
             query = parse_qs(parsed.query)
             m_id = query.get("milestone", [None])[0]
+            scope = normalize_engine_scope(query.get("engine", ["engine1"])[0])
+            if scope == "engine2":
+                self._set_json_headers(200)
+                self.wfile.write(json.dumps({
+                    "engine_id": "engine2_pac",
+                    "status": "AWAITING_STAGE_3",
+                    "message": "Benchmark Matrix Engine 2 akan terisi setelah Gelombang 1-3 Kage Bunshin selesai.",
+                    "baseline": None,
+                    "candidates": [],
+                }, indent=2).encode("utf-8"))
+                return
             try:
                 from src.analytics.benchmark_matrix import get_benchmark_matrix_manager
                 mgr = get_benchmark_matrix_manager()
                 comp = mgr.get_comparison(candidate_milestone_id=m_id)
+                comp["engine_id"] = "all" if scope == "all" else "pac_scalper"
                 self._set_json_headers(200)
                 self.wfile.write(json.dumps(comp, indent=2).encode("utf-8"))
             except Exception as e:
@@ -733,34 +863,71 @@ class InstitutionalDashboardHandler(BaseHTTPRequestHandler):
 
         # 4. Project State & Forward Trades API
         elif path == "/api/state":
-            if STATE_FILE.exists():
+            query = parse_qs(parsed.query)
+            scope = normalize_engine_scope(query.get("engine", ["engine1"])[0])
+            target_state = ENGINE2_STATE_FILE if scope == "engine2" else STATE_FILE
+            if target_state.exists():
                 self._set_json_headers(200)
-                self.wfile.write(STATE_FILE.read_bytes())
+                self.wfile.write(target_state.read_bytes())
             else:
                 self._set_json_headers(200)
                 self.wfile.write(json.dumps({"error": "State file not initialized"}).encode("utf-8"))
             return
 
         elif path == "/api/forward-trades":
-            # Ingest and return both local and VPS trades distinctly
-            trades_local = []
-            trades_vps = []
+            query = parse_qs(parsed.query)
+            scope = normalize_engine_scope(query.get("engine", ["engine1"])[0])
+            trades_local: List[Dict[str, Any]] = []
+            trades_vps: List[Dict[str, Any]] = []
 
-            p_loc = FORWARD_TRADES_LOCAL if FORWARD_TRADES_LOCAL.exists() else FORWARD_TRADES_FILE
-            if p_loc.exists():
-                try:
-                    trades_local = json.loads(p_loc.read_text(encoding="utf-8"))
-                except Exception:
-                    pass
-
-            if FORWARD_TRADES_VPS.exists():
-                try:
-                    trades_vps = json.loads(FORWARD_TRADES_VPS.read_text(encoding="utf-8"))
-                except Exception:
-                    pass
+            if scope == "engine2":
+                if ENGINE2_FORWARD_TRADES_LOCAL.exists():
+                    try:
+                        trades_local = json.loads(ENGINE2_FORWARD_TRADES_LOCAL.read_text(encoding="utf-8"))
+                    except Exception:
+                        pass
+                if ENGINE2_FORWARD_TRADES_VPS.exists():
+                    try:
+                        trades_vps = json.loads(ENGINE2_FORWARD_TRADES_VPS.read_text(encoding="utf-8"))
+                    except Exception:
+                        pass
+            else:
+                p_loc = FORWARD_TRADES_LOCAL if FORWARD_TRADES_LOCAL.exists() else FORWARD_TRADES_FILE
+                if p_loc.exists():
+                    try:
+                        trades_local = json.loads(p_loc.read_text(encoding="utf-8"))
+                    except Exception:
+                        pass
+                if FORWARD_TRADES_VPS.exists():
+                    try:
+                        trades_vps = json.loads(FORWARD_TRADES_VPS.read_text(encoding="utf-8"))
+                    except Exception:
+                        pass
+                if scope == "all":
+                    for t in trades_local:
+                        t.setdefault("engine_id", "engine1")
+                    for t in trades_vps:
+                        t.setdefault("engine_id", "engine1")
+                    if ENGINE2_FORWARD_TRADES_LOCAL.exists():
+                        try:
+                            e2l = json.loads(ENGINE2_FORWARD_TRADES_LOCAL.read_text(encoding="utf-8"))
+                            for t in e2l:
+                                t.setdefault("engine_id", "engine2")
+                            trades_local.extend(e2l)
+                        except Exception:
+                            pass
+                    if ENGINE2_FORWARD_TRADES_VPS.exists():
+                        try:
+                            e2v = json.loads(ENGINE2_FORWARD_TRADES_VPS.read_text(encoding="utf-8"))
+                            for t in e2v:
+                                t.setdefault("engine_id", "engine2")
+                            trades_vps.extend(e2v)
+                        except Exception:
+                            pass
 
             self._set_json_headers(200)
             self.wfile.write(json.dumps({
+                "engine_id": scope,
                 "local": trades_local,
                 "vps": trades_vps,
                 "total_local": len(trades_local),
@@ -824,6 +991,29 @@ class InstitutionalDashboardHandler(BaseHTTPRequestHandler):
             return
 
         elif path == "/api/kage-bunshin/history":
+            qs = parse_qs(parsed.query)
+            scope = normalize_engine_scope(qs.get("engine", ["engine1"])[0])
+            wave_filter = qs.get("wave", ["all"])[0]
+            if scope == "engine2":
+                history_data = []
+                if ENGINE2_KB_HISTORY_PATH.exists():
+                    try:
+                        history_data = json.loads(ENGINE2_KB_HISTORY_PATH.read_text(encoding="utf-8"))
+                    except Exception:
+                        history_data = []
+                if wave_filter != "all":
+                    history_data = [h for h in history_data if str(h.get("wave", "")) == str(wave_filter)]
+                self._set_json_headers(200)
+                self.wfile.write(json.dumps({
+                    "engine_id": "engine2_pac",
+                    "wave": wave_filter,
+                    "tournaments": history_data,
+                    "total_tournaments": len(history_data),
+                    "dataset_standard": "IS-Train (M5 2016-2024 + M3 2020-2024 + M1 2024) + IS-Val 2025 | OOS M1 2026 Sealed",
+                    "mandate": "RETROSPEKTIF 4-Element Fixed-Risk 1R Protocol"
+                }, indent=2).encode("utf-8"))
+                return
+
             hist_file = REPORTS_DIR / "all_kage_bunshin_tournaments_history.json"
             history_data = []
             if hist_file.exists():
@@ -833,6 +1023,7 @@ class InstitutionalDashboardHandler(BaseHTTPRequestHandler):
                     history_data = []
             self._set_json_headers(200)
             self.wfile.write(json.dumps({
+                "engine_id": "pac_scalper",
                 "tournaments": history_data,
                 "total_tournaments": len(history_data),
                 "dataset_standard": "300,440 M1 XAUUSD Bars",
@@ -960,10 +1151,15 @@ class InstitutionalDashboardHandler(BaseHTTPRequestHandler):
                 "risk_profile": payload.get("risk_profile", existing_acc.get("risk_profile", "none")),
                 "engine_2_profile": payload.get("engine_2_profile", existing_acc.get("engine_2_profile", "none")),
                 "active": bool(payload.get("active", existing_acc.get("active", False))),
+                "engine_2_active": bool(payload.get("engine_2_active", existing_acc.get("engine_2_active", False))),
                 "status": payload.get("status", existing_acc.get("status", "CONNECTED")),
                 "balance": float(payload.get("balance", existing_acc.get("balance", 10000.0))),
                 "equity": float(payload.get("equity", existing_acc.get("equity", 10000.0))),
                 "assigned_timeframes": payload.get("assigned_timeframes", existing_acc.get("assigned_timeframes", ["M1", "M2", "M3", "M5", "M15"])),
+                "engine_2_timeframes": [
+                    str(tf).upper()
+                    for tf in payload.get("engine_2_timeframes", existing_acc.get("engine_2_timeframes", ["M1", "M3", "M5"]))
+                ],
                 "updated_at": datetime.now().isoformat()
             }
             cfg.setdefault("accounts", {})[acc_id] = account_data
@@ -984,6 +1180,12 @@ class InstitutionalDashboardHandler(BaseHTTPRequestHandler):
                     acc["engine_2_profile"] = str(payload["engine_2_profile"]).lower()
                 if "active" in payload:
                     acc["active"] = bool(payload["active"])
+                if "engine_2_active" in payload:
+                    acc["engine_2_active"] = bool(payload["engine_2_active"])
+                if "assigned_timeframes" in payload and isinstance(payload["assigned_timeframes"], list):
+                    acc["assigned_timeframes"] = [str(tf).upper() for tf in payload["assigned_timeframes"]]
+                if "engine_2_timeframes" in payload and isinstance(payload["engine_2_timeframes"], list):
+                    acc["engine_2_timeframes"] = [str(tf).upper() for tf in payload["engine_2_timeframes"]]
                 acc["updated_at"] = datetime.now().isoformat()
                 save_accounts_config(cfg)
                 self._set_json_headers(200)
