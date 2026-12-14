@@ -6,6 +6,7 @@ from typing import Callable, Optional, Sequence
 
 from src.engine2.models import (
     Candle,
+    ControlBoundaryRule,
     ControlStatus,
     ControlType,
     ControlZone,
@@ -73,24 +74,34 @@ def detect_pivots_at_bar(
     c4, c3, c2, c1, _ = window
     pivots: list[Pivot] = []
 
-    # 1. Check Pivot High
+    # 1. Check Pivot High (uniform >=2-bar left check across c4..c0)
     off_h, c_ext_h = _newest_extreme_offset(window, is_high=True)
+    c_ext_idx_h = idx - off_h
+    left_ok_h = off_h not in (3, 4) or all(
+        c_ext_h.high >= candles[k].high
+        for k in range(max(0, c_ext_idx_h - 2), c_ext_idx_h)
+    )
     dep_ok_h = (
         cfg.min_departure_atr <= 0.0
         or (c_ext_h.high - c0.close) >= cfg.min_departure_atr * c0.atr14
     )
-    if dep_ok_h:
+    if left_ok_h and dep_ok_h:
         pivot_h = _eval_pivot_high(window, off_h, c_ext_h, c0, c1, c2, cfg, next_pivot_id)
         if pivot_h is not None:
             pivots.append(pivot_h)
 
-    # 2. Check Pivot Low
+    # 2. Check Pivot Low (uniform >=2-bar left check across c4..c0)
     off_l, c_ext_l = _newest_extreme_offset(window, is_high=False)
+    c_ext_idx_l = idx - off_l
+    left_ok_l = off_l not in (3, 4) or all(
+        c_ext_l.low <= candles[k].low
+        for k in range(max(0, c_ext_idx_l - 2), c_ext_idx_l)
+    )
     dep_ok_l = (
         cfg.min_departure_atr <= 0.0
         or (c0.close - c_ext_l.low) >= cfg.min_departure_atr * c0.atr14
     )
-    if dep_ok_l:
+    if left_ok_l and dep_ok_l:
         pivot_l = _eval_pivot_low(window, off_l, c_ext_l, c0, c1, c2, cfg, next_pivot_id)
         if pivot_l is not None:
             pivots.append(pivot_l)
@@ -350,15 +361,27 @@ def detect_control_at_bar(
                 continue
             if not (base_low > leg_in.open and leg_out.close > base_high):
                 continue
+            if cfg.require_leg_out_break_leg_in and leg_out.close <= leg_in.high:
+                continue
             proximal = base_high
-            distal = base_low
+            distal = (
+                min(base_low, leg_out.low)
+                if cfg.control_boundary_rule == ControlBoundaryRule.BASE_PLUS_LEGOUT_DISTAL
+                else base_low
+            )
         else:
             if not (leg_in.close < leg_in.open):
                 continue
             if not (base_high < leg_in.open and leg_out.close < base_low):
                 continue
+            if cfg.require_leg_out_break_leg_in and leg_out.close >= leg_in.low:
+                continue
             proximal = base_low
-            distal = base_high
+            distal = (
+                max(base_high, leg_out.high)
+                if cfg.control_boundary_rule == ControlBoundaryRule.BASE_PLUS_LEGOUT_DISTAL
+                else base_high
+            )
 
         base_width = abs(proximal - distal)
         if base_width <= 0.0:

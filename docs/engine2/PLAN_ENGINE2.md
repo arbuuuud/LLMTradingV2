@@ -48,6 +48,7 @@
 - **Aturan 2 Jalur Terpadu (`Pivot = True` jika SALAH SATU terpenuhi, menandai `pivot_candle = c_ext`)**:
   1. **Jalur A — Pembalikan Bertahap (Aturan 2 Candle Counter Close — NFC & `R22.3`)**:
      - `c_ext` berada di `c4`, `c3`, atau `c2`.
+     - **Anti-Staircase Left-Neighbor Check (Seragam $\ge 2$ Bar Kiri)**: Bila `c_ext` berada di `c4` atau `c3`, `c_ext` wajib tetap menjadi ekstrem lokal terhadap minimal `2` bar di kirinya (`c_ext-1` & `c_ext-2` bila tersedia: `high[c_ext] >= high[k]` untuk Pivot High; `low[c_ext] <= low[k]` untuk Pivot Low — menyamakan syarat $\ge 2$ bar kiri milik `c2..c0`), serta `PivotRegistry` menduplikasi-saring `(direction, c_ext_bar)` agar 1 `c_ext` hanya tercatat sekali pada konfirmasi `c0` pertamanya.
      - Setelah `c_ext`, terbentuk **minimal 2 candle *close* berlawanan arah** yang berakhir di `c0` (Pivot High: bearish `close < open`; Pivot Low: bullish `close > open`), tanpa ada candle setelah `c_ext` yang memecah ekstrem `c_ext`:
        - **`A-Strict` (`R2` + `R22.3`)**: **Seluruh** candle setelah `c_ext` hingga `c0` (`c_{ext-1} .. c0`, min 2 candle) wajib *counter close* tanpa satu pun selingan candle searah atau doji (`close == open`).
        - **`A-Interleaved` (`R2` + `R22.3`)**: Total $\ge 2$ candle *counter close* setelah `c_ext`, dan `c0` wajib *counter close*.
@@ -76,14 +77,18 @@
   - **Terhadap `Leg-Out` (Tafsir A — batas arah keluar; wick belakang `Leg-Out` tidak dihitung)**:
     - **RBR**: `close[Leg-Out] > max(high[Base])` *(penutupan `Leg-Out` wajib menembus High tertinggi termasuk wick seluruh candle Base)*.
     - **DBD**: `close[Leg-Out] < min(low[Base])` *(penutupan `Leg-Out` wajib menembus Low terendah termasuk wick seluruh candle Base)*.
+    - *Sub-Varian Uji `Q2` (`require_leg_out_break_leg_in`)*: `False` *(baseline)* vs `True` *(strict: `close[Leg-Out] > max(high[Base], high[Leg-In])` pada RBR / `< min(low[Base], low[Leg-In])` pada DBD)*.
 - **Koordinat Kotak Zona Control (`proximal` & `distal / point`)**:
-  - Diambil penuh dari titik tertinggi dan terendah **Base** (*wick-to-wick Base*):
-    - **RBR (`Floor`)**: `proximal = max(high[Base])`, `distal (point) = min(low[Base])`.
-    - **DBD (`Roof`)**: `proximal = min(low[Base])`, `distal (point) = max(high[Base])`.
+  - **`proximal` dikunci dari `Base` saja** *(konsisten dengan konsensus video NFC dan bukti diagnostik IS bahwa menarik `proximal` ke ekor `Leg-In` menurunkan Hold Rate)*:
+    - **RBR (`Floor`)**: `proximal = max(high[Base])`.
+    - **DBD (`Roof`)**: `proximal = min(low[Base])`.
+  - **`distal (point)` memiliki 2 sub-varian uji `Q2` (`ControlBoundaryRule`)**:
+    - `BASE_ONLY` *(default NFC)*: `distal = min(low[Base])` (RBR) / `max(high[Base])` (DBD).
+    - `BASE_PLUS_LEGOUT_DISTAL`: `distal = min(low[Base], low[Leg-Out])` (RBR) / `max(high[Base], high[Leg-Out])` (DBD) *(mengakomodasi ekor sapuan likuiditas `Leg-Out` yang teramati pada ~8–9% Control)*.
 - **Aturan Eksklusivitas & Resolusi Overlap (`R1` — LOCKED)**:
   - Ambang `dominant body` (`Leg-In`/`Leg-Out`) dan `dominant wick` (`Base`) di Kage Bunshin wajib **saling eksklusif** (tidak boleh overlap). Jika tetap ada 2 kandidat `Leg-In` valid di window 5 candle, pilih **Base terpendek (`Leg-In` terdekat ke `Leg-Out`)**.
 - **Slot Uji Empiris (Kage Bunshin — Opsi C, Dijalankan di Gelombang 1)**:
-  - **Parameter yang diuji**: kombinasi rasio `dominant body` vs `dominant wick` (`body/range`) saling eksklusif dan filter minimum ukuran `Leg-Out` vs `ATR` (juga berlaku ke syarat `dominant body` di `DetectPIVOT`).
+  - **Parameter yang diuji**: kombinasi rasio `dominant body` vs `dominant wick` (`body/range`) saling eksklusif, filter minimum ukuran `Leg-Out` vs `ATR` (juga berlaku ke syarat `dominant body` di `DetectPIVOT`), **`ControlBoundaryRule` (`BASE_ONLY` vs `BASE_PLUS_LEGOUT_DISTAL`)**, dan **`require_leg_out_break_leg_in` (`False` vs `True`)**.
   - **Metrik Validasi Zona Murni (Tanpa Lot / Layer / PF — `R12` dihitung mulai `Touch #1` pada populasi `CANDIDATE`)**:
     - **Primary Objective Tunggal**: **Metrik `1B` (Penggaris Tetap Hold Rate)** — harga memantul dari `proximal` $\ge 1.0\times \text{ATR(14)}$ (dan $\ge 3\times \text{Spread}$ diukur pada bar `touch` — `R18.4`) sebelum *candle close* menembus `distal`.
     - **Metrik Pengawal & Guardrails**:
@@ -97,7 +102,7 @@
   - **`PivotRegistry`**: Menyimpan seluruh `Pivot` valid dari `DetectPIVOT`.
   - **2 Peran Pivot yang Terpisah Jelas**:
     1. *Swing Ekstrem Sebelum Control (`has_extreme_swing_close`)*: Saat `Control` baru lahir, cek **1 Pivot terakhir sebelumnya** di `PivotRegistry` dengan **`c_ext_bar < Leg-In.bar`** (bebas lookahead intra-bar — `R23.1`) yang masih utuh & lebih ekstrem; dicatat sebagai memori struktur.
-    2. *Proving Pivot Sesudah Control (`Timeline A`, `R17.1` & `R22.4`)*: `Control` baru lahir berstatus **`CANDIDATE`**. Ia baru naik menjadi **`PROVEN` (`Floor`/`Roof`)** setelah harga menyentuh Control dan membentuk `proving_pivot` di `PivotRegistry` dengan syarat kronologi **`c_ext_bar >= touch_bar >= control.birth_bar + 1`** (`c_ext_bar >= control.birth_bar + 1` untuk `K4-M` Near-Miss), `CANDIDATE` belum berstatus `EXPIRED`, **DAN** ikatan geometris `R22.4` terpenuhi: `c_ext` sendiri menyentuh/memenuhi kedekatan zona (`M1`: `low[c_ext] <= proximal` & `high[c_ext] >= distal`; `M2`: jarak `<= 0.5 * BaseWidth`; `M3`: jarak `<= k * ATR(14)`) **atau** terbentuk selama kunjungan aktif (`in_zone == True` pada `c_ext_bar` tanpa sempat keluar zona sejak `touch_bar`).
+    2. *Proving Pivot Sesudah Control (`Timeline A`, `R17.1` & `R22.4`)*: `Control` baru lahir berstatus **`CANDIDATE`**. Ia baru naik menjadi **`PROVEN` (`Floor`/`Roof`)** setelah harga menyentuh Control dan membentuk `proving_pivot` di `PivotRegistry` dengan syarat kronologi **`c_ext_bar >= touch_bar >= control.birth_bar + 1`** (`c_ext_bar >= control.birth_bar + 1` untuk `K4-M` Near-Miss), `CANDIDATE` belum berstatus `EXPIRED`, ikatan geometris `R22.4` terpenuhi (`c_ext` sendiri menyentuh/memenuhi kedekatan zona `M1`/`M2`/`M3` **atau** terbentuk selama kunjungan aktif `in_zone == True` pada `c_ext_bar` tanpa sempat keluar zona sejak `touch_bar`), **DAN syarat keluar zona (`Close Outside Proximal`)**: `close[t]` wajib menutup di luar `proximal` pada sisi pantulan (`close[t] > Floor.proximal` untuk RBR; `close[t] < Roof.proximal` untuk DBD). Jika `DetectPIVOT` terkonfirmasi saat `close[c0]` masih di dalam kotak, pivot ditahan sebagai `pending_proving_pivot` sampai bar pertama dengan `close[t]` menutup di luar `proximal` — dan jika ekstrem `c_ext` pivot tersebut tertembus sebelum `close` sempat keluar dari `proximal`, `pending_proving_pivot` dibatalkan dan menunggu pivot baru.
 - **Urutan Deterministik Loop 1 Bar `t` (`R23.1` — LOCKED)**:
   1. **Simulasi Order dari `t-1`**: Evaluasi order pending/aktif terhadap `[Open, High, Low, Close]` bar `t` (Gap `Open` $\to$ Limit `Fill` incl. `Gap Limit Fill` $\to$ `Hard SL` *wick* $\to$ `TP` / `Opposing Control` / `[NARUTO]` untuk posisi yang sudah terbuka sebelum `t` / mulai `t+1` $\to$ `Close CL` atomik di `Close[t]`).
   2. **Early Expiry `Close` & `W-Strict`**: Evaluasi invalidasi `Close` (`CL` pada `[0]` aktif, `distal` pada `CANDIDATE` & cadangan; plus `Wick` bila `W-Strict` aktif) **sebelum** promosi `PROVEN`.
@@ -211,7 +216,7 @@
 | ID Topik | Area | Status | Ringkasan Pertanyaan Terbuka |
 | :--- | :--- | :--- | :--- |
 | **Q1** | `DetectPIVOT` | `LOCKED` | Struktur 2 Jalur (NFC 2-candle & Impulsive Engulfing/RBD/DBR `low[c1] > open[c2]` / `high[c1] < open[c2]`) terkunci. Ambang `dominant body` ikut Q2; `min_departure` masuk Kage Bunshin. |
-| **Q2** | `DetectControl` | `LOCKED` | Struktur `1 Leg-In + (1..3) Base + 1 Leg-Out`, batas strict `open[Leg-In]` & break wick-to-wick Base (`close[Leg-Out]`), koordinat Base wick-to-wick, dan metrik Kage Bunshin (`1A/1B + Endurance + Placebo + Walk-Forward`) terkunci. |
+| **Q2** | `DetectControl` | `LOCKED` | Struktur `1 Leg-In + (1..3) Base + 1 Leg-Out`, batas strict `open[Leg-In]`, `proximal` dikunci pada Base, sub-varian uji Kage Bunshin `ControlBoundaryRule` (`BASE_ONLY` vs `BASE_PLUS_LEGOUT_DISTAL`) & `require_leg_out_break_leg_in` (`False` vs `True`), serta metrik Kage Bunshin (`1A/1B + Endurance + Placebo + Walk-Forward`) terkunci. |
 | **Q3** | `Touch & Expiry` | `LOCKED` | Visit State Machine (4 Clone reset incl. `DetectPIVOT`), hitung touch sejak `Leg-Out+1` (Pivot = #1), posisi hidup s/d close CL, close CL = hangus, serta matriks Kage Bunshin `Max Touch` (`2/3/4`) & `Wick Tembus Point` terkunci. |
 | **Q4** | `Lookback & Closely` | `LOCKED` | `ControlRegistry` + `PivotRegistry` (Timeline A), Snapshot CL mutlak + `BOS` otomatis geser, serta rancangan Kage Bunshin `K4-A..K4-F` (termasuk Fibo Inducement `0.382/0.618` & Closely Cara A `.2 vs .3`) terkunci. |
 | **Q5** | `Entry & Broker Guardrail` | `LOCKED` | Bagian 1 (`E1/E2/E3`, `E-A/E-B` via 3 Benchmark TP) & Bagian 2 (`K5-VIR` Virgin Area, `K5-CL` `-5%..-15%` vs `Base20`, `K5-HSL` Hard SL + Invariant anti-inverted SL, serta `Fixed-Risk 1R Non-Compounding` di Kage Bunshin vs `% Equity` di Forward Test) terkunci. |

@@ -6,6 +6,7 @@ import pytest
 
 from src.engine2.models import (
     Candle,
+    CloselyFiboRule,
     ControlStatus,
     ControlType,
     ControlZone,
@@ -199,3 +200,125 @@ def test_k4_e_fibo_discount_premium_and_k4_b_age_minutes() -> None:
     f0, f1, _, _ = creg.select_layers(2622.0, 2.0, None, None, 0, 0, cfg)
     assert f0 is not None and f0.control_id == 1
     assert f1 is None
+
+
+def test_closely_fibo_distance_and_intervening_control_guard() -> None:
+    """Verify Closely measures (prior_pivot vs distal)/span and never hijacks across an active control."""
+    preg = PivotRegistry()
+    # Swing span = 2620.0 - 2600.0 = 20.0
+    preg.add_pivots([
+        Pivot(1, "LOW", 5, 7, 2600.0, 2601.0, 2600.5, 2602.0, 2600.0, "A", "A_STRICT", 2.0),
+        Pivot(2, "HIGH", 10, 12, 2620.0, 2619.0, 2619.5, 2620.0, 2618.0, "A", "A_STRICT", 2.0),
+    ])
+
+    # Case 1: DBD distal=2618.0 is close to swing high 2620.0 -> depth = (2620 - 2618) / 20 = 0.10 <= 0.236
+    cfg_20 = Engine2Config(enable_closely=True, closely_fibo_rule=CloselyFiboRule.K4_F20_236)
+    creg = ControlRegistry()
+    c_near = ControlZone(
+        control_id=1, control_type=ControlType.DBD, birth_bar=15, birth_minute=15,
+        leg_in_bar=12, base_start_bar=13, base_end_bar=14, leg_out_bar=15,
+        proximal=2616.5, distal=2618.0, base_width=1.5, atr_birth=2.0, point=2618.0,
+    )
+    creg.add_control(c_near, preg, cfg_20)
+    assert c_near.closely_fibo_depth == pytest.approx(0.10)
+    assert c_near.has_extreme_swing_close is True
+    assert c_near.point == 2620.0
+
+    # Case 2: Second DBD below c_near (distal=2614.0) is blocked BOTH by depth 0.30 > 0.236
+    # AND by intervening c_near (2614.0 < 2618.0 < 2620.0) even under K4_F0_OFF!
+    c_far = ControlZone(
+        control_id=2, control_type=ControlType.DBD, birth_bar=17, birth_minute=17,
+        leg_in_bar=15, base_start_bar=16, base_end_bar=16, leg_out_bar=17,
+        proximal=2612.5, distal=2614.0, base_width=1.5, atr_birth=2.0, point=2614.0,
+    )
+    creg.add_control(c_far, preg, Engine2Config(enable_closely=True, closely_fibo_rule=CloselyFiboRule.K4_F0_OFF))
+    assert c_far.has_extreme_swing_close is False
+    assert c_far.point == 2614.0
+
+
+def test_proving_pivot_requires_close_outside_proximal_and_invalidates_swept_pending() -> None:
+    """Wide DBD: pivot formed while still closing inside [proximal..distal] stays CANDIDATE until close < proximal."""
+    cfg = Engine2Config(near_miss_rule=NearMissRule.M1_STRICT_OVERLAP, reset_rule=ResetRule.R1)
+    preg = PivotRegistry()
+    creg = ControlRegistry()
+    dbd = ControlZone(
+        control_id=1,
+        control_type=ControlType.DBD,
+        birth_bar=10,
+        birth_minute=10,
+        leg_in_bar=8,
+        base_start_bar=9,
+        base_end_bar=9,
+        leg_out_bar=10,
+        proximal=2600.0,
+        distal=2606.0,
+        base_width=6.0,
+        atr_birth=2.0,
+        status=ControlStatus.CANDIDATE,
+        point=2606.0,
+    )
+    creg.add_control(dbd, preg, cfg)
+
+    # Bar 11 touches wide DBD and peaks at 2604.0
+    creg.step_visit_state_machine(_c(11, 2599.5, 2604.0, 2599.0, 2603.2), [], lambda _: 0, cfg)
+    # Bar 13 confirms Pivot HIGH (c_ext=11 @ 2604.0), but close=2601.5 is STILL inside [2600..2606]!
+    piv1 = Pivot(
+        pivot_id=1, direction="HIGH", c_ext_bar=11, c0_bar=13, price=2604.0,
+        c_ext_open=2599.5, c_ext_close=2603.2, c_ext_high=2604.0, c_ext_low=2599.0,
+        jalur="A", pattern="A_STRICT", atr_at_c0=2.0,
+    )
+    creg.step_visit_state_machine(_c(13, 2602.5, 2602.8, 2601.0, 2601.5), [], lambda _: 0, cfg)
+    promoted = creg.step_promote_proven([piv1], _c(13, 2602.5, 2602.8, 2601.0, 2601.5), cfg)
+    assert promoted == []
+    assert dbd.status == ControlStatus.CANDIDATE
+    assert dbd.pending_proving_pivot_id == 1
+
+    # Bar 14 closes BELOW proximal (2599.4 < 2600.0) without breaking 2604.0 -> now promoted PROVEN!
+    c14 = _c(14, 2601.5, 2602.0, 2599.0, 2599.4)
+    creg.step_visit_state_machine(c14, [], lambda _: 0, cfg)
+    promoted2 = creg.step_promote_proven([], c14, cfg)
+    assert len(promoted2) == 1
+    assert dbd.status == ControlStatus.PROVEN
+    assert dbd.proving_pivot_id == 1
+    assert dbd.proving_bar == 14
+    assert dbd.pending_proving_pivot_id is None
+
+    # Scenario B: Pending pivot is swept above c_ext BEFORE closing outside proximal -> cleared, not promoted!
+    creg2 = ControlRegistry()
+    dbd2 = ControlZone(
+        control_id=2,
+        control_type=ControlType.DBD,
+        birth_bar=20,
+        birth_minute=20,
+        leg_in_bar=18,
+        base_start_bar=19,
+        base_end_bar=19,
+        leg_out_bar=20,
+        proximal=2600.0,
+        distal=2606.0,
+        base_width=6.0,
+        atr_birth=2.0,
+        status=ControlStatus.CANDIDATE,
+        point=2606.0,
+    )
+    creg2.add_control(dbd2, preg, cfg)
+    creg2.step_visit_state_machine(_c(21, 2599.5, 2603.0, 2599.0, 2602.2), [], lambda _: 0, cfg)
+    piv2 = Pivot(
+        pivot_id=2, direction="HIGH", c_ext_bar=21, c0_bar=23, price=2603.0,
+        c_ext_open=2599.5, c_ext_close=2602.2, c_ext_high=2603.0, c_ext_low=2599.0,
+        jalur="A", pattern="A_STRICT", atr_at_c0=2.0,
+    )
+    c23 = _c(23, 2602.0, 2602.2, 2600.8, 2601.0)
+    creg2.step_visit_state_machine(c23, [], lambda _: 0, cfg)
+    creg2.step_promote_proven([piv2], c23, cfg)
+    assert dbd2.pending_proving_pivot_id == 2
+
+    # Bar 24 spikes to 2604.5 (> 2603.0!) and then drops below proximal without a new pivot -> must NOT promote on old piv2
+    c24 = _c(24, 2601.0, 2604.5, 2598.5, 2599.0)
+    creg2.step_visit_state_machine(c24, [], lambda _: 0, cfg)
+    promoted3 = creg2.step_promote_proven([], c24, cfg)
+    assert promoted3 == []
+    assert dbd2.status == ControlStatus.CANDIDATE
+    assert dbd2.pending_proving_pivot_id is None
+
+
