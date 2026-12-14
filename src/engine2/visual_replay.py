@@ -38,6 +38,8 @@ from src.engine2.trading_area import (
 
 DEFAULT_PARQUET_PATH = Path("data/parquet/XAUUSD/M1/XAUUSD_M1_2003_2026.parquet")
 DEFAULT_REPLAY_OUTPUT_PATH = Path("reports/engine2_replay_state.json")
+MAX_RANGE_DISPLAY_BARS = 5000
+AUTO_WARMUP_TIERS = (1440, 4320, 10080, 21600, 43200, 75000)
 
 _TF_MINUTES = {"M1": 1, "M3": 3, "M5": 5, "M15": 15, "M30": 30}
 
@@ -116,6 +118,7 @@ def load_replay_candles(
     timeframe: str = "M1",
     display_bars: int = 160,
     warmup_bars: int = 1440,
+    end_date: Optional[str | date] = None,
 ) -> tuple[list[Candle], int]:
     """Load warmup + display window candles strictly <= 2025-12-31."""
     if not parquet_path.exists():
@@ -124,18 +127,32 @@ def load_replay_candles(
     d = date.fromisoformat(target_date) if isinstance(target_date, str) else target_date
     _validate_pre_oos_date(d)
 
+    d_end: Optional[date] = None
+    if end_date is not None and str(end_date).strip():
+        d_end = date.fromisoformat(end_date) if isinstance(end_date, str) else end_date
+        _validate_pre_oos_date(d_end)
+        if d_end < d:
+            raise ValueError(
+                f"INVALID_DATE_RANGE: end_date {d_end.isoformat()} cannot be earlier than start_date {d.isoformat()}"
+            )
+
     tf = timeframe.upper()
     if tf not in _TF_MINUTES:
         raise ValueError(f"Unsupported replay timeframe: {timeframe}")
 
     mult = _TF_MINUTES[tf]
-    total_tf_bars = warmup_bars + display_bars
-    # Add calendar padding (weekends/holidays) so warmup + display are well-covered
-    cal_days_back = max(5, ((total_tf_bars * mult) // 1200) + 5)
-    window_start = datetime(d.year, d.month, d.day) - timedelta(days=cal_days_back)
-    window_end = datetime(d.year, d.month, d.day) + timedelta(days=max(3, (display_bars * mult) // 900 + 2))
-    if window_end >= datetime(2026, 1, 1):
-        window_end = datetime(2025, 12, 31, 23, 59, 59)
+    if d_end is not None:
+        cal_days_back = max(10, ((warmup_bars * mult) // 800) + 10)
+        window_start = datetime(d.year, d.month, d.day) - timedelta(days=cal_days_back)
+        window_end = datetime(d_end.year, d_end.month, d_end.day, 23, 59, 59)
+    else:
+        total_tf_bars = warmup_bars + display_bars
+        # Add calendar padding (weekends/holidays) so warmup + display are well-covered
+        cal_days_back = max(10, ((total_tf_bars * mult) // 800) + 10)
+        window_start = datetime(d.year, d.month, d.day) - timedelta(days=cal_days_back)
+        window_end = datetime(d.year, d.month, d.day) + timedelta(days=max(3, (display_bars * mult) // 900 + 2))
+        if window_end >= datetime(2026, 1, 1):
+            window_end = datetime(2025, 12, 31, 23, 59, 59)
 
     lf = pl.scan_parquet(parquet_path).filter(
         (pl.col("timestamp") >= pl.lit(window_start))
@@ -156,28 +173,112 @@ def load_replay_candles(
             anchor_idx = idx
             break
     else:
+        if d_end is not None:
+            raise ValueError(f"No {tf} bars found in range {d.isoformat()} .. {d_end.isoformat()}")
         anchor_idx = max(0, len(ts_list) - display_bars)
 
     start_idx = max(0, anchor_idx - warmup_bars)
-    end_idx = min(len(ts_list), anchor_idx + display_bars)
+    if d_end is not None:
+        end_dt_limit = datetime(d_end.year, d_end.month, d_end.day, 23, 59, 59)
+        end_idx = anchor_idx
+        while end_idx < len(ts_list) and ts_list[end_idx] <= end_dt_limit:
+            end_idx += 1
+        if end_idx <= anchor_idx:
+            raise ValueError(f"No {tf} bars found in range {d.isoformat()} .. {d_end.isoformat()}")
+        if end_idx - anchor_idx > MAX_RANGE_DISPLAY_BARS:
+            end_idx = anchor_idx + MAX_RANGE_DISPLAY_BARS
+    else:
+        end_idx = min(len(ts_list), anchor_idx + display_bars)
+
     sliced = df_tf.slice(start_idx, end_idx - start_idx)
     display_offset = anchor_idx - start_idx
     candles = build_candles_from_polars(sliced)
     return candles, display_offset
 
 
+def _warmup_has_2_plus_2_layers(candles_prefix: Sequence[Candle], cfg: Engine2Config) -> bool:
+    """Check whether causal simulation over warmup prefix yields F0, F1, R0, R1 before display starts."""
+    if not candles_prefix:
+        return False
+    sim = Engine2Simulator(cfg)
+    sim.run(candles_prefix)
+    last_c = candles_prefix[-1]
+    if last_c.atr14 <= 0.0:
+        return False
+    snap_buy = sim.snapshots.get(Direction.BUY)
+    snap_sell = sim.snapshots.get(Direction.SELL)
+    eff_f0 = (
+        snap_buy.anchor_control_id
+        if snap_buy is not None and sim._open_positions_for_direction(Direction.BUY)
+        else sim._prev_floor_0_id
+    )
+    eff_r0 = (
+        snap_sell.anchor_control_id
+        if snap_sell is not None and sim._open_positions_for_direction(Direction.SELL)
+        else sim._prev_roof_0_id
+    )
+    f0, f1, r0, r1 = sim.control_registry.select_layers(
+        close_price=last_c.close,
+        atr14=last_c.atr14,
+        cfg=cfg,
+        prev_floor_0_id=eff_f0,
+        prev_roof_0_id=eff_r0,
+        floor_open_positions=len(sim._open_positions_for_direction(Direction.BUY)),
+        roof_open_positions=len(sim._open_positions_for_direction(Direction.SELL)),
+    )
+    return all(x is not None for x in (f0, f1, r0, r1))
+
+
+def load_auto_warmup_replay_candles(
+    parquet_path: Path,
+    target_date: str | date,
+    cfg: Engine2Config,
+    display_bars: int = 160,
+    min_warmup_bars: int = 1440,
+    end_date: Optional[str | date] = None,
+) -> tuple[list[Candle], int, bool]:
+    """Incrementally expand warmup lookback until F0, F1, R0, R1 are found or cap/ATH reached."""
+    tiers = [t for t in AUTO_WARMUP_TIERS if t >= min_warmup_bars]
+    if not tiers or tiers[0] > min_warmup_bars:
+        tiers = [min_warmup_bars] + tiers
+
+    best_candles: list[Candle] = []
+    best_offset = 0
+    prev_offset = -1
+    for tier in tiers:
+        candles, display_offset = load_replay_candles(
+            parquet_path=parquet_path,
+            target_date=target_date,
+            timeframe=cfg.timeframe,
+            display_bars=display_bars,
+            warmup_bars=tier,
+            end_date=end_date,
+        )
+        best_candles, best_offset = candles, display_offset
+        if _warmup_has_2_plus_2_layers(candles[:display_offset], cfg):
+            return candles, display_offset, True
+        # Stop early if dataset history is exhausted and expanding tier adds no new bars
+        if prev_offset >= 0 and display_offset <= prev_offset:
+            break
+        prev_offset = display_offset
+    return best_candles, best_offset, False
+
+
 def build_engine2_replay_payload(
     *,
     parquet_path: Path = DEFAULT_PARQUET_PATH,
     target_date: str | date = "2024-01-15",
+    end_date: Optional[str | date] = None,
     timeframe: str = "M1",
     display_bars: int = 160,
     warmup_bars: int = 1440,
+    auto_warmup: bool = False,
     entry_mode: str = "E1_GRID",
     reset_rule: str = "R1",
     opp_action: str = "P2_PARTIAL_BEP",
     closely_rule: str = "K4_F38_382",
     jalur_a: str = "A_STRICT",
+    r3_free: bool = False,
     candles_override: Optional[Sequence[Candle]] = None,
     display_offset_override: int = 0,
 ) -> dict[str, Any]:
@@ -196,6 +297,7 @@ def build_engine2_replay_payload(
     cfg = Engine2Config(
         timeframe=timeframe.upper(),
         jalur_a_rule=jalur_a_enum,
+        r3_require_dominant_body=not r3_free,
         entry_mode=EntryMode(entry_mode),
         reset_rule=ResetRule(reset_rule),
         opp_action_rule=OppActionRule(opp_action),
@@ -203,6 +305,7 @@ def build_engine2_replay_payload(
         closely_fibo_rule=closely_enum,
     )
 
+    layers_ready_at_start = False
     if candles_override is not None:
         candles = list(candles_override)
         display_offset = max(0, min(display_offset_override, max(0, len(candles) - 1)))
@@ -210,20 +313,39 @@ def build_engine2_replay_payload(
     else:
         d = date.fromisoformat(target_date) if isinstance(target_date, str) else target_date
         _validate_pre_oos_date(d)
-        date_label = d.isoformat()
-        candles, display_offset = load_replay_candles(
-            parquet_path=parquet_path,
-            target_date=d,
-            timeframe=cfg.timeframe,
-            display_bars=display_bars,
-            warmup_bars=warmup_bars,
-        )
+        d_end = None
+        if end_date is not None and str(end_date).strip():
+            d_end = date.fromisoformat(end_date) if isinstance(end_date, str) else end_date
+            _validate_pre_oos_date(d_end)
+            date_label = f"{d.isoformat()}..{d_end.isoformat()}" if d_end != d else d.isoformat()
+        else:
+            date_label = d.isoformat()
+        if auto_warmup:
+            candles, display_offset, layers_ready_at_start = load_auto_warmup_replay_candles(
+                parquet_path=parquet_path,
+                target_date=d,
+                cfg=cfg,
+                display_bars=display_bars,
+                min_warmup_bars=warmup_bars,
+                end_date=d_end,
+            )
+        else:
+            candles, display_offset = load_replay_candles(
+                parquet_path=parquet_path,
+                target_date=d,
+                timeframe=cfg.timeframe,
+                display_bars=display_bars,
+                warmup_bars=warmup_bars,
+                end_date=d_end,
+            )
+            layers_ready_at_start = _warmup_has_2_plus_2_layers(candles[:display_offset], cfg)
 
     sim = Engine2Simulator(cfg)
     frames: list[dict[str, Any]] = []
     bars_json: list[dict[str, Any]] = []
     all_pivots_json: list[dict[str, Any]] = []
     seen_pivot_ids: set[int] = set()
+    display_min_keep = max(0, display_offset - 200)
 
     for t, candle in enumerate(candles):
         prev_candle = candles[t - 1] if t > 0 else None
@@ -284,15 +406,16 @@ def build_engine2_replay_payload(
                     sim._recent_swing_high_bar = p.c_ext_bar
                 if p.pivot_id not in seen_pivot_ids:
                     seen_pivot_ids.add(p.pivot_id)
-                    all_pivots_json.append({
-                        "pivot_id": p.pivot_id,
-                        "direction": p.direction,
-                        "c_ext_bar": p.c_ext_bar,
-                        "c0_bar": p.c0_bar,
-                        "price": round(p.price, 3),
-                        "jalur": p.jalur,
-                        "pattern": p.pattern,
-                    })
+                    if p.c_ext_bar >= display_min_keep:
+                        all_pivots_json.append({
+                            "pivot_id": p.pivot_id,
+                            "direction": p.direction,
+                            "c_ext_bar": p.c_ext_bar,
+                            "c0_bar": p.c0_bar,
+                            "price": round(p.price, 3),
+                            "jalur": p.jalur,
+                            "pattern": p.pattern,
+                        })
                 events_at_bar.append({
                     "kind": "PIVOT",
                     "msg": f"Pivot {p.direction} ({p.pattern}) c_ext={p.c_ext_bar} @ {p.price:.2f}",
@@ -396,16 +519,17 @@ def build_engine2_replay_payload(
                         })
 
         t_sec = int(candle.timestamp_ns // 1_000_000_000)
-        bars_json.append({
-            "bar_index": candle.bar_index,
-            "time": t_sec,
-            "open": round(candle.open, 3),
-            "high": round(candle.high, 3),
-            "low": round(candle.low, 3),
-            "close": round(candle.close, 3),
-            "spread": round(candle.spread, 3),
-            "atr14": round(candle.atr14, 3),
-        })
+        if t >= display_min_keep:
+            bars_json.append({
+                "bar_index": candle.bar_index,
+                "time": t_sec,
+                "open": round(candle.open, 3),
+                "high": round(candle.high, 3),
+                "low": round(candle.low, 3),
+                "close": round(candle.close, 3),
+                "spread": round(candle.spread, 3),
+                "atr14": round(candle.atr14, 3),
+            })
 
         # Capture display frames strictly from display_offset onward
         if t >= display_offset:
@@ -518,6 +642,10 @@ def build_engine2_replay_payload(
         "opp_action": cfg.opp_action_rule.value,
         "closely_rule": "OFF" if not cfg.enable_closely else cfg.closely_fibo_rule.value,
         "jalur_a": cfg.jalur_a_rule.value,
+        "r3_free": not cfg.r3_require_dominant_body,
+        "auto_warmup": auto_warmup,
+        "warmup_bars_used": display_offset,
+        "layers_ready_at_start": layers_ready_at_start,
         "display_offset": display_offset,
         "total_bars": len(bars_json),
         "bars": bars_json,

@@ -703,7 +703,9 @@ class InstitutionalDashboardHandler(BaseHTTPRequestHandler):
         elif path == "/api/engine2/replay":
             qs = parse_qs(parsed.query)
             tf = qs.get("tf", ["M1"])[0].upper()
-            target_date = qs.get("date", ["2024-01-15"])[0]
+            target_date = (qs.get("start_date", [None])[0] or qs.get("date", ["2024-01-15"])[0]).strip()
+            raw_end_date = (qs.get("end_date", [""])[0] or "").strip()
+            end_date = raw_end_date if raw_end_date else None
             try:
                 bars = max(60, min(1500, int(qs.get("bars", ["500"])[0])))
             except ValueError:
@@ -713,21 +715,48 @@ class InstitutionalDashboardHandler(BaseHTTPRequestHandler):
             opp_action = qs.get("opp_action", ["P2_PARTIAL_BEP"])[0]
             closely_rule = qs.get("closely", ["K4_F38_382"])[0]
             jalur_a = qs.get("jalur_a", ["A_STRICT"])[0]
+            r3_free = qs.get("r3_free", ["0"])[0].lower() in ("1", "true", "yes")
+            warmup_param = qs.get("warmup", ["auto"])[0].strip().lower()
+            if warmup_param == "auto":
+                auto_warmup = True
+                warmup_bars = 1440
+            else:
+                auto_warmup = False
+                try:
+                    warmup_bars = max(100, min(43200, int(warmup_param)))
+                except ValueError:
+                    warmup_bars = 1440
             refresh = qs.get("refresh", ["0"])[0] == "1"
 
-            cache_key = (tf, target_date, bars, entry_mode, reset_rule, opp_action, closely_rule, jalur_a)
+            cache_key = (
+                tf,
+                target_date,
+                end_date,
+                bars,
+                warmup_param,
+                entry_mode,
+                reset_rule,
+                opp_action,
+                closely_rule,
+                jalur_a,
+                r3_free,
+            )
             try:
                 if refresh or cache_key not in _ENGINE2_REPLAY_CACHE:
                     from src.engine2.visual_replay import build_engine2_replay_payload
                     payload = build_engine2_replay_payload(
                         target_date=target_date,
+                        end_date=end_date,
                         timeframe=tf,
                         display_bars=bars,
+                        warmup_bars=warmup_bars,
+                        auto_warmup=auto_warmup,
                         entry_mode=entry_mode,
                         reset_rule=reset_rule,
                         opp_action=opp_action,
                         closely_rule=closely_rule,
                         jalur_a=jalur_a,
+                        r3_free=r3_free,
                     )
                     _ENGINE2_REPLAY_CACHE[cache_key] = payload
                 self._set_json_headers(200)

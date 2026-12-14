@@ -210,8 +210,10 @@ class Engine2Simulator:
         high_ask = candle.high + candle.spread
 
         remaining_pending: list[OrderIntent] = []
+        gapped_bad_cycles: set[int] = set()
         for order in self.pending_orders:
             filled_price: Optional[float] = None
+            gapped_limit_invalid = False
             if order.order_kind == "MARKET_OPEN":
                 # R24.2 E3 gap guard
                 if order.direction == Direction.BUY:
@@ -231,20 +233,26 @@ class Engine2Simulator:
                     if not gapped_bad and not gapped_past_tp:
                         filled_price = open_bid
             else:
-                # LIMIT order (R7 Bid/Ask + R9 Gap Limit Fill)
+                # LIMIT order (R7 Bid/Ask + R9 Gap Limit Fill with broker CL/SL gap invariant)
                 if order.direction == Direction.BUY:
-                    if open_ask < order.entry_price:
+                    if open_ask <= order.cl_price or open_ask < order.hard_sl + self.cfg.min_buffer_pts:
+                        gapped_limit_invalid = True
+                        gapped_bad_cycles.add(order.cycle_id)
+                    elif open_ask < order.entry_price:
                         filled_price = open_ask
                     elif low_ask <= order.entry_price:
                         filled_price = order.entry_price
                 else:
-                    if open_bid > order.entry_price:
+                    if open_bid >= order.cl_price or open_bid > order.hard_sl - self.cfg.min_buffer_pts:
+                        gapped_limit_invalid = True
+                        gapped_bad_cycles.add(order.cycle_id)
+                    elif open_bid > order.entry_price:
                         filled_price = open_bid
                     elif candle.high >= order.entry_price:
                         filled_price = order.entry_price
 
             if filled_price is not None:
-                # Guard: if Gap Limit Fill landed past Hard SL, record fill & immediately hit Hard SL at Open
+                # Guard: if intra-bar low/high reaches Hard SL on fill bar, 1c stops out immediately
                 self._cycles_opened.add(order.cycle_id)
                 self.open_positions.append(
                     PositionState(
@@ -264,10 +272,10 @@ class Engine2Simulator:
                         comment=order.comment,
                     )
                 )
-            elif order.order_kind == "LIMIT":
+            elif order.order_kind == "LIMIT" and not gapped_limit_invalid:
                 remaining_pending.append(order)
 
-        self.pending_orders = remaining_pending
+        self.pending_orders = [o for o in remaining_pending if o.cycle_id not in gapped_bad_cycles]
 
         # 1c. Hard SL / BEP / Trail SL (Gap Open & intra-bar wick) + atomic pending cancel (R8, R13, R15)
         def _sl_reason(pos_obj: PositionState, is_gap: bool) -> str:

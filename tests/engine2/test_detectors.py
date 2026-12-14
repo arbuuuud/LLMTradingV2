@@ -285,3 +285,33 @@ def test_detect_pivot_left_k2_blocks_bear_impulse_dbd_and_interleaved_picks_high
         assert highs == expected_bars
 
 
+def test_detect_pivot_r3_free_allows_2c_engulf_with_wick_but_rejects_wick_only() -> None:
+    """When r3_require_dominant_body=False:
+    - 2-candle close break (close < c1.low) with long upper wick (body < 60%) MUST become B_2C_ENGULF pivot.
+    - Wick-only sweep without close breaking c1.low MUST still be rejected.
+    """
+    base = [_c(i, 2600.0, 2601.0, 2599.0, 2600.5) for i in range(14)]
+    # Bar 14: bullish peak (2602..2605, low=2602.0)
+    # Bar 15: bearish with upper wick (open=2604.5, high=2604.9, low=2601.2, close=2601.5 -> body=3.0/rng=3.7? wait make body=45%:
+    # open=2603.2, high=2604.9, low=2601.2, close=2601.5 -> body=1.7, rng=3.7 -> 45.9% < 60%, close < bar14.low(2602.0))
+    seq_close_break = base + [
+        _c(14, 2602.2, 2605.0, 2602.0, 2604.5),
+        _c(15, 2603.2, 2604.9, 2601.2, 2601.5),
+    ]
+    cfg_strict = Engine2Config(jalur_a_rule=JalurARule.A_INTERLEAVED, r3_require_dominant_body=True, atr_period=14)
+    cfg_r3_free = Engine2Config(jalur_a_rule=JalurARule.A_INTERLEAVED, r3_require_dominant_body=False, atr_period=14)
+
+    assert detect_pivots_at_bar(seq_close_break, 15, cfg_strict, lambda: 1) == []
+    pivs = detect_pivots_at_bar(seq_close_break, 15, cfg_r3_free, lambda: 1)
+    assert len(pivs) == 1
+    assert pivs[0].direction == "HIGH"
+    assert pivs[0].pattern == "B_2C_ENGULF"
+
+    # Wick-only (low sweeps 2601.0 < bar14.low=2602.0, but close=2602.5 >= bar14.low) must NOT become pivot
+    seq_wick_only = base + [
+        _c(14, 2602.2, 2605.0, 2602.0, 2604.5),
+        _c(15, 2604.0, 2604.8, 2601.0, 2602.5),
+    ]
+    assert detect_pivots_at_bar(seq_wick_only, 15, cfg_r3_free, lambda: 1) == []
+
+

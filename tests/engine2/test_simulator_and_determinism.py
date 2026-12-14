@@ -150,6 +150,26 @@ def test_gap_limit_fill_and_worst_case_intrabars_r8_r9() -> None:
     assert sim3.open_positions == []
     assert sim3.trades == []
 
+    # 4. LIMIT gap beyond CL / Hard SL (e.g. weekend -47pt gap): must NOT fill with negative CL distance
+    sim4 = Engine2Simulator(cfg)
+    sim4.pending_orders.extend([
+        OrderIntent(
+            order_id=1, cycle_id=4, control_id=1, direction=Direction.BUY,
+            order_kind="LIMIT", layer_idx=1, entry_price=4105.0, cl_price=4096.57,
+            hard_sl=4080.0, tp_price=4140.0, risk_slice=0.5, comment="E2_M1_1_T1_L1", created_bar=19,
+        ),
+        OrderIntent(
+            order_id=2, cycle_id=4, control_id=1, direction=Direction.BUY,
+            order_kind="LIMIT", layer_idx=2, entry_price=4100.0, cl_price=4096.57,
+            hard_sl=4080.0, tp_price=4140.0, risk_slice=0.5, comment="E2_M1_1_T1_L2", created_bar=19,
+        ),
+    ])
+    c_big_gap = Candle(20, 20, 4064.05, 4070.0, 4060.0, 4068.0, 1.99, 3.0, 20)
+    sim4._step_1_orders_and_positions(c_big_gap)
+    assert sim4.open_positions == []
+    assert sim4.trades == []
+    assert sim4.pending_orders == []
+
 
 def test_p2_opposing_partial_converts_remaining_to_runner_and_labels_bep_sl():
     """Remaining deeper layers become runner (tp_price=None) on P2, and BEP/Trail SL exits use BEP_SL/TRAIL_SL."""
