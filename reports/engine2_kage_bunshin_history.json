@@ -1415,5 +1415,53 @@
         "status": "REJECTED"
       }
     ]
+  },
+  {
+    "wave": 3,
+    "decision_ref": "E2-W3-UNIFIED-PAC",
+    "title": "Wave 3 Unified PAC: Control (RBR/DBD Priority) + Pivot + PDHL Sweep-Reclaim",
+    "clones_count": 2,
+    "dataset_bars": "IS-Train 2016-2024 + IS-Val 2025 | Max bar 2026-09-15 23:45:00+00:00",
+    "objective": "Evaluasi arsitektur final Unified PAC (D1+H4 EMA50+Slope + H4 ER>=0.24 + Freight-Train + R8 Gap-Open + MAX_2_PER_DIR).",
+    "hypothesis_tested": "1-Bar Sweep-Reclaim berurutan Control > Pivot > PDHL pada tren H4 efisien lolos IS-Train, Cost Stress 6x, IS-Val 2025, & OOS 2026+.",
+    "methodology_architecture": "R8 Gap-Open, No Same-Bar TP, Bid/Ask Spread + 0.05..0.30 pt Slippage, Fixed-Risk 1R, Hard Cap 2R/Arah.",
+    "champion_id": "UNIFIED_PAC_5_MAX_2_PER_DIR",
+    "champion_desc": "M15/M30 Control E3 (leg=1.2) + M15/M30 Pivot Sweep (dep=1.5) + H1 PDHL Sweep | D1+H4 EMA50 & ER>=0.24 | Cap 2R",
+    "champion_metrics": {
+      "is_train_sum_r": "+80.78R",
+      "is_train_exp_r": "+0.2383R (t=+2.45)",
+      "is_val_2025_sum_r": "+26.83R",
+      "is_val_2025_pf": "2.16",
+      "oos_2026_summary": "OOS 2026+ (11t): -1.78R (Exp -0.1620R, PF 0.68, WR 36.4%)"
+    },
+    "key_findings": [
+      "IS-Train (2016-24): 339 trades (37.7/y), +80.78R, Exp +0.2383R, PF 1.50, DD 13.48R, 7/9 thn positif.",
+      "IS-Val (2025 frozen): 51 trades, +26.83R, Exp +0.5260R, PF 2.16, DD 7.13R.",
+      "OOS 2026+ (11t): -1.78R (Exp -0.1620R, PF 0.68, WR 36.4%)"
+    ],
+    "full_leaderboard": [
+      {
+        "rank": 1,
+        "clone_id": "UNIFIED_PAC_5_MAX_2_PER_DIR",
+        "description": "Train +80.8R (PF 1.50) | Val25 +26.8R | OOS 2026+ (11t): -1.78R (Exp -0.1620R, PF 0.68, WR 36.4%)",
+        "net_pnl": "+26.83R (Val25)",
+        "max_dd": "13.5R (Train)",
+        "win_rate": "38.9%",
+        "max_streak": "12",
+        "trades": 401,
+        "status": "HOLD"
+      },
+      {
+        "rank": 2,
+        "clone_id": "PURE_PAC_4_MAX_1_PER_DIR",
+        "description": "M15/M30 Control+Pivot Only | Train +46.2R (PF 1.43) | Val25 +10.7R",
+        "net_pnl": "+10.70R (Val25)",
+        "max_dd": "12.3R (Train)",
+        "win_rate": "33.8%",
+        "max_streak": "12",
+        "trades": 253,
+        "status": "RUNNER_UP"
+      }
+    ]
   }
 ]

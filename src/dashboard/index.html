@@ -403,10 +403,21 @@
             </div>
           </div>
 
+          <!-- Before vs After Evolution Strip (Wave 2 HOLD vs Wave 3 Unified PAC) -->
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-slate-900/70 border border-slate-800/90 text-[11px] font-mono">
+            <span class="text-slate-400">
+              <strong class="text-rose-400">Wave 2 HOLD:</strong> EqExp -0.055R (IS) / -0.140R (Val25)
+            </span>
+            <span class="text-slate-400">
+              <strong class="text-emerald-400">Wave 3 Unified PAC (Cap 2R):</strong> +80.78R (PF 1.50 IS) • +26.83R (PF 2.16 Val25) • <strong class="text-amber-300">OOS 2026: -1.78R (11t, HOLD)</strong>
+            </span>
+          </div>
+
           <!-- Parameter & Date Controls (Strictly <= 2025-12-31) -->
           <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-slate-800/80 text-xs font-mono">
-            <select id="e2-ctrl-cfg-preset" onchange="applyE2ConfigPreset()" class="bg-amber-950/60 border border-amber-500/50 rounded-lg px-2.5 py-1.5 text-amber-200 font-semibold" title="Bandingkan Stage 2 Baseline vs Kage Bunshin Wave 1 Winner">
+            <select id="e2-ctrl-cfg-preset" onchange="applyE2ConfigPreset()" class="bg-amber-950/60 border border-amber-500/50 rounded-lg px-2.5 py-1.5 text-amber-200 font-semibold" title="Bandingkan Stage 2 Baseline vs Wave 1 vs Wave 3 Unified PAC">
               <option value="wave1" selected>Config: Wave 1 Winner (Q1-Q4)</option>
+              <option value="unified_w3">Config: Wave 3 Unified PAC (M15/E3)</option>
               <option value="baseline">Config: Stage 2 Baseline (Legacy)</option>
               <option value="custom">Config: Custom</option>
             </select>
@@ -434,8 +445,9 @@
               <option value="E2_SINGLE">Entry: E2 Single</option>
               <option value="E3_REACTION">Entry: E3 Reaction</option>
             </select>
-            <select id="e2-ctrl-legout" onchange="onE2CustomConfigChange()" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" title="Min Leg-Out ATR (Wave 1: 1.50 ATR)">
+            <select id="e2-ctrl-legout" onchange="onE2CustomConfigChange()" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" title="Min Leg-Out ATR (Wave 1: 1.50 ATR | Wave 3: 1.20 ATR)">
               <option value="1.5" selected>Leg-Out: 1.5 ATR (Wave 1)</option>
+              <option value="1.2">Leg-Out: 1.2 ATR (Wave 3)</option>
               <option value="1.0">Leg-Out: 1.0 ATR</option>
               <option value="0.5">Leg-Out: 0.5 ATR (Base)</option>
             </select>
@@ -2695,7 +2707,18 @@
       const pivEl = document.getElementById('e2-ctrl-jalur-a');
       if (mode === 'wave1') {
         if (tfEl && tfEl.value === 'M1') tfEl.value = 'M5';
+        const entEl = document.getElementById('e2-ctrl-entry');
+        if (entEl) entEl.value = 'E1_GRID';
         if (legEl) legEl.value = '1.5';
+        if (rstEl) rstEl.value = 'R3';
+        if (clsEl) clsEl.value = 'K4_F0_OFF';
+        if (pivEl) pivEl.value = 'A_STRICT';
+        loadEngine2Replay(true);
+      } else if (mode === 'unified_w3') {
+        if (tfEl) tfEl.value = 'M15';
+        const entEl = document.getElementById('e2-ctrl-entry');
+        if (entEl) entEl.value = 'E3_REACTION';
+        if (legEl) legEl.value = '1.2';
         if (rstEl) rstEl.value = 'R3';
         if (clsEl) clsEl.value = 'K4_F0_OFF';
         if (pivEl) pivEl.value = 'A_STRICT';
