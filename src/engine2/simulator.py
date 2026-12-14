@@ -63,6 +63,13 @@ class SimulationResult:
     pivots_count: int
     controls_count: int
     proven_count: int
+    worst_cycle_loss_r: float = 0.0
+    buy_cycles: int = 0
+    sell_cycles: int = 0
+    buy_expectancy_r: float = 0.0
+    sell_expectancy_r: float = 0.0
+    cl_exit_cycles: int = 0
+    win_cycles: int = 0
 
 
 @dataclass(slots=True)
@@ -690,6 +697,22 @@ class Engine2Simulator:
         )
         proven_cnt = sum(1 for c in all_ctrls if c.proving_bar is not None)
 
+        cycle_pnl: dict[int, float] = {}
+        cycle_dir: dict[int, Direction] = {}
+        cycle_cl_hit: set[int] = set()
+        for tr in self.trades:
+            cycle_pnl[tr.cycle_id] = cycle_pnl.get(tr.cycle_id, 0.0) + tr.pnl_r
+            cycle_dir[tr.cycle_id] = tr.direction
+            if "CL" in tr.exit_reason or "HARD_SL" in tr.exit_reason:
+                cycle_cl_hit.add(tr.cycle_id)
+
+        worst_cycle_loss_r = min(0.0, min(cycle_pnl.values())) if cycle_pnl else 0.0
+        buy_cycles = sum(1 for d in cycle_dir.values() if d == Direction.BUY)
+        sell_cycles = sum(1 for d in cycle_dir.values() if d == Direction.SELL)
+        buy_exp = (buy_net / buy_cycles) if buy_cycles > 0 else 0.0
+        sell_exp = (sell_net / sell_cycles) if sell_cycles > 0 else 0.0
+        win_cycles = sum(1 for v in cycle_pnl.values() if v > 0.0)
+
         return SimulationResult(
             trades=self.trades,
             total_cycles=n_cycles,
@@ -706,6 +729,13 @@ class Engine2Simulator:
             pivots_count=len(self.pivot_registry.pivots),
             controls_count=len(all_ctrls),
             proven_count=proven_cnt,
+            worst_cycle_loss_r=worst_cycle_loss_r,
+            buy_cycles=buy_cycles,
+            sell_cycles=sell_cycles,
+            buy_expectancy_r=buy_exp,
+            sell_expectancy_r=sell_exp,
+            cl_exit_cycles=len(cycle_cl_hit),
+            win_cycles=win_cycles,
         )
 
 
