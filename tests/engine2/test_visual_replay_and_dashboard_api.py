@@ -140,11 +140,15 @@ def test_dashboard_multi_engine_isolation_and_r31_accounts_api(
         assert "OOS_SEAL_VIOLATION" in err_oos["error"]
 
         if DEFAULT_PARQUET_PATH.exists():
-            st_rep, rep = _http_json(f"{base}/api/engine2/replay?tf=M3&date=2024-01-15&bars=80&closely=K4_F38_382")
+            st_rep, rep = _http_json(f"{base}/api/engine2/replay?tf=M3&date=2024-01-15&bars=80&closely=K4_F38_382&jalur_a=A_INTERLEAVED")
             assert st_rep == 200
             assert rep["engine_id"] == "engine2_pac"
             assert rep["closely_rule"] == "K4_F38_382"
+            assert rep["jalur_a"] == "A_INTERLEAVED"
+            assert "display_summary" in rep
             assert len(rep["frames"]) >= 80
+            if rep["frames"][-1]["controls"]:
+                assert "has_pending_proving_pivot" in rep["frames"][-1]["controls"][0]
 
         # 3. R31 independent engine_2_active & engine_2_timeframes
         st, accs = _http_json(f"{base}/api/accounts")

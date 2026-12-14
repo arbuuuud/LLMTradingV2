@@ -22,6 +22,7 @@ from src.engine2.models import (
     Direction,
     Engine2Config,
     EntryMode,
+    JalurARule,
     OppActionRule,
     ResetRule,
     TradeRecord,
@@ -75,6 +76,10 @@ def _serialize_zone(
         "extreme_swing_price": round(zone.extreme_swing_price, 3) if zone.extreme_swing_price is not None else None,
         "proving_bar": zone.proving_bar,
         "proving_pivot_id": zone.proving_pivot_id,
+        "has_pending_proving_pivot": zone.pending_proving_pivot_id is not None,
+        "pending_proving_ext_price": round(zone.pending_proving_ext_price, 3)
+        if zone.pending_proving_ext_price is not None
+        else None,
         "expired_bar": zone.expired_bar,
         "expired_reason": zone.expired_reason,
     }
@@ -172,6 +177,7 @@ def build_engine2_replay_payload(
     reset_rule: str = "R1",
     opp_action: str = "P2_PARTIAL_BEP",
     closely_rule: str = "K4_F38_382",
+    jalur_a: str = "A_STRICT",
     candles_override: Optional[Sequence[Candle]] = None,
     display_offset_override: int = 0,
 ) -> dict[str, Any]:
@@ -182,8 +188,14 @@ def build_engine2_replay_payload(
         if enable_closely and closely_rule in {e.value for e in CloselyFiboRule}
         else CloselyFiboRule.K4_F38_382
     )
+    jalur_a_enum = (
+        JalurARule(jalur_a)
+        if jalur_a in {e.value for e in JalurARule}
+        else JalurARule.A_STRICT
+    )
     cfg = Engine2Config(
         timeframe=timeframe.upper(),
+        jalur_a_rule=jalur_a_enum,
         entry_mode=EntryMode(entry_mode),
         reset_rule=ResetRule(reset_rule),
         opp_action_rule=OppActionRule(opp_action),
@@ -261,8 +273,9 @@ def build_engine2_replay_payload(
             )
 
             # Step 4
-            new_pivots = detect_pivots_at_bar(candles, t, cfg, sim._alloc_pivot_id)
-            sim.pivot_registry.add_pivots(new_pivots)
+            new_pivots = sim.pivot_registry.add_pivots(
+                detect_pivots_at_bar(candles, t, cfg, sim._alloc_pivot_id)
+            )
             sim._latest_pivots_prev_bar = new_pivots
             for p in new_pivots:
                 if p.direction == "LOW":
@@ -463,6 +476,7 @@ def build_engine2_replay_payload(
                         "cl_price": round(p.cl_price, 3),
                         "hard_sl": round(p.hard_sl, 3),
                         "tp_price": round(p.tp_price, 3) if p.tp_price is not None else None,
+                        "bep_moved": p.bep_moved,
                         "remaining_fraction": round(p.remaining_fraction, 3),
                         "comment": p.comment,
                     }
@@ -486,6 +500,12 @@ def build_engine2_replay_payload(
             })
 
     summary = sim._summarize()
+    disp_trades = [tr for tr in sim.trades if tr.exit_bar >= display_offset or tr.entry_bar >= display_offset]
+    disp_cycles = len({tr.cycle_id for tr in disp_trades})
+    disp_net_r = sum(tr.pnl_r for tr in disp_trades)
+    disp_risk_r = sum(tr.risk_deployed_r for tr in disp_trades)
+    disp_exp_1r = (disp_net_r / disp_risk_r) if disp_risk_r > 0.0 else 0.0
+
     return {
         "mode": "OFFLINE_RESEARCH_REPLAY",
         "oos_seal_enforced": True,
@@ -497,12 +517,20 @@ def build_engine2_replay_payload(
         "reset_rule": cfg.reset_rule.value,
         "opp_action": cfg.opp_action_rule.value,
         "closely_rule": "OFF" if not cfg.enable_closely else cfg.closely_fibo_rule.value,
+        "jalur_a": cfg.jalur_a_rule.value,
         "display_offset": display_offset,
         "total_bars": len(bars_json),
         "bars": bars_json,
         "pivots": all_pivots_json,
         "frames": frames,
         "trades": [_serialize_trade(tr, candles) for tr in sim.trades],
+        "display_summary": {
+            "total_cycles": disp_cycles,
+            "total_trades": len(disp_trades),
+            "net_pnl_r": round(disp_net_r, 4),
+            "total_risk_deployed_r": round(disp_risk_r, 4),
+            "expectancy_per_1r_deployed": round(disp_exp_1r, 4),
+        },
         "summary": {
             "total_cycles": summary.total_cycles,
             "total_trades": summary.total_trades,

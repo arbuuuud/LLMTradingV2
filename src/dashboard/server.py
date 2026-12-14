@@ -705,16 +705,17 @@ class InstitutionalDashboardHandler(BaseHTTPRequestHandler):
             tf = qs.get("tf", ["M1"])[0].upper()
             target_date = qs.get("date", ["2024-01-15"])[0]
             try:
-                bars = max(60, min(240, int(qs.get("bars", ["150"])[0])))
+                bars = max(60, min(1500, int(qs.get("bars", ["500"])[0])))
             except ValueError:
-                bars = 150
+                bars = 500
             entry_mode = qs.get("entry_mode", ["E1_GRID"])[0]
             reset_rule = qs.get("reset_rule", ["R1"])[0]
             opp_action = qs.get("opp_action", ["P2_PARTIAL_BEP"])[0]
             closely_rule = qs.get("closely", ["K4_F38_382"])[0]
+            jalur_a = qs.get("jalur_a", ["A_STRICT"])[0]
             refresh = qs.get("refresh", ["0"])[0] == "1"
 
-            cache_key = (tf, target_date, bars, entry_mode, reset_rule, opp_action, closely_rule)
+            cache_key = (tf, target_date, bars, entry_mode, reset_rule, opp_action, closely_rule, jalur_a)
             try:
                 if refresh or cache_key not in _ENGINE2_REPLAY_CACHE:
                     from src.engine2.visual_replay import build_engine2_replay_payload
@@ -726,6 +727,7 @@ class InstitutionalDashboardHandler(BaseHTTPRequestHandler):
                         reset_rule=reset_rule,
                         opp_action=opp_action,
                         closely_rule=closely_rule,
+                        jalur_a=jalur_a,
                     )
                     _ENGINE2_REPLAY_CACHE[cache_key] = payload
                 self._set_json_headers(200)

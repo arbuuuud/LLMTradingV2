@@ -428,15 +428,28 @@
               <option value="R4">Reset: R4 (Pivot)</option>
             </select>
             <select id="e2-ctrl-closely" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" title="Closely Rule (K4-F)">
-              <option value="K4_F38_382" selected>Closely: <=0.382</option>
-              <option value="K4_F20_236">Closely: <=0.236</option>
+              <option value="K4_F38_382" selected>Closely: &lt;=0.382</option>
+              <option value="K4_F20_236">Closely: &lt;=0.236</option>
               <option value="K4_F0_OFF">Closely: Unbounded</option>
               <option value="OFF">Closely: OFF</option>
             </select>
+            <select id="e2-ctrl-jalur-a" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" title="Pivot Jalur A Rule (R2)">
+              <option value="A_STRICT" selected>Pivot: A-Strict</option>
+              <option value="A_INTERLEAVED">Pivot: A-Interleaved</option>
+            </select>
+            <select id="e2-ctrl-bars" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" title="Total Replay Bars">
+              <option value="150">Load: 150 bars</option>
+              <option value="300">Load: 300 bars</option>
+              <option value="500" selected>Load: 500 bars</option>
+              <option value="1000">Load: 1000 bars</option>
+              <option value="1500">Load: 1500 bars</option>
+            </select>
             <select id="e2-ctrl-zoom" onchange="drawEngine2Chart()" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" title="Viewport Bars">
-              <option value="60">View: 60 bars</option>
-              <option value="100" selected>View: 100 bars</option>
+              <option value="100">View: 100 bars</option>
               <option value="150">View: 150 bars</option>
+              <option value="300" selected>View: 300 bars</option>
+              <option value="500">View: 500 bars</option>
+              <option value="1000">View: 1000 bars</option>
             </select>
             <button onclick="loadEngine2Replay(true)" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-semibold transition flex items-center gap-1.5">
               <i class="fa-solid fa-play"></i> Load Replay
@@ -461,6 +474,7 @@
             <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="e2-ov-expired" type="checkbox" onchange="drawEngine2Chart()" class="accent-slate-400"> Show Expired History</label>
             <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="e2-ov-area" type="checkbox" checked onchange="drawEngine2Chart()" class="accent-amber-500"> TradingArea (0-25% / 75-100% / CL / HSL)</label>
             <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="e2-ov-trades" type="checkbox" checked onchange="drawEngine2Chart()" class="accent-amber-500"> Orders &amp; Trades</label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="e2-ov-fit-area" type="checkbox" checked onchange="drawEngine2Chart()" class="accent-indigo-500"> Fit Full Area/Orders</label>
           </div>
         </div>
 
@@ -476,8 +490,10 @@
               <canvas id="e2-candle-canvas" height="440" class="w-full block"></canvas>
             </div>
             <div class="flex flex-wrap gap-3 text-[10px] font-mono text-slate-400 pt-1">
-              <span><span class="inline-block w-2.5 h-2.5 bg-emerald-500/30 border border-emerald-400 mr-1"></span>RBR Floor (PROVEN solid / CANDIDATE dashed)</span>
-              <span><span class="inline-block w-2.5 h-2.5 bg-rose-500/30 border border-rose-400 mr-1"></span>DBD Roof</span>
+              <span><span class="inline-block w-2.5 h-2.5 bg-emerald-500/30 border border-emerald-400 mr-1"></span>RBR Floor / BUY 0-25%</span>
+              <span><span class="inline-block w-2.5 h-2.5 bg-rose-500/30 border border-rose-400 mr-1"></span>DBD Roof / SELL 75-100%</span>
+              <span><span class="inline-block w-3 h-0.5 bg-sky-400 mr-1 align-middle"></span>Pending Limit / TP</span>
+              <span><span class="inline-block w-3 h-0.5 bg-emerald-400 mr-1 align-middle"></span>Open Position</span>
               <span><span class="inline-block w-3 h-0.5 bg-amber-400 mr-1 align-middle"></span>CL Line</span>
               <span><span class="inline-block w-3 h-0.5 bg-rose-500 mr-1 align-middle"></span>Hard SL</span>
             </div>
@@ -2635,11 +2651,13 @@
       const entryMode = document.getElementById('e2-ctrl-entry')?.value || 'E1_GRID';
       const resetRule = document.getElementById('e2-ctrl-reset')?.value || 'R1';
       const closelyRule = document.getElementById('e2-ctrl-closely')?.value || 'K4_F38_382';
+      const jalurA = document.getElementById('e2-ctrl-jalur-a')?.value || 'A_STRICT';
+      const loadBars = Number(document.getElementById('e2-ctrl-bars')?.value || 500);
       const titleEl = document.getElementById('e2-chart-title');
       if (titleEl) titleEl.innerText = `Memuat Replay XAUUSD ${tf} (${targetDate})...`;
 
       try {
-        const url = `/api/engine2/replay?tf=${encodeURIComponent(tf)}&date=${encodeURIComponent(targetDate)}&bars=150&entry_mode=${encodeURIComponent(entryMode)}&reset_rule=${encodeURIComponent(resetRule)}&closely=${encodeURIComponent(closelyRule)}&refresh=${forceRefresh ? '1' : '0'}`;
+        const url = `/api/engine2/replay?tf=${encodeURIComponent(tf)}&date=${encodeURIComponent(targetDate)}&bars=${encodeURIComponent(loadBars)}&entry_mode=${encodeURIComponent(entryMode)}&reset_rule=${encodeURIComponent(resetRule)}&closely=${encodeURIComponent(closelyRule)}&jalur_a=${encodeURIComponent(jalurA)}&refresh=${forceRefresh ? '1' : '0'}`;
         const res = await fetch(url);
         const data = await res.json();
         if (data.error) {
@@ -2655,14 +2673,23 @@
           slider.value = e2CurrentFrameIdx;
         }
         const sum = data.summary || {};
-        document.getElementById('e2-sum-cycles').innerText = sum.total_cycles ?? 0;
-        const nr = Number(sum.net_pnl_r || 0);
+        const dsum = data.display_summary || sum;
+        const cycEl = document.getElementById('e2-sum-cycles');
+        if (cycEl) {
+          cycEl.innerText = dsum.total_cycles !== sum.total_cycles
+            ? `${dsum.total_cycles ?? 0} (All ${sum.total_cycles ?? 0})`
+            : `${dsum.total_cycles ?? 0}`;
+        }
+        const nr = Number(dsum.net_pnl_r ?? 0);
+        const totNr = Number(sum.net_pnl_r ?? 0);
         const nrEl = document.getElementById('e2-sum-netr');
-        nrEl.innerText = `${nr >= 0 ? '+' : ''}${nr.toFixed(2)}R`;
+        nrEl.innerText = Math.abs(nr - totNr) > 1e-4
+          ? `${nr >= 0 ? '+' : ''}${nr.toFixed(2)}R (All ${totNr >= 0 ? '+' : ''}${totNr.toFixed(2)}R)`
+          : `${nr >= 0 ? '+' : ''}${nr.toFixed(2)}R`;
         nrEl.className = nr >= 0 ? 'text-emerald-400' : 'text-rose-400';
-        document.getElementById('e2-sum-exp1r').innerText = `${Number(sum.expectancy_per_1r_deployed || 0).toFixed(3)}R`;
+        document.getElementById('e2-sum-exp1r').innerText = `${Number(dsum.expectancy_per_1r_deployed || 0).toFixed(3)}R`;
         document.getElementById('e2-sum-counts').innerText = `${sum.pivots_count || 0} / ${sum.controls_count || 0} (${sum.proven_count || 0}P)`;
-        if (titleEl) titleEl.innerText = `XAUUSD ${data.timeframe} | ${data.target_date} | ${data.entry_mode} + ${data.reset_rule} + ${data.closely_rule || 'K4_F38'} (Causal Replay)`;
+        if (titleEl) titleEl.innerText = `XAUUSD ${data.timeframe} | ${data.target_date} | ${data.entry_mode} + ${data.reset_rule} + ${data.closely_rule || 'K4_F38'} + ${data.jalur_a || 'A_STRICT'} (Causal Replay)`;
         setEngine2Frame(e2CurrentFrameIdx);
       } catch (err) {
         console.error('Engine 2 replay error:', err);
@@ -2714,21 +2741,74 @@
       let pMin = Math.min(...visibleBars.map(b => b.low));
       let pMax = Math.max(...visibleBars.map(b => b.high));
       const ta = frame.trading_area;
-      if (ta && ta.is_valid && document.getElementById('e2-ov-area')?.checked) {
+      const showArea = Boolean(document.getElementById('e2-ov-area')?.checked);
+      const showTrades = Boolean(document.getElementById('e2-ov-trades')?.checked);
+      const fitFullArea = Boolean(document.getElementById('e2-ov-fit-area')?.checked);
+      if (ta && ta.is_valid && showArea && fitFullArea) {
+        pMin = Math.min(pMin, ta.cl_buy, ta.hard_sl_buy);
+        pMax = Math.max(pMax, ta.cl_sell, ta.hard_sl_sell);
+      } else if (ta && ta.is_valid && showArea) {
         pMin = Math.min(pMin, ta.cl_buy);
         pMax = Math.max(pMax, ta.cl_sell);
+      }
+      if (document.getElementById('e2-ov-controls')?.checked) {
+        [frame.floor_0, frame.floor_1, frame.roof_0, frame.roof_1].forEach(c => {
+          if (c && c.has_extreme_swing_close) {
+            pMin = Math.min(pMin, c.point);
+            pMax = Math.max(pMax, c.point);
+          }
+        });
+      }
+      if (showTrades) {
+        (frame.open_positions || []).forEach(p => {
+          pMin = Math.min(pMin, p.entry_price, p.hard_sl, p.cl_price ?? p.entry_price);
+          pMax = Math.max(pMax, p.entry_price, p.hard_sl, p.cl_price ?? p.entry_price);
+          if (p.tp_price !== null && p.tp_price !== undefined) {
+            pMin = Math.min(pMin, p.tp_price);
+            pMax = Math.max(pMax, p.tp_price);
+          }
+        });
+        if (fitFullArea) {
+          (frame.pending_orders || []).forEach(o => {
+            pMin = Math.min(pMin, o.entry_price, o.hard_sl, o.cl_price ?? o.entry_price);
+            pMax = Math.max(pMax, o.entry_price, o.hard_sl, o.cl_price ?? o.entry_price);
+            if (o.tp_price !== null && o.tp_price !== undefined) {
+              pMin = Math.min(pMin, o.tp_price);
+              pMax = Math.max(pMax, o.tp_price);
+            }
+          });
+        }
       }
       const rawSpan = Math.max(0.5, pMax - pMin);
       const pad = Math.max(0.35, rawSpan * 0.10);
       pMin -= pad; pMax += pad;
       const pSpan = Math.max(0.01, pMax - pMin);
 
-      const padL = 12, padR = 64, padT = 16, padB = 26;
+      const padL = 12, padR = 68, padT = 16, padB = 26;
       const plotW = W - padL - padR, plotH = H - padT - padB;
       const totalCols = Math.max(1, maxBarIdx - minBarIdx + 1);
       const colW = plotW / totalCols;
       const xOf = (bIdx) => padL + (bIdx - minBarIdx + 0.5) * colW;
       const yOf = (px) => padT + ((pMax - px) / pSpan) * plotH;
+
+      const drawBadgeText = (x, y, text, fg, bg = 'rgba(2,6,23,0.82)') => {
+        ctx.font = '10px monospace';
+        const tw = ctx.measureText(text).width;
+        const clampedY = Math.max(padT + 10, Math.min(H - padB - 4, y));
+        ctx.fillStyle = bg;
+        ctx.fillRect(x - 3, clampedY - 9, tw + 6, 12);
+        ctx.fillStyle = fg;
+        ctx.fillText(text, x, clampedY);
+      };
+      const drawAxisPill = (price, fg, bg) => {
+        if (price < pMin || price > pMax) return;
+        const y = yOf(price);
+        ctx.fillStyle = bg;
+        ctx.fillRect(W - padR + 2, y - 7, padR - 4, 14);
+        ctx.fillStyle = fg;
+        ctx.font = 'bold 9.5px monospace';
+        ctx.fillText(price.toFixed(2), W - padR + 5, y + 3);
+      };
 
       // Grid & Price Axis
       ctx.strokeStyle = 'rgba(51,65,85,0.45)';
@@ -2755,32 +2835,70 @@
       }
 
       // TradingArea Overlay
-      if (ta && ta.is_valid && document.getElementById('e2-ov-area')?.checked) {
-        const yBTop = yOf(ta.buy_top_25), yBBot = yOf(ta.floor_point);
-        ctx.fillStyle = 'rgba(16,185,129,0.10)';
-        ctx.fillRect(padL, yBTop, plotW, Math.max(2, yBBot - yBTop));
-        const ySTop = yOf(ta.roof_point), ySBot = yOf(ta.sell_bot_75);
-        ctx.fillStyle = 'rgba(244,63,94,0.10)';
-        ctx.fillRect(padL, ySTop, plotW, Math.max(2, ySBot - ySTop));
-        ctx.setLineDash([4, 4]);
-        ctx.strokeStyle = 'rgba(148,163,184,0.5)';
-        ctx.beginPath(); ctx.moveTo(padL, yOf(ta.mid_50)); ctx.lineTo(W - padR, yOf(ta.mid_50)); ctx.stroke();
-        ctx.strokeStyle = '#f59e0b';
-        ctx.beginPath(); ctx.moveTo(padL, yOf(ta.cl_buy)); ctx.lineTo(W - padR, yOf(ta.cl_buy)); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(padL, yOf(ta.cl_sell)); ctx.lineTo(W - padR, yOf(ta.cl_sell)); ctx.stroke();
-        ctx.setLineDash([2, 3]);
-        ctx.strokeStyle = '#ef4444';
-        if (ta.hard_sl_buy >= pMin && ta.hard_sl_buy <= pMax) {
-          ctx.beginPath(); ctx.moveTo(padL, yOf(ta.hard_sl_buy)); ctx.lineTo(W - padR, yOf(ta.hard_sl_buy)); ctx.stroke();
+      if (showArea) {
+        if (!ta) {
+          drawBadgeText(padL + 6, padT + 14, 'TradingArea: Menunggu Floor[0] + Roof[0] PROVEN', '#94a3b8', 'rgba(15,23,42,0.9)');
+        } else if (!ta.is_valid) {
+          drawBadgeText(padL + 6, padT + 14, `TradingArea INVALID: ${ta.invalid_reason || 'N/A'}`, '#fda4af', 'rgba(76,5,25,0.9)');
+        } else {
+          const yBTop = yOf(ta.buy_top_25), yBBot = yOf(ta.floor_point);
+          ctx.fillStyle = 'rgba(16,185,129,0.13)';
+          ctx.fillRect(padL, yBTop, plotW, Math.max(2, yBBot - yBTop));
+          ctx.strokeStyle = 'rgba(16,185,129,0.55)';
+          ctx.setLineDash([5, 3]);
+          ctx.beginPath(); ctx.moveTo(padL, yBTop); ctx.lineTo(W - padR, yBTop); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(padL, yBBot); ctx.lineTo(W - padR, yBBot); ctx.stroke();
+          drawBadgeText(padL + 6, yBTop + 11, `BUY AREA 0-25% (${ta.floor_point.toFixed(2)} - ${ta.buy_top_25.toFixed(2)})`, '#6ee7b7');
+
+          const ySTop = yOf(ta.roof_point), ySBot = yOf(ta.sell_bot_75);
+          ctx.fillStyle = 'rgba(244,63,94,0.13)';
+          ctx.fillRect(padL, ySTop, plotW, Math.max(2, ySBot - ySTop));
+          ctx.strokeStyle = 'rgba(244,63,94,0.55)';
+          ctx.beginPath(); ctx.moveTo(padL, ySTop); ctx.lineTo(W - padR, ySTop); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(padL, ySBot); ctx.lineTo(W - padR, ySBot); ctx.stroke();
+          drawBadgeText(padL + 6, ySTop + 11, `SELL AREA 75-100% (${ta.sell_bot_75.toFixed(2)} - ${ta.roof_point.toFixed(2)})`, '#fda4af');
+
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = 'rgba(148,163,184,0.55)';
+          const yMid = yOf(ta.mid_50);
+          ctx.beginPath(); ctx.moveTo(padL, yMid); ctx.lineTo(W - padR, yMid); ctx.stroke();
+          drawBadgeText(padL + 6, yMid - 2, `MID 50% (${ta.mid_50.toFixed(2)})`, '#cbd5e1');
+
+          ctx.strokeStyle = '#f59e0b';
+          const yClBuy = yOf(ta.cl_buy), yClSell = yOf(ta.cl_sell);
+          ctx.beginPath(); ctx.moveTo(padL, yClBuy); ctx.lineTo(W - padR, yClBuy); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(padL, yClSell); ctx.lineTo(W - padR, yClSell); ctx.stroke();
+          drawBadgeText(padL + 6, yClBuy + 10, `CL BUY (${ta.cl_buy.toFixed(2)})`, '#fbbf24');
+          drawBadgeText(padL + 6, yClSell - 3, `CL SELL (${ta.cl_sell.toFixed(2)})`, '#fbbf24');
+          drawAxisPill(ta.cl_buy, '#0f172a', '#f59e0b');
+          drawAxisPill(ta.cl_sell, '#0f172a', '#f59e0b');
+
+          ctx.setLineDash([2, 3]);
+          ctx.strokeStyle = '#ef4444';
+          if (ta.hard_sl_buy >= pMin && ta.hard_sl_buy <= pMax) {
+            const yHslB = yOf(ta.hard_sl_buy);
+            ctx.beginPath(); ctx.moveTo(padL, yHslB); ctx.lineTo(W - padR, yHslB); ctx.stroke();
+            drawBadgeText(padL + 6, yHslB - 3, `HSL BUY (${ta.hard_sl_buy.toFixed(2)})`, '#fca5a5');
+            drawAxisPill(ta.hard_sl_buy, '#ffffff', '#dc2626');
+          }
+          if (ta.hard_sl_sell >= pMin && ta.hard_sl_sell <= pMax) {
+            const yHslS = yOf(ta.hard_sl_sell);
+            ctx.beginPath(); ctx.moveTo(padL, yHslS); ctx.lineTo(W - padR, yHslS); ctx.stroke();
+            drawBadgeText(padL + 6, yHslS + 10, `HSL SELL (${ta.hard_sl_sell.toFixed(2)})`, '#fca5a5');
+            drawAxisPill(ta.hard_sl_sell, '#ffffff', '#dc2626');
+          }
+          ctx.setLineDash([]);
         }
-        if (ta.hard_sl_sell >= pMin && ta.hard_sl_sell <= pMax) {
-          ctx.beginPath(); ctx.moveTo(padL, yOf(ta.hard_sl_sell)); ctx.lineTo(W - padR, yOf(ta.hard_sl_sell)); ctx.stroke();
-        }
-        ctx.setLineDash([]);
       }
 
       // Control Zones Overlay
       const showExpired = Boolean(document.getElementById('e2-ov-expired')?.checked);
+      const layerTags = {};
+      if (frame.floor_0) layerTags[frame.floor_0.control_id] = 'F0';
+      if (frame.floor_1) layerTags[frame.floor_1.control_id] = 'F1';
+      if (frame.roof_0) layerTags[frame.roof_0.control_id] = 'R0';
+      if (frame.roof_1) layerTags[frame.roof_1.control_id] = 'R1';
+
       if (document.getElementById('e2-ov-controls')?.checked) {
         (frame.controls || []).forEach(c => {
           const isExp = c.status === 'EXPIRED';
@@ -2791,13 +2909,16 @@
           const x2 = xOf(endBar);
           const yTop = yOf(Math.max(c.proximal, c.distal));
           const yBot = yOf(Math.min(c.proximal, c.distal));
+          const boxH = Math.max(2, yBot - yTop);
           const isRbr = c.control_type === 'RBR';
           const isProven = c.status === 'PROVEN';
           ctx.fillStyle = isExp ? 'rgba(100,116,139,0.08)' : (isRbr ? 'rgba(16,185,129,0.16)' : 'rgba(244,63,94,0.16)');
-          ctx.fillRect(x1, yTop, Math.max(6, x2 - x1), Math.max(2, yBot - yTop));
+          ctx.fillRect(x1, yTop, Math.max(6, x2 - x1), boxH);
           ctx.strokeStyle = isExp ? '#64748b' : (isRbr ? '#10b981' : '#f43f5e');
+          ctx.lineWidth = (!isExp && (layerTags[c.control_id] === 'F0' || layerTags[c.control_id] === 'R0')) ? 1.6 : 1;
           ctx.setLineDash(isProven ? [] : [4, 3]);
-          ctx.strokeRect(x1, yTop, Math.max(6, x2 - x1), Math.max(2, yBot - yTop));
+          ctx.strokeRect(x1, yTop, Math.max(6, x2 - x1), boxH);
+          ctx.lineWidth = 1;
           ctx.setLineDash([]);
 
           // Draw Closely point extension if active
@@ -2810,13 +2931,16 @@
             ctx.setLineDash([]);
           }
 
+          const roleTag = !isExp && layerTags[c.control_id] ? `[${layerTags[c.control_id]}] ` : '';
+          const statusChar = (!isExp && c.status === 'CANDIDATE' && c.has_pending_proving_pivot) ? 'C*' : c.status[0];
+          const lblY = boxH >= 15 ? (yTop + 11) : (isRbr ? Math.min(H - padB - 2, yBot + 10) : Math.max(padT + 9, yTop - 3));
           ctx.fillStyle = isExp ? '#94a3b8' : (isRbr ? '#6ee7b7' : '#fda4af');
-          ctx.fillText(`#${c.control_id} ${c.status[0]} T${c.physical_touch}${c.has_extreme_swing_close ? ' CLY' : ''}`, x1 + 3, yTop + 10);
+          ctx.fillText(`${roleTag}#${c.control_id} ${statusChar} T${c.physical_touch}${c.has_extreme_swing_close ? ' CLY' : ''}`, x1 + 3, lblY);
         });
       }
 
       // Candlesticks (proportional width, crisp gaps)
-      const bodyW = Math.max(3, Math.min(18, colW * 0.78));
+      const bodyW = Math.max(1, Math.min(18, colW * 0.75));
       visibleBars.forEach(b => {
         const x = xOf(b.bar_index);
         const bull = b.close >= b.open;
@@ -2842,22 +2966,82 @@
         });
       }
 
-      // Orders & Trades
-      if (document.getElementById('e2-ov-trades')?.checked) {
-        (frame.pending_orders || []).forEach(o => {
-          ctx.setLineDash([2, 2]);
-          ctx.strokeStyle = o.direction === 'BUY' ? '#38bdf8' : '#fb923c';
+      // Orders, Open Positions & Trades
+      if (showTrades) {
+        const offScreenTop = [];
+        const offScreenBot = [];
+        (frame.pending_orders || []).forEach((o, idx) => {
+          const isBuy = o.direction === 'BUY';
+          const col = isBuy ? '#38bdf8' : '#fb923c';
+          if (o.entry_price > pMax) { offScreenTop.push(`↑ PEND ${o.direction} L${o.layer_idx} @ ${o.entry_price.toFixed(2)}`); return; }
+          if (o.entry_price < pMin) { offScreenBot.push(`↓ PEND ${o.direction} L${o.layer_idx} @ ${o.entry_price.toFixed(2)}`); return; }
           const yE = yOf(o.entry_price);
-          ctx.beginPath(); ctx.moveTo(xOf(curBarIdx) - 18, yE); ctx.lineTo(W - padR, yE); ctx.stroke();
+          const xStart = Math.max(padL + 160, xOf(curBarIdx) - 140);
+          ctx.setLineDash([4, 3]);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(xStart, yE); ctx.lineTo(W - padR, yE); ctx.stroke();
           ctx.setLineDash([]);
+          ctx.lineWidth = 1;
+          const lbl = `PEND ${o.direction} L${o.layer_idx} @ ${o.entry_price.toFixed(2)}${o.tp_price ? ' | TP ' + o.tp_price.toFixed(2) : ''}`;
+          drawBadgeText(Math.max(padL + 160, W - padR - 230), yE - 3 - (idx % 2) * 11, lbl, col);
+          drawAxisPill(o.entry_price, '#0f172a', col);
         });
+        if (offScreenTop.length) drawBadgeText(W - padR - 230, padT + 14, offScreenTop.join(' | '), '#fb923c');
+        if (offScreenBot.length) drawBadgeText(W - padR - 230, H - padB - 8, offScreenBot.join(' | '), '#38bdf8');
+
+        (frame.open_positions || []).forEach((p, idx) => {
+          const xStart = xOf(Math.max(minBarIdx, p.entry_bar));
+          const yE = yOf(p.entry_price);
+          const ySL = yOf(p.hard_sl);
+          const isBuy = p.direction === 'BUY';
+          const mainCol = isBuy ? '#10b981' : '#f43f5e';
+          ctx.strokeStyle = mainCol;
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(xStart, yE); ctx.lineTo(W - padR, yE); ctx.stroke();
+          drawBadgeText(Math.min(W - padR - 180, xStart + 6), yE - 4 - (idx % 2) * 12, `OPEN ${p.direction} L${p.layer_idx} @ ${p.entry_price.toFixed(2)}`, isBuy ? '#6ee7b7' : '#fda4af', isBuy ? 'rgba(6,78,59,0.88)' : 'rgba(76,5,25,0.88)');
+          drawAxisPill(p.entry_price, '#ffffff', isBuy ? '#059669' : '#e11d48');
+
+          if (p.cl_price !== null && p.cl_price !== undefined && p.cl_price >= pMin && p.cl_price <= pMax) {
+            const yCL = yOf(p.cl_price);
+            ctx.setLineDash([4, 3]);
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(xStart, yCL); ctx.lineTo(W - padR, yCL); ctx.stroke();
+            drawBadgeText(Math.min(W - padR - 140, xStart + 6), yCL - 3, `POS CL @ ${p.cl_price.toFixed(2)}`, '#fbbf24');
+            drawAxisPill(p.cl_price, '#0f172a', '#f59e0b');
+          }
+
+          ctx.setLineDash([3, 2]);
+          ctx.strokeStyle = p.bep_moved ? '#fbbf24' : '#ef4444';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(xStart, ySL); ctx.lineTo(W - padR, ySL); ctx.stroke();
+          drawBadgeText(Math.min(W - padR - 140, xStart + 6), ySL - 3, `${p.bep_moved ? 'BEP/TRL' : 'HSL'} @ ${p.hard_sl.toFixed(2)}`, p.bep_moved ? '#fde68a' : '#fca5a5');
+          drawAxisPill(p.hard_sl, '#ffffff', p.bep_moved ? '#d97706' : '#dc2626');
+
+          if (p.tp_price !== null && p.tp_price !== undefined) {
+            const yTP = yOf(p.tp_price);
+            ctx.strokeStyle = '#38bdf8';
+            ctx.beginPath(); ctx.moveTo(xStart, yTP); ctx.lineTo(W - padR, yTP); ctx.stroke();
+            drawBadgeText(Math.min(W - padR - 140, xStart + 6), yTP - 3, `TP @ ${p.tp_price.toFixed(2)}`, '#7dd3fc');
+            drawAxisPill(p.tp_price, '#0f172a', '#38bdf8');
+          }
+          ctx.setLineDash([]);
+          ctx.lineWidth = 1;
+        });
+
         (e2ReplayData.trades || []).filter(tr => tr.exit_bar <= curBarIdx && tr.exit_bar >= minBarIdx).forEach(tr => {
           const x1 = xOf(Math.max(minBarIdx, tr.entry_bar)), y1 = yOf(tr.entry_price);
           const x2 = xOf(tr.exit_bar), y2 = yOf(tr.exit_price);
-          ctx.strokeStyle = tr.pnl_r >= 0 ? '#22c55e' : '#ef4444';
-          ctx.lineWidth = 1.5;
+          const col = tr.pnl_r >= 0 ? '#22c55e' : '#ef4444';
+          ctx.strokeStyle = col;
+          ctx.fillStyle = col;
+          ctx.lineWidth = 1.8;
           ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(x1, y1, 3.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(x2, y2, 3.5, 0, Math.PI * 2); ctx.fill();
           ctx.lineWidth = 1;
+          drawBadgeText(Math.min(W - padR - 150, x2 + 5), y2 - 4, `${tr.direction} L${tr.layer_idx} ${tr.exit_reason} ${tr.pnl_r >= 0 ? '+' : ''}${tr.pnl_r.toFixed(2)}R`, col);
         });
       }
     }
@@ -2871,7 +3055,7 @@
 
       const fmtZone = (lbl, z, col) => z ? `
         <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1">
-          <div class="flex justify-between font-mono"><span class="${col} font-bold">${lbl} (#${z.control_id})</span><span class="text-slate-400">${z.status} | T${z.physical_touch}</span></div>
+          <div class="flex justify-between font-mono"><span class="${col} font-bold">${lbl} (#${z.control_id})</span><span class="text-slate-400">${z.status}${z.has_pending_proving_pivot ? ' [PendProv]' : ''} | T${z.physical_touch}</span></div>
           <div class="text-[11px] font-mono text-slate-300">Prox: ${z.proximal} | Dist: ${z.distal} | Pt: <strong class="text-white">${z.point}</strong>${z.has_extreme_swing_close ? ' <span class="text-amber-400">[Closely]</span>' : ''}</div>
         </div>
       ` : `<div class="p-2 rounded-xl bg-slate-900/40 border border-slate-800/60 text-slate-500 font-mono text-[11px]">${lbl}: None</div>`;
@@ -2895,7 +3079,7 @@
 
       if (posEl) {
         const closedSoFar = (e2ReplayData.trades || []).filter(t => t.exit_bar <= frame.bar_index);
-        const openHtml = (frame.open_positions || []).map(p => `<div class="p-2 rounded bg-emerald-950/20 border border-emerald-500/30 font-mono text-[11px]">OPEN ${p.direction} L${p.layer_idx} @ ${p.entry_price} | CL:${p.cl_price} SL:${p.hard_sl}</div>`).join('');
+        const openHtml = (frame.open_positions || []).map(p => `<div class="p-2 rounded bg-emerald-950/20 border border-emerald-500/30 font-mono text-[11px]">OPEN ${p.direction} L${p.layer_idx} @ ${p.entry_price} | CL:${p.cl_price} ${p.bep_moved ? '<span class="text-amber-300">BEP/TRL</span>' : 'SL'}:${p.hard_sl}</div>`).join('');
         const pendHtml = (frame.pending_orders || []).map(o => `<div class="p-2 rounded bg-slate-900 border border-slate-800 font-mono text-[11px]">PEND ${o.direction} L${o.layer_idx} @ ${o.entry_price} (${o.comment})</div>`).join('');
         const trHtml = closedSoFar.slice(-10).reverse().map(t => `<div class="p-2 rounded bg-slate-900/70 border border-slate-800 font-mono text-[11px] flex justify-between"><span>${t.direction} L${t.layer_idx} ${t.exit_reason}</span><span class="${t.pnl_r >= 0 ? 'text-emerald-400' : 'text-rose-400'} font-bold">${t.pnl_r >= 0 ? '+' : ''}${t.pnl_r.toFixed(2)}R</span></div>`).join('');
         posEl.innerHTML = (openHtml || '<div class="text-slate-500 font-mono text-[11px]">0 Open Positions</div>')

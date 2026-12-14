@@ -27,11 +27,20 @@ class PivotRegistry:
     def __init__(self) -> None:
         self.pivots: list[Pivot] = []
         self.by_id: dict[int, Pivot] = {}
+        self._seen_keys: set[tuple[str, int]] = set()
 
-    def add_pivots(self, new_pivots: list[Pivot]) -> None:
+    def add_pivots(self, new_pivots: list[Pivot]) -> list[Pivot]:
+        """Register pivots once per (direction, c_ext_bar) and return newly added items."""
+        added: list[Pivot] = []
         for p in new_pivots:
+            key = (p.direction, p.c_ext_bar)
+            if key in self._seen_keys:
+                continue
+            self._seen_keys.add(key)
             self.pivots.append(p)
             self.by_id[p.pivot_id] = p
+            added.append(p)
+        return added
 
     def update_intactness(self, candle: Candle) -> None:
         """Mark prior pivots broken if price strictly exceeds their extreme on a subsequent bar."""
@@ -436,10 +445,8 @@ class ControlRegistry:
         candle: Candle,
         cfg: Engine2Config,
     ) -> list[ControlZone]:
-        """Step 4 of R23.1: Promote CANDIDATE -> PROVEN only when R17.1 + R22.4 geometric binding hold."""
+        """Step 4 of R23.1: Promote CANDIDATE -> PROVEN only when R17.1 + R22.4 + Close Outside Proximal hold."""
         promoted: list[ControlZone] = []
-        if not new_pivots:
-            return promoted
 
         for cid in list(self.active_controls.keys()):
             ctrl = self.active_controls[cid]
@@ -447,6 +454,37 @@ class ControlRegistry:
                 continue
 
             is_rbr = ctrl.control_type == ControlType.RBR
+            close_outside = (
+                candle.close > ctrl.proximal
+                if is_rbr
+                else candle.close < ctrl.proximal
+            )
+
+            # 1) Check any armed pending proving pivot first
+            if ctrl.pending_proving_pivot_id is not None:
+                ext_broken = (
+                    ctrl.pending_proving_ext_price is not None
+                    and (
+                        candle.low < ctrl.pending_proving_ext_price
+                        if is_rbr
+                        else candle.high > ctrl.pending_proving_ext_price
+                    )
+                )
+                if ext_broken:
+                    ctrl.pending_proving_pivot_id = None
+                    ctrl.pending_proving_ext_price = None
+                elif close_outside:
+                    ctrl.status = ControlStatus.PROVEN
+                    ctrl.proving_pivot_id = ctrl.pending_proving_pivot_id
+                    ctrl.proving_bar = candle.bar_index
+                    ctrl.pending_proving_pivot_id = None
+                    ctrl.pending_proving_ext_price = None
+                    promoted.append(ctrl)
+                    continue
+
+            if not new_pivots:
+                continue
+
             target_dir = "LOW" if is_rbr else "HIGH"
 
             for p in new_pivots:
@@ -486,10 +524,17 @@ class ControlRegistry:
                     )
 
                 if geom_ok:
-                    ctrl.status = ControlStatus.PROVEN
-                    ctrl.proving_pivot_id = p.pivot_id
-                    ctrl.proving_bar = candle.bar_index
-                    promoted.append(ctrl)
+                    if close_outside:
+                        ctrl.status = ControlStatus.PROVEN
+                        ctrl.proving_pivot_id = p.pivot_id
+                        ctrl.proving_bar = candle.bar_index
+                        ctrl.pending_proving_pivot_id = None
+                        ctrl.pending_proving_ext_price = None
+                        promoted.append(ctrl)
+                    else:
+                        # Opsi A: Hold as pending until close exits proximal on bounce side
+                        ctrl.pending_proving_pivot_id = p.pivot_id
+                        ctrl.pending_proving_ext_price = p.price
                     break
 
         return promoted

@@ -220,3 +220,68 @@ def test_detect_control_q2_kage_bunshin_boundary_and_legin_break_variants() -> N
     assert d_lo.proximal == pytest.approx(2606.0)
     assert d_lo.distal == pytest.approx(2608.0)
     assert detect_control_at_bar(seq_dbd, 16, cfg_strict_break, lambda: 5) is None
+
+
+def test_detect_pivot_rejects_monotonic_staircase_and_dedups_registry() -> None:
+    """Consecutive green climbing candles must NOT emit repeated Pivot LOW icons along the staircase."""
+    from src.engine2.registry import PivotRegistry
+
+    cfg = Engine2Config(jalur_a_rule=JalurARule.A_STRICT, atr_period=14)
+    base = [_c(i, 2600.0, 2601.0, 2599.0, 2600.5) for i in range(14)]
+    # Bar 14 is true lowest turning point (2595.0), followed by 6 consecutive rising green candles
+    seq = base + [
+        _c(14, 2598.0, 2598.5, 2595.0, 2596.0),  # true swing low
+        _c(15, 2596.0, 2597.5, 2595.8, 2597.2),
+        _c(16, 2597.2, 2598.8, 2597.0, 2598.5),
+        _c(17, 2598.5, 2600.0, 2598.2, 2599.8),
+        _c(18, 2599.8, 2601.2, 2599.5, 2601.0),
+        _c(19, 2601.0, 2602.5, 2600.8, 2602.2),
+        _c(20, 2602.2, 2603.8, 2602.0, 2603.5),
+    ]
+    preg = PivotRegistry()
+    pid = [0]
+
+    def next_id() -> int:
+        pid[0] += 1
+        return pid[0]
+
+    for i in range(len(seq)):
+        preg.add_pivots(detect_pivots_at_bar(seq, i, cfg, next_id))
+
+    low_pivs = [p for p in preg.pivots if p.direction == "LOW"]
+    assert len(low_pivs) == 1
+    assert low_pivs[0].c_ext_bar == 14
+    assert low_pivs[0].c0_bar == 16
+
+
+def test_detect_pivot_left_k2_blocks_bear_impulse_dbd_and_interleaved_picks_highest() -> None:
+    """bull -> bear(highest) -> bull_kecil -> bear_impulse(wick>bull_kecil) -> bear -> bear:
+    left_k=2 must block false Pivot HIGH on bear_impulse; A_INTERLEAVED picks highest bear bar 15.
+    """
+    from src.engine2.registry import PivotRegistry
+
+    base = [_c(i, 2600.0, 2601.0, 2599.0, 2600.5) for i in range(14)]
+    seq = base + [
+        _c(14, 2600.5, 2604.5, 2600.0, 2604.0),  # bull
+        _c(15, 2604.0, 2606.0, 2602.5, 2602.8),  # bear (highest=2606.0)
+        _c(16, 2602.8, 2603.4, 2602.6, 2603.0),  # small bull (DBD base)
+        _c(17, 2603.0, 2603.8, 2600.5, 2600.8),  # bear impulse (high=2603.8 > bar 16, < bar 15!)
+        _c(18, 2600.8, 2601.2, 2599.0, 2599.4),  # bear
+        _c(19, 2599.4, 2599.8, 2597.5, 2598.0),  # bear
+    ]
+
+    for rule, expected_bars in ((JalurARule.A_STRICT, []), (JalurARule.A_INTERLEAVED, [15])):
+        cfg = Engine2Config(jalur_a_rule=rule, atr_period=14)
+        preg = PivotRegistry()
+        pid = [0]
+
+        def next_id() -> int:
+            pid[0] += 1
+            return pid[0]
+
+        for i in range(len(seq)):
+            preg.add_pivots(detect_pivots_at_bar(seq, i, cfg, next_id))
+        highs = [p.c_ext_bar for p in preg.pivots if p.direction == "HIGH"]
+        assert highs == expected_bars
+
+

@@ -352,6 +352,8 @@ class ControlZone:
     status: ControlStatus = ControlStatus.CANDIDATE
     proving_pivot_id: Optional[int] = None
     proving_bar: Optional[int] = None
+    pending_proving_pivot_id: Optional[int] = None
+    pending_proving_ext_price: Optional[float] = None
 
     # Visit State Machine (Bid-based)
     in_zone: bool = False

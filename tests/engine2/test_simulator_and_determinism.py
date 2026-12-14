@@ -150,3 +150,166 @@ def test_gap_limit_fill_and_worst_case_intrabars_r8_r9() -> None:
     assert sim3.open_positions == []
     assert sim3.trades == []
 
+
+def test_p2_opposing_partial_converts_remaining_to_runner_and_labels_bep_sl():
+    """Remaining deeper layers become runner (tp_price=None) on P2, and BEP/Trail SL exits use BEP_SL/TRAIL_SL."""
+    from src.engine2.models import (
+        ControlStatus,
+        ControlType,
+        ControlZone,
+        CycleSnapshot,
+        OppActionRule,
+        OppFilterRule,
+        PositionState,
+        TPMode,
+    )
+
+    cfg = Engine2Config(
+        tp_mode=TPMode.TP_50_RUNNER,
+        opp_filter_rule=OppFilterRule.O1_PROVEN,
+        opp_action_rule=OppActionRule.P2_PARTIAL_BEP,
+        bep_offset_pts=0.15,
+        min_buffer_pts=0.50,
+    )
+    sim = Engine2Simulator(cfg)
+    sim.snapshots[Direction.BUY] = CycleSnapshot(
+        cycle_id=1,
+        direction=Direction.BUY,
+        anchor_control_id=10,
+        touch_number=1,
+        floor_point=2600.0,
+        roof_point=2620.0,
+        area_width=20.0,
+        cl_price=2598.5,
+        hard_sl_anchor=2590.0,
+        tp50=2610.0,
+        tp75=2615.0,
+        created_bar=10,
+        total_layers=2,
+        risk_slice_per_layer=0.5,
+    )
+    sim.open_positions = [
+        PositionState(
+            position_id=1, cycle_id=1, control_id=10, direction=Direction.BUY,
+            layer_idx=1, entry_bar=11, entry_price=2604.0, cl_price=2598.5,
+            initial_hard_sl=2590.0, hard_sl=2590.0, tp_price=2610.0,
+            initial_risk_slice=0.5, remaining_fraction=1.0, comment="E2_M1_10_T1_L1",
+        ),
+        PositionState(
+            position_id=2, cycle_id=1, control_id=10, direction=Direction.BUY,
+            layer_idx=2, entry_bar=11, entry_price=2602.0, cl_price=2598.5,
+            initial_hard_sl=2590.0, hard_sl=2590.0, tp_price=2610.0,
+            initial_risk_slice=0.5, remaining_fraction=1.0, comment="E2_M1_10_T1_L2",
+        ),
+    ]
+    sim.control_registry.active_controls[20] = ControlZone(
+        control_id=20, control_type=ControlType.DBD, birth_bar=12, birth_minute=12,
+        leg_in_bar=9, base_start_bar=10, base_end_bar=11, leg_out_bar=12,
+        proximal=2608.0, distal=2611.0, base_width=3.0, atr_birth=2.0,
+        status=ControlStatus.PROVEN, point=2611.0,
+    )
+    # Bar 13 touches opposing DBD@2608.0 while close=2606.0 (safely > BEP 2602.15 + 0.50)
+    c13 = Candle(13, 13, 2605.0, 2608.2, 2604.5, 2606.0, 0.20, 2.0, 13)
+    sim._step_1_orders_and_positions(c13)
+    # L1 closed at opposing partial, L2 remains as runner with BEP SL & tp_price=None
+    assert len(sim.trades) == 1
+    assert sim.trades[0].layer_idx == 1
+    assert sim.trades[0].exit_reason == "OPPOSING_PARTIAL"
+    assert len(sim.open_positions) == 1
+    rem_l2 = sim.open_positions[0]
+    assert rem_l2.layer_idx == 2
+    assert rem_l2.partial_taken is True
+    assert rem_l2.tp_price is None
+    assert rem_l2.bep_moved is True
+    assert rem_l2.hard_sl == pytest.approx(2602.15)
+
+    # Bar 14 sweeps BEP SL -> exit_reason must be BEP_SL, not HARD_SL
+    c14 = Candle(14, 14, 2606.0, 2606.5, 2601.5, 2603.0, 0.20, 2.0, 14)
+    sim._step_1_orders_and_positions(c14)
+    assert len(sim.trades) == 2
+    assert sim.trades[1].exit_reason == "BEP_SL"
+
+
+def test_p2_opposing_partial_preserves_fixed_tp_in_non_runner_mode() -> None:
+    """Under fixed TP_50 with 3 layers, partially closed L2 and untouched L3 must both keep tp_price."""
+    from src.engine2.models import (
+        ControlStatus,
+        ControlType,
+        ControlZone,
+        CycleSnapshot,
+        OppActionRule,
+        OppFilterRule,
+        PositionState,
+        TPMode,
+    )
+
+    cfg = Engine2Config(
+        tp_mode=TPMode.TP_50,
+        opp_filter_rule=OppFilterRule.O1_PROVEN,
+        opp_action_rule=OppActionRule.P2_PARTIAL_BEP,
+        bep_offset_pts=0.15,
+        min_buffer_pts=0.50,
+    )
+    sim = Engine2Simulator(cfg)
+    snap = CycleSnapshot(
+        cycle_id=1,
+        direction=Direction.BUY,
+        anchor_control_id=10,
+        touch_number=1,
+        floor_point=2600.0,
+        roof_point=2620.0,
+        area_width=20.0,
+        cl_price=2598.5,
+        hard_sl_anchor=2590.0,
+        tp50=2610.0,
+        tp75=2615.0,
+        created_bar=10,
+        total_layers=3,
+        risk_slice_per_layer=1.0 / 3.0,
+    )
+    sim.snapshots[Direction.BUY] = snap
+    sim.open_positions = [
+        PositionState(
+            position_id=1, cycle_id=1, control_id=10, direction=Direction.BUY,
+            layer_idx=1, entry_bar=11, entry_price=2604.0, cl_price=2598.5,
+            initial_hard_sl=2590.0, hard_sl=2590.0, tp_price=2610.0,
+            initial_risk_slice=1.0 / 3.0, remaining_fraction=1.0, comment="E2_M1_10_T1_L1",
+        ),
+        PositionState(
+            position_id=2, cycle_id=1, control_id=10, direction=Direction.BUY,
+            layer_idx=2, entry_bar=11, entry_price=2602.5, cl_price=2598.5,
+            initial_hard_sl=2590.0, hard_sl=2590.0, tp_price=2610.0,
+            initial_risk_slice=1.0 / 3.0, remaining_fraction=1.0, comment="E2_M1_10_T1_L2",
+        ),
+        PositionState(
+            position_id=3, cycle_id=1, control_id=10, direction=Direction.BUY,
+            layer_idx=3, entry_bar=11, entry_price=2601.0, cl_price=2598.5,
+            initial_hard_sl=2590.0, hard_sl=2590.0, tp_price=2610.0,
+            initial_risk_slice=1.0 / 3.0, remaining_fraction=1.0, comment="E2_M1_10_T1_L3",
+        ),
+    ]
+    sim.control_registry.active_controls[20] = ControlZone(
+        control_id=20, control_type=ControlType.DBD, birth_bar=12, birth_minute=12,
+        leg_in_bar=9, base_start_bar=10, base_end_bar=11, leg_out_bar=12,
+        proximal=2608.0, distal=2611.0, base_width=3.0, atr_birth=2.0,
+        status=ControlStatus.PROVEN, point=2611.0,
+    )
+
+    c13 = Candle(13, 13, 2605.0, 2608.2, 2604.5, 2606.0, 0.20, 2.0, 13)
+    sim._step_1_orders_and_positions(c13)
+
+    assert snap.runner_mode is False
+    rem_by_layer = {p.layer_idx: p for p in sim.open_positions}
+    assert sorted(rem_by_layer.keys()) == [2, 3]
+    assert rem_by_layer[2].remaining_fraction == pytest.approx(0.5)
+    assert rem_by_layer[2].tp_price == pytest.approx(2610.0)
+    assert rem_by_layer[3].remaining_fraction == pytest.approx(1.0)
+    assert rem_by_layer[3].tp_price == pytest.approx(2610.0)
+
+    c14 = Candle(14, 14, 2606.0, 2610.5, 2605.5, 2610.2, 0.20, 2.0, 14)
+    sim._step_1_orders_and_positions(c14)
+    assert sim.open_positions == []
+    assert [tr.exit_reason for tr in sim.trades if tr.layer_idx in (2, 3) and tr.exit_bar == 14] == ["TP", "TP"]
+
+
+

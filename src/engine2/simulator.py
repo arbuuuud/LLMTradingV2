@@ -269,7 +269,12 @@ class Engine2Simulator:
 
         self.pending_orders = remaining_pending
 
-        # 1c. Hard SL (Gap Open & intra-bar wick) + atomic pending cancel (R8, R13, R15)
+        # 1c. Hard SL / BEP / Trail SL (Gap Open & intra-bar wick) + atomic pending cancel (R8, R13, R15)
+        def _sl_reason(pos_obj: PositionState, is_gap: bool) -> str:
+            moved = abs(pos_obj.hard_sl - pos_obj.initial_hard_sl) > 1e-9
+            base = ("BEP_SL" if pos_obj.bep_moved else "TRAIL_SL") if moved else "HARD_SL"
+            return f"GAP_{base}" if is_gap else base
+
         hard_sl_hit_cycles: set[int] = set()
         for pos in self.open_positions:
             if pos.remaining_fraction <= 0.0:
@@ -281,7 +286,7 @@ class Engine2Simulator:
                         pos.remaining_fraction,
                         open_bid - self.cfg.slippage_market_pts,
                         candle.bar_index,
-                        "GAP_HARD_SL",
+                        _sl_reason(pos, is_gap=True),
                     )
                     hard_sl_hit_cycles.add(pos.cycle_id)
                 elif candle.low <= pos.hard_sl:
@@ -290,7 +295,7 @@ class Engine2Simulator:
                         pos.remaining_fraction,
                         pos.hard_sl - self.cfg.slippage_market_pts,
                         candle.bar_index,
-                        "HARD_SL",
+                        _sl_reason(pos, is_gap=False),
                     )
                     hard_sl_hit_cycles.add(pos.cycle_id)
             else:
@@ -300,7 +305,7 @@ class Engine2Simulator:
                         pos.remaining_fraction,
                         open_ask + self.cfg.slippage_market_pts,
                         candle.bar_index,
-                        "GAP_HARD_SL",
+                        _sl_reason(pos, is_gap=True),
                     )
                     hard_sl_hit_cycles.add(pos.cycle_id)
                 elif high_ask >= pos.hard_sl:
@@ -309,7 +314,7 @@ class Engine2Simulator:
                         pos.remaining_fraction,
                         pos.hard_sl + self.cfg.slippage_market_pts,
                         candle.bar_index,
-                        "HARD_SL",
+                        _sl_reason(pos, is_gap=False),
                     )
                     hard_sl_hit_cycles.add(pos.cycle_id)
 
@@ -386,9 +391,16 @@ class Engine2Simulator:
                                     p, frac, px, candle.bar_index, "OPPOSING_PARTIAL"
                                 )
                                 p.partial_taken = True
-                                p.tp_price = None
+                                if self.cfg.tp_mode == TPMode.TP_50_RUNNER:
+                                    p.tp_price = None
+                            for rem_p in dir_pos:
+                                if rem_p.remaining_fraction > 0.0:
+                                    rem_p.partial_taken = True
+                                    if self.cfg.tp_mode == TPMode.TP_50_RUNNER:
+                                        rem_p.tp_price = None
                             snap.opposing_action_done = True
-                            snap.runner_mode = True
+                            if self.cfg.tp_mode == TPMode.TP_50_RUNNER:
+                                snap.runner_mode = True
                             if self.cfg.opp_action_rule == OppActionRule.P2_PARTIAL_BEP:
                                 apply_bep_to_remaining_positions(dir_pos, candle, self.cfg)
                         elif self.cfg.opp_action_rule == OppActionRule.P4_REACTION:
@@ -514,8 +526,9 @@ class Engine2Simulator:
             )
 
             # Step 4: DetectPIVOT(t) & Promote PROVEN (R23.1)
-            new_pivots = detect_pivots_at_bar(candles, t, self.cfg, self._alloc_pivot_id)
-            self.pivot_registry.add_pivots(new_pivots)
+            new_pivots = self.pivot_registry.add_pivots(
+                detect_pivots_at_bar(candles, t, self.cfg, self._alloc_pivot_id)
+            )
             self._latest_pivots_prev_bar = new_pivots
             for p in new_pivots:
                 if p.direction == "LOW":
@@ -693,8 +706,9 @@ def evaluate_wave1_zone_physics(
         sim.control_registry.step_visit_state_machine(
             candle, sim._latest_pivots_prev_bar, lambda _: 0, cfg
         )
-        new_pivs = detect_pivots_at_bar(candles, t, cfg, sim._alloc_pivot_id)
-        sim.pivot_registry.add_pivots(new_pivs)
+        new_pivs = sim.pivot_registry.add_pivots(
+            detect_pivots_at_bar(candles, t, cfg, sim._alloc_pivot_id)
+        )
         sim._latest_pivots_prev_bar = new_pivs
         sim.control_registry.step_promote_proven(new_pivs, candle, cfg)
         nc = detect_control_at_bar(candles, t, cfg, sim._alloc_control_id)
