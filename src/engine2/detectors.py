@@ -160,8 +160,8 @@ def _eval_pivot_high(
         return None
 
     c0_dom = is_dominant_body(c0, cfg)
-    # B1: 2-candle engulfing / sweep
-    if off_from_c0 == 1 and c0_dom:
+    # B1: 2-candle engulfing / sweep (honors r3_require_dominant_body, still requires c0.close < c1.low)
+    if off_from_c0 == 1 and (c0_dom or not cfg.r3_require_dominant_body):
         return Pivot(
             pivot_id=next_pivot_id(),
             direction="HIGH",
@@ -263,7 +263,7 @@ def _eval_pivot_low(
         return None
 
     c0_dom = is_dominant_body(c0, cfg)
-    if off_from_c0 == 1 and c0_dom:
+    if off_from_c0 == 1 and (c0_dom or not cfg.r3_require_dominant_body):
         return Pivot(
             pivot_id=next_pivot_id(),
             direction="LOW",

@@ -19,6 +19,48 @@ from src.engine2.visual_replay import DEFAULT_PARQUET_PATH, build_engine2_replay
 def test_replay_blocks_2026_oos_seal() -> None:
     with pytest.raises(ValueError, match="OOS_SEAL_VIOLATION"):
         build_engine2_replay_payload(target_date="2026-01-15", timeframe="M1")
+    with pytest.raises(ValueError, match="OOS_SEAL_VIOLATION"):
+        build_engine2_replay_payload(target_date="2025-12-20", end_date="2026-01-05", timeframe="M1")
+    with pytest.raises(ValueError, match="INVALID_DATE_RANGE"):
+        build_engine2_replay_payload(target_date="2024-01-20", end_date="2024-01-15", timeframe="M1")
+
+
+def test_replay_custom_date_range_on_real_parquet() -> None:
+    if not DEFAULT_PARQUET_PATH.exists():
+        pytest.skip("Parquet dataset not available locally")
+
+    res_rng = build_engine2_replay_payload(
+        target_date="2024-01-15",
+        end_date="2024-01-16",
+        timeframe="M5",
+        warmup_bars=200,
+    )
+    assert res_rng["target_date"] == "2024-01-15..2024-01-16"
+    assert len(res_rng["frames"]) > 200
+
+
+def test_replay_auto_warmup_finds_complete_2_plus_2_layers() -> None:
+    if not DEFAULT_PARQUET_PATH.exists():
+        pytest.skip("Parquet dataset not available locally")
+
+    res_auto = build_engine2_replay_payload(
+        target_date="2024-01-15",
+        timeframe="M1",
+        display_bars=80,
+        warmup_bars=1440,
+        auto_warmup=True,
+        jalur_a="A_INTERLEAVED",
+        r3_free=True,
+    )
+    assert res_auto["auto_warmup"] is True
+    assert res_auto["r3_free"] is True
+    assert res_auto["warmup_bars_used"] >= 1440
+    assert res_auto["layers_ready_at_start"] is True
+    first_fr = res_auto["frames"][0]
+    assert first_fr["floor_0"] is not None
+    assert first_fr["floor_1"] is not None
+    assert first_fr["roof_0"] is not None
+    assert first_fr["roof_1"] is not None
 
 
 def test_replay_runs_on_real_parquet_2019_and_2024_m1_m5() -> None:
@@ -134,17 +176,23 @@ def test_dashboard_multi_engine_isolation_and_r31_accounts_api(
         st, kb2 = _http_json(f"{base}/api/kage-bunshin/history?engine=engine2&wave=1")
         assert st == 200 and kb2["engine_id"] == "engine2_pac"
 
-        # 2. Replay endpoint + 2026 OOS seal guard
+        # 2. Replay endpoint + 2026 OOS seal guard & custom range validation
         st_oos, err_oos = _http_json(f"{base}/api/engine2/replay?tf=M1&date=2026-02-01")
         assert st_oos == 400
         assert "OOS_SEAL_VIOLATION" in err_oos["error"]
 
+        st_inv, err_inv = _http_json(f"{base}/api/engine2/replay?tf=M1&start_date=2024-01-20&end_date=2024-01-15")
+        assert st_inv == 400
+        assert "INVALID_DATE_RANGE" in err_inv["error"]
+
         if DEFAULT_PARQUET_PATH.exists():
-            st_rep, rep = _http_json(f"{base}/api/engine2/replay?tf=M3&date=2024-01-15&bars=80&closely=K4_F38_382&jalur_a=A_INTERLEAVED")
+            st_rep, rep = _http_json(f"{base}/api/engine2/replay?tf=M3&date=2024-01-15&bars=80&warmup=auto&closely=K4_F38_382&jalur_a=A_INTERLEAVED&r3_free=1")
             assert st_rep == 200
             assert rep["engine_id"] == "engine2_pac"
             assert rep["closely_rule"] == "K4_F38_382"
             assert rep["jalur_a"] == "A_INTERLEAVED"
+            assert rep["r3_free"] is True
+            assert rep["auto_warmup"] is True
             assert "display_summary" in rep
             assert len(rep["frames"]) >= 80
             if rep["frames"][-1]["controls"]:

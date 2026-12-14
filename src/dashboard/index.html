@@ -410,12 +410,19 @@
               <option value="M3">TF: M3</option>
               <option value="M5">TF: M5</option>
             </select>
-            <select id="e2-ctrl-date" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
-              <option value="2024-01-15" selected>2024-01-15 (IS-Train M1)</option>
-              <option value="2024-06-12">2024-06-12 (IS-Train Volatile)</option>
-              <option value="2025-02-03">2025-02-03 (IS-Val 2025)</option>
-              <option value="2019-01-03">2019-01-03 (Zero-Range Guard)</option>
+            <select id="e2-ctrl-preset" onchange="applyE2DatePreset()" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" title="Preset Tanggal">
+              <option value="2024-01-15" selected>Preset: 2024-01-15 (IS-Train)</option>
+              <option value="2024-06-12">Preset: 2024-06-12 (Volatile)</option>
+              <option value="2025-02-03">Preset: 2025-02-03 (IS-Val 2025)</option>
+              <option value="2019-01-03">Preset: 2019-01-03 (Zero-Range)</option>
+              <option value="custom">Custom Range</option>
             </select>
+            <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1">
+              <span class="text-[10px] text-slate-400">Dari</span>
+              <input id="e2-ctrl-start-date" type="date" value="2024-01-15" min="2003-01-01" max="2025-12-31" onchange="onE2CustomDateChange()" class="bg-transparent text-white text-xs focus:outline-none" title="Start Date (2003 s/d 2025-12-31)">
+              <span class="text-[10px] text-slate-500">s/d</span>
+              <input id="e2-ctrl-end-date" type="date" value="" min="2003-01-01" max="2025-12-31" onchange="onE2CustomDateChange()" class="bg-transparent text-white text-xs focus:outline-none" title="End Date opsional (kosong = pakai Load bars, max 5000 bars)">
+            </div>
             <select id="e2-ctrl-entry" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
               <option value="E1_GRID" selected>Entry: E1 Grid (4L)</option>
               <option value="E2_SINGLE">Entry: E2 Single</option>
@@ -433,9 +440,17 @@
               <option value="K4_F0_OFF">Closely: Unbounded</option>
               <option value="OFF">Closely: OFF</option>
             </select>
-            <select id="e2-ctrl-jalur-a" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" title="Pivot Jalur A Rule (R2)">
-              <option value="A_STRICT" selected>Pivot: A-Strict</option>
+            <select id="e2-ctrl-jalur-a" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" title="Pivot Rule (window=5, tetap wajib close break)">
+              <option value="A_INTERLEAVED_R3" selected>Pivot: Galak-Sah (Interleaved+R3)</option>
               <option value="A_INTERLEAVED">Pivot: A-Interleaved</option>
+              <option value="A_STRICT">Pivot: A-Strict (Spec)</option>
+            </select>
+            <select id="e2-ctrl-warmup" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" title="Lookback history untuk mencari F0/F1/R0/R1 sebelum Start Date">
+              <option value="auto" selected>Warmup: Auto (F0/F1/R0/R1)</option>
+              <option value="1440">Warmup: 1440b</option>
+              <option value="4320">Warmup: 4320b</option>
+              <option value="10080">Warmup: 10080b</option>
+              <option value="21600">Warmup: 21600b</option>
             </select>
             <select id="e2-ctrl-bars" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" title="Total Replay Bars">
               <option value="150">Load: 150 bars</option>
@@ -2645,19 +2660,44 @@
       });
     }
 
+    function applyE2DatePreset() {
+      const preset = document.getElementById('e2-ctrl-preset')?.value;
+      const startEl = document.getElementById('e2-ctrl-start-date');
+      const endEl = document.getElementById('e2-ctrl-end-date');
+      if (preset && preset !== 'custom' && startEl) {
+        startEl.value = preset;
+        if (endEl) endEl.value = '';
+      }
+    }
+
+    function onE2CustomDateChange() {
+      const presetEl = document.getElementById('e2-ctrl-preset');
+      if (presetEl) presetEl.value = 'custom';
+    }
+
     async function loadEngine2Replay(forceRefresh = false) {
       const tf = document.getElementById('e2-ctrl-tf')?.value || 'M1';
-      const targetDate = document.getElementById('e2-ctrl-date')?.value || '2024-01-15';
+      const startDate = document.getElementById('e2-ctrl-start-date')?.value || '2024-01-15';
+      const endDate = document.getElementById('e2-ctrl-end-date')?.value || '';
+      if (endDate && endDate < startDate) {
+        showToast('Invalid Date Range', `End date (${endDate}) tidak boleh lebih awal dari Start date (${startDate}).`, 'FORCE_CLOSE');
+        return;
+      }
       const entryMode = document.getElementById('e2-ctrl-entry')?.value || 'E1_GRID';
       const resetRule = document.getElementById('e2-ctrl-reset')?.value || 'R1';
       const closelyRule = document.getElementById('e2-ctrl-closely')?.value || 'K4_F38_382';
-      const jalurA = document.getElementById('e2-ctrl-jalur-a')?.value || 'A_STRICT';
+      const jalurRaw = document.getElementById('e2-ctrl-jalur-a')?.value || 'A_INTERLEAVED_R3';
+      const jalurA = jalurRaw === 'A_INTERLEAVED_R3' ? 'A_INTERLEAVED' : jalurRaw;
+      const r3Free = jalurRaw === 'A_INTERLEAVED_R3' ? '1' : '0';
+      const warmupMode = document.getElementById('e2-ctrl-warmup')?.value || 'auto';
       const loadBars = Number(document.getElementById('e2-ctrl-bars')?.value || 500);
+      const dateLabel = endDate ? `${startDate}..${endDate}` : startDate;
       const titleEl = document.getElementById('e2-chart-title');
-      if (titleEl) titleEl.innerText = `Memuat Replay XAUUSD ${tf} (${targetDate})...`;
+      if (titleEl) titleEl.innerText = `Memuat Replay XAUUSD ${tf} (${dateLabel})...`;
 
       try {
-        const url = `/api/engine2/replay?tf=${encodeURIComponent(tf)}&date=${encodeURIComponent(targetDate)}&bars=${encodeURIComponent(loadBars)}&entry_mode=${encodeURIComponent(entryMode)}&reset_rule=${encodeURIComponent(resetRule)}&closely=${encodeURIComponent(closelyRule)}&jalur_a=${encodeURIComponent(jalurA)}&refresh=${forceRefresh ? '1' : '0'}`;
+        const endParam = endDate ? `&end_date=${encodeURIComponent(endDate)}` : '';
+        const url = `/api/engine2/replay?tf=${encodeURIComponent(tf)}&start_date=${encodeURIComponent(startDate)}${endParam}&bars=${encodeURIComponent(loadBars)}&warmup=${encodeURIComponent(warmupMode)}&entry_mode=${encodeURIComponent(entryMode)}&reset_rule=${encodeURIComponent(resetRule)}&closely=${encodeURIComponent(closelyRule)}&jalur_a=${encodeURIComponent(jalurA)}&r3_free=${r3Free}&refresh=${forceRefresh ? '1' : '0'}`;
         const res = await fetch(url);
         const data = await res.json();
         if (data.error) {
@@ -2689,7 +2729,9 @@
         nrEl.className = nr >= 0 ? 'text-emerald-400' : 'text-rose-400';
         document.getElementById('e2-sum-exp1r').innerText = `${Number(dsum.expectancy_per_1r_deployed || 0).toFixed(3)}R`;
         document.getElementById('e2-sum-counts').innerText = `${sum.pivots_count || 0} / ${sum.controls_count || 0} (${sum.proven_count || 0}P)`;
-        if (titleEl) titleEl.innerText = `XAUUSD ${data.timeframe} | ${data.target_date} | ${data.entry_mode} + ${data.reset_rule} + ${data.closely_rule || 'K4_F38'} + ${data.jalur_a || 'A_STRICT'} (Causal Replay)`;
+        const pivTag = data.r3_free ? `${data.jalur_a}+R3` : (data.jalur_a || 'A_STRICT');
+        const wmTag = `Warmup ${data.warmup_bars_used ?? data.display_offset ?? 0}b (${data.layers_ready_at_start ? '2+2 Ready' : 'Partial/ATH'})`;
+        if (titleEl) titleEl.innerText = `XAUUSD ${data.timeframe} | ${data.target_date} | ${data.entry_mode} + ${data.reset_rule} + ${data.closely_rule || 'K4_F38'} + ${pivTag} | ${wmTag}`;
         setEngine2Frame(e2CurrentFrameIdx);
       } catch (err) {
         console.error('Engine 2 replay error:', err);
