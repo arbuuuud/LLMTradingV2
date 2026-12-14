@@ -739,6 +739,57 @@ class Engine2Simulator:
         )
 
 
+def _eval_zone_bounce_causal(
+    candles: Sequence[Candle],
+    control_type: ControlType,
+    proximal: float,
+    target_1b: float,
+    target_1a: float,
+    touch_bar: int,
+    boundary: float,
+    max_horizon_bars: int,
+    strict_wick: bool = False,
+) -> tuple[bool, bool]:
+    """Causally evaluate bounce >= target_1b / target_1a on bars AFTER touch_bar.
+
+    Excludes touch_bar's own High/Low from bounce measurement to eliminate same-bar
+    pre-touch OHLC lookahead bias while still invalidating if touch_bar itself breaks boundary.
+    """
+    tc = candles[touch_bar]
+    if control_type == ControlType.RBR:
+        if tc.close < boundary or (strict_wick and tc.low < boundary):
+            return False, False
+    else:
+        if tc.close > boundary or (strict_wick and tc.high > boundary):
+            return False, False
+
+    won_1b = False
+    won_1a = False
+    end_bar = min(len(candles), touch_bar + 1 + max_horizon_bars)
+
+    if control_type == ControlType.RBR:
+        for b in range(touch_bar + 1, end_bar):
+            c = candles[b]
+            if c.high - proximal >= target_1a:
+                won_1a = True
+            if c.high - proximal >= target_1b:
+                won_1b = True
+                break
+            if c.close < boundary or (strict_wick and c.low < boundary):
+                break
+    else:
+        for b in range(touch_bar + 1, end_bar):
+            c = candles[b]
+            if proximal - c.low >= target_1a:
+                won_1a = True
+            if proximal - c.low >= target_1b:
+                won_1b = True
+                break
+            if c.close > boundary or (strict_wick and c.high > boundary):
+                break
+    return won_1b, won_1a
+
+
 def _eval_touch_horizon(
     candles: Sequence[Candle],
     ctrl: ControlZone,
@@ -751,31 +802,17 @@ def _eval_touch_horizon(
     tc = candles[touch_bar]
     target_1b = max(1.0 * tc.atr14, 3.0 * tc.spread)
     target_1a = ctrl.base_width
-    won_1b = False
-    won_1a = False
-    end_bar = min(len(candles), touch_bar + max_horizon_bars)
-
-    if ctrl.control_type == ControlType.RBR:
-        for b in range(touch_bar, end_bar):
-            c = candles[b]
-            if c.high - ctrl.proximal >= target_1a:
-                won_1a = True
-            if c.high - ctrl.proximal >= target_1b:
-                won_1b = True
-                break
-            if c.close < boundary or (strict_wick and c.low < boundary):
-                break
-    else:
-        for b in range(touch_bar, end_bar):
-            c = candles[b]
-            if ctrl.proximal - c.low >= target_1a:
-                won_1a = True
-            if ctrl.proximal - c.low >= target_1b:
-                won_1b = True
-                break
-            if c.close > boundary or (strict_wick and c.high > boundary):
-                break
-    return won_1b, won_1a
+    return _eval_zone_bounce_causal(
+        candles=candles,
+        control_type=ctrl.control_type,
+        proximal=ctrl.proximal,
+        target_1b=target_1b,
+        target_1a=target_1a,
+        touch_bar=touch_bar,
+        boundary=boundary,
+        max_horizon_bars=max_horizon_bars,
+        strict_wick=strict_wick,
+    )
 
 
 def evaluate_wave1_zone_physics(
@@ -1007,20 +1044,19 @@ def run_placebo_mc_controls(
             tc = candles[first_touch_bar]
             target = max(1.0 * tc.atr14, 3.0 * tc.spread)
             total += 1
-            for k in range(first_touch_bar, min(n_bars, first_touch_bar + max_horizon_bars)):
-                ck = candles[k]
-                if ctrl.control_type == ControlType.RBR:
-                    if ck.high - prox >= target:
-                        wins += 1
-                        break
-                    if ck.close < dist:
-                        break
-                else:
-                    if prox - ck.low >= target:
-                        wins += 1
-                        break
-                    if ck.close > dist:
-                        break
+            won_1b, _ = _eval_zone_bounce_causal(
+                candles=candles,
+                control_type=ctrl.control_type,
+                proximal=prox,
+                target_1b=target,
+                target_1a=width,
+                touch_bar=first_touch_bar,
+                boundary=dist,
+                max_horizon_bars=max_horizon_bars,
+                strict_wick=False,
+            )
+            if won_1b:
+                wins += 1
         scores.append((wins / total) if total > 0 else 0.0)
 
     return float(np.percentile(scores, 95)) if scores else 0.0
