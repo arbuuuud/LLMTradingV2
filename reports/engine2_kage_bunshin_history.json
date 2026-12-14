@@ -1,0 +1,887 @@
+[
+  {
+    "wave": 1,
+    "decision_ref": "E2-W1-Q2",
+    "title": "Wave 1 Step 1A: Geometri Base & Leg-Out (Q2 Physics)",
+    "clones_count": 16,
+    "dataset_bars": "M15 IS-Train (165,495b) + IS-Val 2025 (23,638b) | OOS 2026 Sealed",
+    "objective": "Menguji ketahanan pantulan zona Control (Hold Rate 1b: >= 1.0*ATR & 3*Spread, ZERO lot/TP/SL) berdasarkan kekuatan Leg-Out, rasio body/wick, & jumlah base.",
+    "hypothesis_tested": "Zona dengan dorongan keluar eksplosif (min_leg_out_atr >= 1.5) menghasilkan tingkat pantulan Touch #1 jauh lebih kuat daripada zona lemah (0.5 ATR).",
+    "methodology_architecture": "Sequential Wave 1 Pure Zone Physics across IS-Train A (2018-2021), IS-Train B (2022-2024), & IS-Val (2025) + Stability & Occam (<2%) Gate.",
+    "champion_id": "q2_leg_1.50",
+    "champion_desc": "min_leg_out_atr=1.50, base=1..3, body=0.60, wick=0.60, BASE_ONLY",
+    "champion_metrics": {
+      "is_val_hold_1b": "81.95%",
+      "is_train_hold_1b": "76.85%",
+      "val_touches": 133
+    },
+    "key_findings": [
+      "Leg-Out >= 1.5 ATR menaikkan Hold Rate 1b IS-Val dari 68.42% (baseline 0.5 ATR) menjadi 81.95% (+13.53%).",
+      "Lolos Stability Gate di 3 rezim pasar (spread hanya 5.44%)."
+    ],
+    "full_leaderboard": [
+      {
+        "rank": 1,
+        "clone_id": "q2_leg_1.50",
+        "description": "IS-Train 76.85% | IS-Val 81.95% | Spread 5.44% | Complexity R1",
+        "net_pnl": "Val 81.95%",
+        "max_dd": "Spread 5.44%",
+        "win_rate": "81.95%",
+        "max_streak": "Train 76.8%",
+        "trades": 133,
+        "status": "CHAMPION"
+      },
+      {
+        "rank": 2,
+        "clone_id": "q2_strict_combo_leg1.25_base1_2",
+        "description": "IS-Train 74.55% | IS-Val 77.96% | Spread 3.68% | Complexity R3",
+        "net_pnl": "Val 77.96%",
+        "max_dd": "Spread 3.68%",
+        "win_rate": "77.96%",
+        "max_streak": "Train 74.5%",
+        "trades": 186,
+        "status": "STABLE"
+      },
+      {
+        "rank": 3,
+        "clone_id": "q2_leg_1.25",
+        "description": "IS-Train 74.66% | IS-Val 77.29% | Spread 2.98% | Complexity R1",
+        "net_pnl": "Val 77.29%",
+        "max_dd": "Spread 2.98%",
+        "win_rate": "77.29%",
+        "max_streak": "Train 74.7%",
+        "trades": 207,
+        "status": "STABLE"
+      },
+      {
+        "rank": 4,
+        "clone_id": "q2_strict_combo_leg1.0_break",
+        "description": "IS-Train 73.95% | IS-Val 72.48% | Spread 2.75% | Complexity R3",
+        "net_pnl": "Val 72.48%",
+        "max_dd": "Spread 2.75%",
+        "win_rate": "72.48%",
+        "max_streak": "Train 74.0%",
+        "trades": 149,
+        "status": "STABLE"
+      },
+      {
+        "rank": 5,
+        "clone_id": "q2_leg_1.00",
+        "description": "IS-Train 71.87% | IS-Val 73.33% | Spread 1.58% | Complexity R1",
+        "net_pnl": "Val 73.33%",
+        "max_dd": "Spread 1.58%",
+        "win_rate": "73.33%",
+        "max_streak": "Train 71.9%",
+        "trades": 315,
+        "status": "STABLE"
+      },
+      {
+        "rank": 6,
+        "clone_id": "q2_leg_0.80",
+        "description": "IS-Train 69.08% | IS-Val 70.55% | Spread 2.84% | Complexity R1",
+        "net_pnl": "Val 70.55%",
+        "max_dd": "Spread 2.84%",
+        "win_rate": "70.55%",
+        "max_streak": "Train 69.1%",
+        "trades": 421,
+        "status": "STABLE"
+      },
+      {
+        "rank": 7,
+        "clone_id": "q2_body_0.70_wick_0.70",
+        "description": "IS-Train 67.92% | IS-Val 68.63% | Spread 1.39% | Complexity R2",
+        "net_pnl": "Val 68.63%",
+        "max_dd": "Spread 1.39%",
+        "win_rate": "68.63%",
+        "max_streak": "Train 67.9%",
+        "trades": 153,
+        "status": "STABLE"
+      },
+      {
+        "rank": 8,
+        "clone_id": "q2_base_2_3",
+        "description": "IS-Train 66.63% | IS-Val 69.83% | Spread 5.22% | Complexity R2",
+        "net_pnl": "Val 69.83%",
+        "max_dd": "Spread 5.22%",
+        "win_rate": "69.83%",
+        "max_streak": "Train 66.6%",
+        "trades": 179,
+        "status": "STABLE"
+      },
+      {
+        "rank": 9,
+        "clone_id": "q2_base_1_2",
+        "description": "IS-Train 65.24% | IS-Val 69.11% | Spread 5.24% | Complexity R2",
+        "net_pnl": "Val 69.11%",
+        "max_dd": "Spread 5.24%",
+        "win_rate": "69.11%",
+        "max_streak": "Train 65.2%",
+        "trades": 463,
+        "status": "STABLE"
+      },
+      {
+        "rank": 10,
+        "clone_id": "q2_boundary_plus_legout",
+        "description": "IS-Train 65.32% | IS-Val 68.62% | Spread 4.35% | Complexity R2",
+        "net_pnl": "Val 68.62%",
+        "max_dd": "Spread 4.35%",
+        "win_rate": "68.62%",
+        "max_streak": "Train 65.3%",
+        "trades": 513,
+        "status": "STABLE"
+      },
+      {
+        "rank": 11,
+        "clone_id": "q2_break_leg_in",
+        "description": "IS-Train 65.52% | IS-Val 68.37% | Spread 3.98% | Complexity R2",
+        "net_pnl": "Val 68.37%",
+        "max_dd": "Spread 3.98%",
+        "win_rate": "68.37%",
+        "max_streak": "Train 65.5%",
+        "trades": 509,
+        "status": "STABLE"
+      },
+      {
+        "rank": 12,
+        "clone_id": "q2_baseline",
+        "description": "IS-Train 65.23% | IS-Val 68.42% | Spread 4.35% | Complexity R0",
+        "net_pnl": "Val 68.42%",
+        "max_dd": "Spread 4.35%",
+        "win_rate": "68.42%",
+        "max_streak": "Train 65.2%",
+        "trades": 513,
+        "status": "STABLE"
+      },
+      {
+        "rank": 13,
+        "clone_id": "q2_body_0.60_wick_0.55",
+        "description": "IS-Train 65.34% | IS-Val 67.77% | Spread 3.45% | Complexity R2",
+        "net_pnl": "Val 67.77%",
+        "max_dd": "Spread 3.45%",
+        "win_rate": "67.77%",
+        "max_streak": "Train 65.3%",
+        "trades": 605,
+        "status": "STABLE"
+      },
+      {
+        "rank": 14,
+        "clone_id": "q2_body_0.55_wick_0.55",
+        "description": "IS-Train 64.95% | IS-Val 67.64% | Spread 4.54% | Complexity R2",
+        "net_pnl": "Val 67.64%",
+        "max_dd": "Spread 4.54%",
+        "win_rate": "67.64%",
+        "max_streak": "Train 64.9%",
+        "trades": 791,
+        "status": "STABLE"
+      },
+      {
+        "rank": 15,
+        "clone_id": "q2_body_0.60_wick_0.70",
+        "description": "IS-Train 64.49% | IS-Val 68.00% | Spread 5.51% | Complexity R2",
+        "net_pnl": "Val 68.00%",
+        "max_dd": "Spread 5.51%",
+        "win_rate": "68.00%",
+        "max_streak": "Train 64.5%",
+        "trades": 350,
+        "status": "STABLE"
+      },
+      {
+        "rank": 16,
+        "clone_id": "q2_base_1_1",
+        "description": "IS-Train 64.61% | IS-Val 67.66% | Spread 5.73% | Complexity R2",
+        "net_pnl": "Val 67.66%",
+        "max_dd": "Spread 5.73%",
+        "win_rate": "67.66%",
+        "max_streak": "Train 64.6%",
+        "trades": 334,
+        "status": "STABLE"
+      }
+    ]
+  },
+  {
+    "wave": 1,
+    "decision_ref": "E2-W1-Q1",
+    "title": "Wave 1 Step 1B: Deteksi Pivot Jalur A/B & Proven Edge (Q1)",
+    "clones_count": 16,
+    "dataset_bars": "M15 IS-Train (165,495b) + IS-Val 2025 (23,638b) | OOS 2026 Sealed",
+    "objective": "Membandingkan aturan deteksi Pivot (A_STRICT vs A_INTERLEAVED, wajib dominant body R3, min departure ATR) terhadap ketahanan zona PROVEN.",
+    "hypothesis_tested": "Pivot struktural ketat (A_STRICT + dominant body) menghasilkan promosi PROVEN yang paling stabil di berbagai rezim.",
+    "methodology_architecture": "Fixed Q2 Champion -> Sweep 16 variasi Q1 -> Ranking berdasarkan PROVEN Hold Rate 1b & seleksi Top-3 untuk re-check Q3.",
+    "champion_id": "q1_A_STRICT_dom1_dep0.0",
+    "champion_desc": "JalurARule.A_STRICT, r3_require_dominant_body=True, min_departure_atr=0.0",
+    "champion_metrics": {
+      "is_val_proven_1b": "73.13%",
+      "is_train_proven_1b": "77.22%",
+      "val_proven_touches": 67
+    },
+    "key_findings": [
+      "A_STRICT + dominant body menang via Occam Gate (simpel & stabil 73.13% IS-Val, 77.22% IS-Train).",
+      "A_INTERLEAVED tidak memberi keunggulan berarti pada kualitas PROVEN control."
+    ],
+    "full_leaderboard": [
+      {
+        "rank": 1,
+        "clone_id": "q1_A_STRICT_dom1_dep0.0",
+        "description": "IS-Train 77.22% | IS-Val 73.13% | Spread 6.07% | Complexity R0",
+        "net_pnl": "Val 73.13%",
+        "max_dd": "Spread 6.07%",
+        "win_rate": "73.13%",
+        "max_streak": "Train 77.2%",
+        "trades": 67,
+        "status": "CHAMPION"
+      },
+      {
+        "rank": 2,
+        "clone_id": "q1_A_STRICT_dom1_dep0.5",
+        "description": "IS-Train 77.22% | IS-Val 73.13% | Spread 6.07% | Complexity R1",
+        "net_pnl": "Val 73.13%",
+        "max_dd": "Spread 6.07%",
+        "win_rate": "73.13%",
+        "max_streak": "Train 77.2%",
+        "trades": 67,
+        "status": "STABLE"
+      },
+      {
+        "rank": 3,
+        "clone_id": "q1_A_STRICT_dom1_dep1.0",
+        "description": "IS-Train 78.79% | IS-Val 71.43% | Spread 9.34% | Complexity R2",
+        "net_pnl": "Val 71.43%",
+        "max_dd": "Spread 9.34%",
+        "win_rate": "71.43%",
+        "max_streak": "Train 78.8%",
+        "trades": 63,
+        "status": "STABLE"
+      },
+      {
+        "rank": 4,
+        "clone_id": "q1_A_STRICT_dom0_dep1.5",
+        "description": "IS-Train 81.32% | IS-Val 67.92% | Spread 16.79% | Complexity R2",
+        "net_pnl": "Val 67.92%",
+        "max_dd": "Spread 16.79%",
+        "win_rate": "67.92%",
+        "max_streak": "Train 81.3%",
+        "trades": 53,
+        "status": "STABLE"
+      },
+      {
+        "rank": 5,
+        "clone_id": "q1_A_STRICT_dom0_dep1.0",
+        "description": "IS-Train 78.82% | IS-Val 69.57% | Spread 10.75% | Complexity R2",
+        "net_pnl": "Val 69.57%",
+        "max_dd": "Spread 10.75%",
+        "win_rate": "69.57%",
+        "max_streak": "Train 78.8%",
+        "trades": 69,
+        "status": "STABLE"
+      },
+      {
+        "rank": 6,
+        "clone_id": "q1_A_STRICT_dom0_dep0.0",
+        "description": "IS-Train 77.10% | IS-Val 71.23% | Spread 7.34% | Complexity R1",
+        "net_pnl": "Val 71.23%",
+        "max_dd": "Spread 7.34%",
+        "win_rate": "71.23%",
+        "max_streak": "Train 77.1%",
+        "trades": 73,
+        "status": "STABLE"
+      },
+      {
+        "rank": 7,
+        "clone_id": "q1_A_STRICT_dom0_dep0.5",
+        "description": "IS-Train 77.05% | IS-Val 71.23% | Spread 7.34% | Complexity R1",
+        "net_pnl": "Val 71.23%",
+        "max_dd": "Spread 7.34%",
+        "win_rate": "71.23%",
+        "max_streak": "Train 77.0%",
+        "trades": 73,
+        "status": "STABLE"
+      },
+      {
+        "rank": 8,
+        "clone_id": "q1_A_STRICT_dom1_dep1.5",
+        "description": "IS-Train 80.59% | IS-Val 66.67% | Spread 17.54% | Complexity R2",
+        "net_pnl": "Val 66.67%",
+        "max_dd": "Spread 17.54%",
+        "win_rate": "66.67%",
+        "max_streak": "Train 80.6%",
+        "trades": 48,
+        "status": "STABLE"
+      },
+      {
+        "rank": 9,
+        "clone_id": "q1_A_INTERLEAVED_dom1_dep0.0",
+        "description": "IS-Train 78.04% | IS-Val 69.05% | Spread 11.75% | Complexity R1",
+        "net_pnl": "Val 69.05%",
+        "max_dd": "Spread 11.75%",
+        "win_rate": "69.05%",
+        "max_streak": "Train 78.0%",
+        "trades": 84,
+        "status": "STABLE"
+      },
+      {
+        "rank": 10,
+        "clone_id": "q1_A_INTERLEAVED_dom1_dep0.5",
+        "description": "IS-Train 77.99% | IS-Val 69.05% | Spread 11.65% | Complexity R1",
+        "net_pnl": "Val 69.05%",
+        "max_dd": "Spread 11.65%",
+        "win_rate": "69.05%",
+        "max_streak": "Train 78.0%",
+        "trades": 84,
+        "status": "STABLE"
+      },
+      {
+        "rank": 11,
+        "clone_id": "q1_A_INTERLEAVED_dom1_dep1.0",
+        "description": "IS-Train 78.93% | IS-Val 67.50% | Spread 14.27% | Complexity R2",
+        "net_pnl": "Val 67.50%",
+        "max_dd": "Spread 14.27%",
+        "win_rate": "67.50%",
+        "max_streak": "Train 78.9%",
+        "trades": 80,
+        "status": "STABLE"
+      },
+      {
+        "rank": 12,
+        "clone_id": "q1_A_INTERLEAVED_dom0_dep0.0",
+        "description": "IS-Train 77.75% | IS-Val 68.60% | Spread 11.98% | Complexity R1",
+        "net_pnl": "Val 68.60%",
+        "max_dd": "Spread 11.98%",
+        "win_rate": "68.60%",
+        "max_streak": "Train 77.8%",
+        "trades": 86,
+        "status": "STABLE"
+      },
+      {
+        "rank": 13,
+        "clone_id": "q1_A_INTERLEAVED_dom0_dep0.5",
+        "description": "IS-Train 77.70% | IS-Val 68.60% | Spread 11.89% | Complexity R1",
+        "net_pnl": "Val 68.60%",
+        "max_dd": "Spread 11.89%",
+        "win_rate": "68.60%",
+        "max_streak": "Train 77.7%",
+        "trades": 86,
+        "status": "STABLE"
+      },
+      {
+        "rank": 14,
+        "clone_id": "q1_A_INTERLEAVED_dom0_dep1.0",
+        "description": "IS-Train 78.92% | IS-Val 67.07% | Spread 14.42% | Complexity R2",
+        "net_pnl": "Val 67.07%",
+        "max_dd": "Spread 14.42%",
+        "win_rate": "67.07%",
+        "max_streak": "Train 78.9%",
+        "trades": 82,
+        "status": "STABLE"
+      },
+      {
+        "rank": 15,
+        "clone_id": "q1_A_INTERLEAVED_dom1_dep1.5",
+        "description": "IS-Train 80.00% | IS-Val 65.15% | Spread 19.98% | Complexity R2",
+        "net_pnl": "Val 65.15%",
+        "max_dd": "Spread 19.98%",
+        "win_rate": "65.15%",
+        "max_streak": "Train 80.0%",
+        "trades": 66,
+        "status": "STABLE"
+      },
+      {
+        "rank": 16,
+        "clone_id": "q1_A_INTERLEAVED_dom0_dep1.5",
+        "description": "IS-Train 80.21% | IS-Val 64.71% | Spread 20.34% | Complexity R2",
+        "net_pnl": "Val 64.71%",
+        "max_dd": "Spread 20.34%",
+        "win_rate": "64.71%",
+        "max_streak": "Train 80.2%",
+        "trades": 68,
+        "status": "REJECTED (LOW_N/UNSTABLE)"
+      }
+    ]
+  },
+  {
+    "wave": 1,
+    "decision_ref": "E2-W1-Q3",
+    "title": "Wave 1 Step 1C: Siklus Sentuh, Reset R1-R4 & Wick Rule (Q3)",
+    "clones_count": 24,
+    "dataset_bars": "M15 IS-Train (165,495b) + IS-Val 2025 (23,638b) | OOS 2026 Sealed",
+    "objective": "Menguji aturan reset sentuh (R1-R4), max_touch (1/2/3), & toleransi sumbu (W_LOOSE vs W_STRICT) + verifikasi ulang Top-3 Q1.",
+    "hypothesis_tested": "Reset R3 (wajib bounce close >= 1x ATR sebelum hitung sentuhan baru) mencegah double-count di area chop dibanding R1.",
+    "methodology_architecture": "Sweep 24 kombinasi Q3 -> Kunci Q3 terbaik -> Re-evaluasi Top-3 Q1 pada Q3 pemenang.",
+    "champion_id": "q3_R3_mt3_W_LOOSE",
+    "champion_desc": "ResetRule.R3 (>= 1.0 ATR close exit), max_touch=3, WickRule.W_LOOSE",
+    "champion_metrics": {
+      "is_val_proven_1b": "77.05%",
+      "is_train_proven_1b": "81.75%",
+      "m5_touch2_survival": "79.89%"
+    },
+    "key_findings": [
+      "Reset R3 menaikkan proven Hold Rate 1b IS-Val dari 73.13% (R1) ke 77.05% (IS-Train 81.75%).",
+      "Pada cross-check M5 2025: Touch #1 = 73.16%, Touch #2 = 79.89% (terkuat), Touch #3 = 69.66%."
+    ],
+    "full_leaderboard": [
+      {
+        "rank": 1,
+        "clone_id": "q3_R3_mt3_W_LOOSE",
+        "description": "IS-Train 81.75% | IS-Val 77.05% | Spread 5.13% | Complexity R1",
+        "net_pnl": "Val 77.05%",
+        "max_dd": "Spread 5.13%",
+        "win_rate": "77.05%",
+        "max_streak": "Train 81.8%",
+        "trades": 61,
+        "status": "CHAMPION"
+      },
+      {
+        "rank": 2,
+        "clone_id": "q3_R3_mt2_W_LOOSE",
+        "description": "IS-Train 78.67% | IS-Val 75.68% | Spread 8.41% | Complexity R2",
+        "net_pnl": "Val 75.68%",
+        "max_dd": "Spread 8.41%",
+        "win_rate": "75.68%",
+        "max_streak": "Train 78.7%",
+        "trades": 37,
+        "status": "STABLE"
+      },
+      {
+        "rank": 3,
+        "clone_id": "q3_R1_mt2_W_LOOSE",
+        "description": "IS-Train 79.21% | IS-Val 73.53% | Spread 5.91% | Complexity R1",
+        "net_pnl": "Val 73.53%",
+        "max_dd": "Spread 5.91%",
+        "win_rate": "73.53%",
+        "max_streak": "Train 79.2%",
+        "trades": 34,
+        "status": "STABLE"
+      },
+      {
+        "rank": 4,
+        "clone_id": "q3_R2_mt3_W_LOOSE",
+        "description": "IS-Train 80.97% | IS-Val 71.70% | Spread 12.09% | Complexity R1",
+        "net_pnl": "Val 71.70%",
+        "max_dd": "Spread 12.09%",
+        "win_rate": "71.70%",
+        "max_streak": "Train 81.0%",
+        "trades": 53,
+        "status": "STABLE"
+      },
+      {
+        "rank": 5,
+        "clone_id": "q3_R4_mt3_W_LOOSE",
+        "description": "IS-Train 78.02% | IS-Val 73.68% | Spread 6.46% | Complexity R1",
+        "net_pnl": "Val 73.68%",
+        "max_dd": "Spread 6.46%",
+        "win_rate": "73.68%",
+        "max_streak": "Train 78.0%",
+        "trades": 95,
+        "status": "STABLE"
+      },
+      {
+        "rank": 6,
+        "clone_id": "q3_R1_mt3_W_LOOSE",
+        "description": "IS-Train 77.22% | IS-Val 73.13% | Spread 6.07% | Complexity R0",
+        "net_pnl": "Val 73.13%",
+        "max_dd": "Spread 6.07%",
+        "win_rate": "73.13%",
+        "max_streak": "Train 77.2%",
+        "trades": 67,
+        "status": "STABLE"
+      },
+      {
+        "rank": 7,
+        "clone_id": "q3_R3_mt3_W_STRICT",
+        "description": "IS-Train 78.01% | IS-Val 72.09% | Spread 8.30% | Complexity R2",
+        "net_pnl": "Val 72.09%",
+        "max_dd": "Spread 8.30%",
+        "win_rate": "72.09%",
+        "max_streak": "Train 78.0%",
+        "trades": 43,
+        "status": "STABLE"
+      },
+      {
+        "rank": 8,
+        "clone_id": "q3_R4_mt2_W_LOOSE",
+        "description": "IS-Train 77.87% | IS-Val 71.88% | Spread 6.75% | Complexity R2",
+        "net_pnl": "Val 71.88%",
+        "max_dd": "Spread 6.75%",
+        "win_rate": "71.88%",
+        "max_streak": "Train 77.9%",
+        "trades": 64,
+        "status": "STABLE"
+      },
+      {
+        "rank": 9,
+        "clone_id": "q3_R2_mt3_W_STRICT",
+        "description": "IS-Train 76.64% | IS-Val 72.22% | Spread 5.56% | Complexity R2",
+        "net_pnl": "Val 72.22%",
+        "max_dd": "Spread 5.56%",
+        "win_rate": "72.22%",
+        "max_streak": "Train 76.6%",
+        "trades": 36,
+        "status": "STABLE"
+      },
+      {
+        "rank": 10,
+        "clone_id": "q3_R1_mt3_W_STRICT",
+        "description": "IS-Train 73.44% | IS-Val 72.92% | Spread 1.14% | Complexity R1",
+        "net_pnl": "Val 72.92%",
+        "max_dd": "Spread 1.14%",
+        "win_rate": "72.92%",
+        "max_streak": "Train 73.4%",
+        "trades": 48,
+        "status": "STABLE"
+      },
+      {
+        "rank": 11,
+        "clone_id": "q3_R4_mt2_W_STRICT",
+        "description": "IS-Train 74.36% | IS-Val 71.11% | Spread 3.27% | Complexity R3",
+        "net_pnl": "Val 71.11%",
+        "max_dd": "Spread 3.27%",
+        "win_rate": "71.11%",
+        "max_streak": "Train 74.4%",
+        "trades": 45,
+        "status": "STABLE"
+      },
+      {
+        "rank": 12,
+        "clone_id": "q3_R4_mt3_W_STRICT",
+        "description": "IS-Train 75.01% | IS-Val 70.15% | Spread 6.43% | Complexity R2",
+        "net_pnl": "Val 70.15%",
+        "max_dd": "Spread 6.43%",
+        "win_rate": "70.15%",
+        "max_streak": "Train 75.0%",
+        "trades": 67,
+        "status": "STABLE"
+      },
+      {
+        "rank": 13,
+        "clone_id": "q3_R2_mt2_W_LOOSE",
+        "description": "IS-Train 78.37% | IS-Val 75.86% | Spread 8.29% | Complexity R2",
+        "net_pnl": "Val 75.86%",
+        "max_dd": "Spread 8.29%",
+        "win_rate": "75.86%",
+        "max_streak": "Train 78.4%",
+        "trades": 29,
+        "status": "REJECTED (LOW_N/UNSTABLE)"
+      },
+      {
+        "rank": 14,
+        "clone_id": "q3_R1_mt2_W_STRICT",
+        "description": "IS-Train 75.00% | IS-Val 75.00% | Spread 0.00% | Complexity R2",
+        "net_pnl": "Val 75.00%",
+        "max_dd": "Spread 0.00%",
+        "win_rate": "75.00%",
+        "max_streak": "Train 75.0%",
+        "trades": 24,
+        "status": "REJECTED (LOW_N/UNSTABLE)"
+      },
+      {
+        "rank": 15,
+        "clone_id": "q3_R2_mt2_W_STRICT",
+        "description": "IS-Train 72.41% | IS-Val 76.19% | Spread 7.22% | Complexity R3",
+        "net_pnl": "Val 76.19%",
+        "max_dd": "Spread 7.22%",
+        "win_rate": "76.19%",
+        "max_streak": "Train 72.4%",
+        "trades": 21,
+        "status": "REJECTED (LOW_N/UNSTABLE)"
+      },
+      {
+        "rank": 16,
+        "clone_id": "q3_R3_mt2_W_STRICT",
+        "description": "IS-Train 73.24% | IS-Val 74.07% | Spread 6.86% | Complexity R3",
+        "net_pnl": "Val 74.07%",
+        "max_dd": "Spread 6.86%",
+        "win_rate": "74.07%",
+        "max_streak": "Train 73.2%",
+        "trades": 27,
+        "status": "REJECTED (LOW_N/UNSTABLE)"
+      },
+      {
+        "rank": 17,
+        "clone_id": "q3_R1_mt1_W_LOOSE",
+        "description": "IS-Train 0.00% | IS-Val 0.00% | Spread 0.00% | Complexity R1",
+        "net_pnl": "Val 0.00%",
+        "max_dd": "Spread 0.00%",
+        "win_rate": "0.00%",
+        "max_streak": "Train 0.0%",
+        "trades": 0,
+        "status": "REJECTED (LOW_N/UNSTABLE)"
+      },
+      {
+        "rank": 18,
+        "clone_id": "q3_R1_mt1_W_STRICT",
+        "description": "IS-Train 0.00% | IS-Val 0.00% | Spread 0.00% | Complexity R2",
+        "net_pnl": "Val 0.00%",
+        "max_dd": "Spread 0.00%",
+        "win_rate": "0.00%",
+        "max_streak": "Train 0.0%",
+        "trades": 0,
+        "status": "REJECTED (LOW_N/UNSTABLE)"
+      },
+      {
+        "rank": 19,
+        "clone_id": "q3_R2_mt1_W_LOOSE",
+        "description": "IS-Train 0.00% | IS-Val 0.00% | Spread 0.00% | Complexity R2",
+        "net_pnl": "Val 0.00%",
+        "max_dd": "Spread 0.00%",
+        "win_rate": "0.00%",
+        "max_streak": "Train 0.0%",
+        "trades": 0,
+        "status": "REJECTED (LOW_N/UNSTABLE)"
+      },
+      {
+        "rank": 20,
+        "clone_id": "q3_R3_mt1_W_LOOSE",
+        "description": "IS-Train 0.00% | IS-Val 0.00% | Spread 0.00% | Complexity R2",
+        "net_pnl": "Val 0.00%",
+        "max_dd": "Spread 0.00%",
+        "win_rate": "0.00%",
+        "max_streak": "Train 0.0%",
+        "trades": 0,
+        "status": "REJECTED (LOW_N/UNSTABLE)"
+      },
+      {
+        "rank": 21,
+        "clone_id": "q3_R4_mt1_W_LOOSE",
+        "description": "IS-Train 0.00% | IS-Val 0.00% | Spread 0.00% | Complexity R2",
+        "net_pnl": "Val 0.00%",
+        "max_dd": "Spread 0.00%",
+        "win_rate": "0.00%",
+        "max_streak": "Train 0.0%",
+        "trades": 0,
+        "status": "REJECTED (LOW_N/UNSTABLE)"
+      },
+      {
+        "rank": 22,
+        "clone_id": "q3_R2_mt1_W_STRICT",
+        "description": "IS-Train 0.00% | IS-Val 0.00% | Spread 0.00% | Complexity R3",
+        "net_pnl": "Val 0.00%",
+        "max_dd": "Spread 0.00%",
+        "win_rate": "0.00%",
+        "max_streak": "Train 0.0%",
+        "trades": 0,
+        "status": "REJECTED (LOW_N/UNSTABLE)"
+      },
+      {
+        "rank": 23,
+        "clone_id": "q3_R3_mt1_W_STRICT",
+        "description": "IS-Train 0.00% | IS-Val 0.00% | Spread 0.00% | Complexity R3",
+        "net_pnl": "Val 0.00%",
+        "max_dd": "Spread 0.00%",
+        "win_rate": "0.00%",
+        "max_streak": "Train 0.0%",
+        "trades": 0,
+        "status": "REJECTED (LOW_N/UNSTABLE)"
+      },
+      {
+        "rank": 24,
+        "clone_id": "q3_R4_mt1_W_STRICT",
+        "description": "IS-Train 0.00% | IS-Val 0.00% | Spread 0.00% | Complexity R3",
+        "net_pnl": "Val 0.00%",
+        "max_dd": "Spread 0.00%",
+        "win_rate": "0.00%",
+        "max_streak": "Train 0.0%",
+        "trades": 0,
+        "status": "REJECTED (LOW_N/UNSTABLE)"
+      }
+    ]
+  },
+  {
+    "wave": 1,
+    "decision_ref": "E2-W1-Q4-P95",
+    "title": "Wave 1 Step 1D: Layering, Closely & Validasi Placebo MC P95 (Q4)",
+    "clones_count": 16,
+    "dataset_bars": "M15 IS-Train (165,495b) + IS-Val 2025 (23,638b) | OOS 2026 Sealed",
+    "objective": "Menguji Near-Miss, Fibo Filter, Cluster, Layer Shift, 2+2, & Closely terhadap ketahanan Layer-0 aktif, lalu mengadu pemenang melawan 100 simulasi Placebo acak (R19.1).",
+    "hypothesis_tested": "Closely (menggeser Point SL ke swing pivot utuh di belakang zona) menjaga Layer-0 dari wick sweep, namun wajib mengalahkan Placebo width- & retest-matched > P95.",
+    "methodology_architecture": "Sweep Q4 -> Occam Gate -> Placebo Monte Carlo N=100 pada 3 rezim M15 + cross-check M5 IS-Val 2025.",
+    "champion_id": "q4_closely_K4_F0_OFF",
+    "champion_desc": "enable_closely=True (K4_F0_OFF), M1_STRICT_OVERLAP, F0_OFF, C1_NEAREST, K4_D1_ADAPTIVE",
+    "champion_metrics": {
+      "is_val_l0_1b": "85.25%",
+      "placebo_p95_pt": "85.09%",
+      "m5_l0_1b": "85.23%"
+    },
+    "key_findings": [
+      "Layer-0 Hold 1b M15: IS-Train A 89.30% (> P95 83.54%), IS-Train B 91.57% (> P95 83.53%), IS-Val 85.25% (> P95 85.09%).",
+      "Cross-check M5 IS-Val 2025: Layer-0 85.23% (> P95 81.10%), 176 proven touches/tahun (~15 setup/bulan).",
+      "Fibo 0.618 & 2+2 ditolak (sampel < 8/tahun di M15, tidak stabil); Wave 2 akan menguji dampak lebar stop Closely pada Net R & Return/DD."
+    ],
+    "full_leaderboard": [
+      {
+        "rank": 1,
+        "clone_id": "q4_closely_K4_F0_OFF",
+        "description": "IS-Train 90.44% | IS-Val 85.25% | Spread 6.33% | Complexity R2",
+        "net_pnl": "Val 85.25%",
+        "max_dd": "Spread 6.33%",
+        "win_rate": "85.25%",
+        "max_streak": "Train 90.4%",
+        "trades": 61,
+        "status": "CHAMPION"
+      },
+      {
+        "rank": 2,
+        "clone_id": "q4_baseline",
+        "description": "IS-Train 81.41% | IS-Val 78.69% | Spread 3.23% | Complexity R0",
+        "net_pnl": "Val 78.69%",
+        "max_dd": "Spread 3.23%",
+        "win_rate": "78.69%",
+        "max_streak": "Train 81.4%",
+        "trades": 61,
+        "status": "STABLE"
+      },
+      {
+        "rank": 3,
+        "clone_id": "q4_cluster_C3_MERGE",
+        "description": "IS-Train 81.41% | IS-Val 78.69% | Spread 3.23% | Complexity R1",
+        "net_pnl": "Val 78.69%",
+        "max_dd": "Spread 3.23%",
+        "win_rate": "78.69%",
+        "max_streak": "Train 81.4%",
+        "trades": 61,
+        "status": "STABLE"
+      },
+      {
+        "rank": 4,
+        "clone_id": "q4_shift_K4_D3_DISTANCE_GATED",
+        "description": "IS-Train 81.41% | IS-Val 78.69% | Spread 3.23% | Complexity R1",
+        "net_pnl": "Val 78.69%",
+        "max_dd": "Spread 3.23%",
+        "win_rate": "78.69%",
+        "max_streak": "Train 81.4%",
+        "trades": 61,
+        "status": "STABLE"
+      },
+      {
+        "rank": 5,
+        "clone_id": "q4_dyn_point",
+        "description": "IS-Train 81.41% | IS-Val 78.69% | Spread 3.23% | Complexity R1",
+        "net_pnl": "Val 78.69%",
+        "max_dd": "Spread 3.23%",
+        "win_rate": "78.69%",
+        "max_streak": "Train 81.4%",
+        "trades": 61,
+        "status": "STABLE"
+      },
+      {
+        "rank": 6,
+        "clone_id": "q4_closely_K4_F20_236",
+        "description": "IS-Train 81.41% | IS-Val 78.69% | Spread 3.23% | Complexity R2",
+        "net_pnl": "Val 78.69%",
+        "max_dd": "Spread 3.23%",
+        "win_rate": "78.69%",
+        "max_streak": "Train 81.4%",
+        "trades": 61,
+        "status": "STABLE"
+      },
+      {
+        "rank": 7,
+        "clone_id": "q4_cluster_C2_DEEPEST",
+        "description": "IS-Train 81.46% | IS-Val 78.33% | Spread 3.59% | Complexity R1",
+        "net_pnl": "Val 78.33%",
+        "max_dd": "Spread 3.59%",
+        "win_rate": "78.33%",
+        "max_streak": "Train 81.5%",
+        "trades": 60,
+        "status": "STABLE"
+      },
+      {
+        "rank": 8,
+        "clone_id": "q4_nm_M3_atr_0.50",
+        "description": "IS-Train 82.06% | IS-Val 76.40% | Spread 6.22% | Complexity R2",
+        "net_pnl": "Val 76.40%",
+        "max_dd": "Spread 6.22%",
+        "win_rate": "76.40%",
+        "max_streak": "Train 82.1%",
+        "trades": 89,
+        "status": "STABLE"
+      },
+      {
+        "rank": 9,
+        "clone_id": "q4_nm_M2_half_base",
+        "description": "IS-Train 81.52% | IS-Val 76.14% | Spread 5.39% | Complexity R1",
+        "net_pnl": "Val 76.14%",
+        "max_dd": "Spread 5.39%",
+        "win_rate": "76.14%",
+        "max_streak": "Train 81.5%",
+        "trades": 88,
+        "status": "STABLE"
+      },
+      {
+        "rank": 10,
+        "clone_id": "q4_nm_M3_atr_0.25",
+        "description": "IS-Train 81.33% | IS-Val 73.33% | Spread 8.44% | Complexity R1",
+        "net_pnl": "Val 73.33%",
+        "max_dd": "Spread 8.44%",
+        "win_rate": "73.33%",
+        "max_streak": "Train 81.3%",
+        "trades": 75,
+        "status": "STABLE"
+      },
+      {
+        "rank": 11,
+        "clone_id": "q4_fibo_F_618_ONLY",
+        "description": "IS-Train 69.32% | IS-Val 100.00% | Spread 36.36% | Complexity R2",
+        "net_pnl": "Val 100.00%",
+        "max_dd": "Spread 36.36%",
+        "win_rate": "100.00%",
+        "max_streak": "Train 69.3%",
+        "trades": 1,
+        "status": "REJECTED (LOW_N/UNSTABLE)"
+      },
+      {
+        "rank": 12,
+        "clone_id": "q4_fibo_F_382_ONLY",
+        "description": "IS-Train 92.86% | IS-Val 75.00% | Spread 25.00% | Complexity R2",
+        "net_pnl": "Val 75.00%",
+        "max_dd": "Spread 25.00%",
+        "win_rate": "75.00%",
+        "max_streak": "Train 92.9%",
+        "trades": 4,
+        "status": "REJECTED (LOW_N/UNSTABLE)"
+      },
+      {
+        "rank": 13,
+        "clone_id": "q4_fibo_F_382_618",
+        "description": "IS-Train 80.54% | IS-Val 80.00% | Spread 1.08% | Complexity R2",
+        "net_pnl": "Val 80.00%",
+        "max_dd": "Spread 1.08%",
+        "win_rate": "80.00%",
+        "max_streak": "Train 80.5%",
+        "trades": 5,
+        "status": "REJECTED (LOW_N/UNSTABLE)"
+      },
+      {
+        "rank": 14,
+        "clone_id": "q4_fibo_F_618_PREF",
+        "description": "IS-Train 80.54% | IS-Val 80.00% | Spread 1.08% | Complexity R2",
+        "net_pnl": "Val 80.00%",
+        "max_dd": "Spread 1.08%",
+        "win_rate": "80.00%",
+        "max_streak": "Train 80.5%",
+        "trades": 5,
+        "status": "REJECTED (LOW_N/UNSTABLE)"
+      },
+      {
+        "rank": 15,
+        "clone_id": "q4_shift_K4_D2_ANCHOR",
+        "description": "IS-Train 81.90% | IS-Val 66.67% | Spread 15.38% | Complexity R1",
+        "net_pnl": "Val 66.67%",
+        "max_dd": "Spread 15.38%",
+        "win_rate": "66.67%",
+        "max_streak": "Train 81.9%",
+        "trades": 24,
+        "status": "REJECTED (LOW_N/UNSTABLE)"
+      },
+      {
+        "rank": 16,
+        "clone_id": "q4_require_2_plus_2",
+        "description": "IS-Train 37.70% | IS-Val 71.43% | Spread 75.41% | Complexity R1",
+        "net_pnl": "Val 71.43%",
+        "max_dd": "Spread 75.41%",
+        "win_rate": "71.43%",
+        "max_streak": "Train 37.7%",
+        "trades": 7,
+        "status": "REJECTED (LOW_N/UNSTABLE)"
+      }
+    ]
+  }
+]

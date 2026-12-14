@@ -17,7 +17,7 @@ from src.engine2.kage_bunshin_wave1 import (
     load_wave1_candle_slices,
     select_occam_winner,
 )
-from src.engine2.models import Engine2Config
+from src.engine2.models import CloselyFiboRule, Engine2Config, JalurARule, ResetRule, WickRule
 from src.engine2.simulator import evaluate_wave1_zone_physics, run_placebo_mc_controls
 
 
@@ -107,6 +107,29 @@ def test_wave1_extended_stats_and_multiprocessing_on_real_parquet() -> None:
     p95_pt = run_placebo_mc_controls(candles, stats.reference_controls[:25], n_mc=10, use_point=True)
     assert 0.0 <= p95_dist <= 1.0
     assert 0.0 <= p95_pt <= 1.0
+
+
+def test_wave1_locked_preset_and_dashboard_kb_export(tmp_path: Path) -> None:
+    cfg = Engine2Config.wave1_locked(timeframe="M5")
+    assert cfg.timeframe == "M5"
+    assert cfg.min_leg_out_atr == 1.50
+    assert cfg.jalur_a_rule == JalurARule.A_STRICT
+    assert cfg.r3_require_dominant_body is True
+    assert cfg.reset_rule == ResetRule.R3
+    assert cfg.max_touch == 3
+    assert cfg.wick_rule == WickRule.W_LOOSE
+    assert cfg.enable_closely is True
+    assert cfg.closely_fibo_rule == CloselyFiboRule.K4_F0_OFF
+
+    from src.engine2.kage_bunshin_wave1 import export_wave1_dashboard_history
+
+    src_rep = Path("reports/engine2/wave1_results.json")
+    if src_rep.exists():
+        import json
+        out = export_wave1_dashboard_history(json.loads(src_rep.read_text()), output_path=tmp_path / "kb.json")
+        entries = json.loads(out.read_text())
+        assert len(entries) == 4
+        assert all(e["wave"] == 1 and len(e["full_leaderboard"]) > 0 for e in entries)
 
 
 def test_load_wave1_slices_never_exceeds_2025() -> None:

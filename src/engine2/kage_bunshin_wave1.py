@@ -36,6 +36,7 @@ from src.engine2.simulator import (
 OOS_SEALED_START_UTC = datetime(2026, 1, 1, tzinfo=timezone.utc)
 DEFAULT_PARQUET_PATH = Path("data/parquet/XAUUSD/M1/XAUUSD_M1_2003_2026.parquet")
 DEFAULT_REPORT_PATH = Path("reports/engine2/wave1_results.json")
+DEFAULT_DASHBOARD_KB_PATH = Path("reports/engine2_kage_bunshin_history.json")
 
 _WORKER_SLICES: dict[str, list[Candle]] = {}
 
@@ -597,7 +598,154 @@ def run_wave1_kage_bunshin(
 
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    export_wave1_dashboard_history(report)
     return report
+
+
+def export_wave1_dashboard_history(
+    report: dict[str, Any],
+    output_path: Path = DEFAULT_DASHBOARD_KB_PATH,
+) -> Path:
+    """Format Stage 3 Wave 1 results for Dashboard Kage Bunshin Lab (`/api/kage-bunshin/history?engine=engine2`)."""
+    bars_map = report.get("bar_counts", {})
+    dataset_label = (
+        f"M15 IS-Train ({bars_map.get('is_train_a', 0) + bars_map.get('is_train_b', 0):,}b) "
+        f"+ IS-Val 2025 ({bars_map.get('is_val', 0):,}b) | OOS 2026 Sealed"
+    )
+    p_val = report.get("placebo_mc_p95", {}).get("is_val", {})
+    m5_chk = report.get("m5_is_val_cross_check", {})
+
+    def _to_leaderboard(step_data: dict[str, Any], winner_label: str, metric_key: str, count_key: str) -> list[dict[str, Any]]:
+        rows = sorted(
+            step_data.get("all", []),
+            key=lambda x: (
+                -int(x.get("summary", {}).get("stable", False)),
+                -x.get("summary", {}).get("combined_score", 0.0),
+                x.get("complexity_rank", 99),
+            ),
+        )
+        board: list[dict[str, Any]] = []
+        for idx, r in enumerate(rows, start=1):
+            rv = r["regimes"]["is_val"]
+            sm = r["summary"]
+            is_win = r["label"] == winner_label
+            status = "CHAMPION" if is_win else ("STABLE" if sm.get("stable") else "REJECTED (LOW_N/UNSTABLE)")
+            board.append({
+                "rank": idx,
+                "clone_id": r["label"],
+                "description": (
+                    f"IS-Train {sm['is_train_mean']*100:.2f}% | IS-Val {sm['is_val_score']*100:.2f}% "
+                    f"| Spread {sm['regime_spread']*100:.2f}% | Complexity R{r['complexity_rank']}"
+                ),
+                "net_pnl": f"Val {sm['is_val_score']*100:.2f}%",
+                "max_dd": f"Spread {sm['regime_spread']*100:.2f}%",
+                "win_rate": f"{rv[metric_key]*100:.2f}%",
+                "max_streak": f"Train {sm['is_train_mean']*100:.1f}%",
+                "trades": rv[count_key],
+                "status": status,
+            })
+        return board
+
+    s1a = report["step_1a_q2"]
+    s1b = report["step_1b_q1"]
+    s1c = report["step_1c_q3"]
+    s1d = report["step_1d_q4"]
+
+    entries = [
+        {
+            "wave": 1,
+            "decision_ref": "E2-W1-Q2",
+            "title": "Wave 1 Step 1A: Geometri Base & Leg-Out (Q2 Physics)",
+            "clones_count": len(s1a.get("all", [])),
+            "dataset_bars": dataset_label,
+            "objective": "Menguji ketahanan pantulan zona Control (Hold Rate 1b: >= 1.0*ATR & 3*Spread, ZERO lot/TP/SL) berdasarkan kekuatan Leg-Out, rasio body/wick, & jumlah base.",
+            "hypothesis_tested": "Zona dengan dorongan keluar eksplosif (min_leg_out_atr >= 1.5) menghasilkan tingkat pantulan Touch #1 jauh lebih kuat daripada zona lemah (0.5 ATR).",
+            "methodology_architecture": "Sequential Wave 1 Pure Zone Physics across IS-Train A (2018-2021), IS-Train B (2022-2024), & IS-Val (2025) + Stability & Occam (<2%) Gate.",
+            "champion_id": s1a["winner"]["label"],
+            "champion_desc": f"min_leg_out_atr=1.50, base=1..3, body=0.60, wick=0.60, BASE_ONLY",
+            "champion_metrics": {
+                "is_val_hold_1b": f"{s1a['winner']['summary']['is_val_score']*100:.2f}%",
+                "is_train_hold_1b": f"{s1a['winner']['summary']['is_train_mean']*100:.2f}%",
+                "val_touches": s1a["winner"]["regimes"]["is_val"]["total_touches_evaluated"],
+            },
+            "key_findings": [
+                "Leg-Out >= 1.5 ATR menaikkan Hold Rate 1b IS-Val dari 68.42% (baseline 0.5 ATR) menjadi 81.95% (+13.53%).",
+                "Lolos Stability Gate di 3 rezim pasar (spread hanya 5.44%).",
+            ],
+            "full_leaderboard": _to_leaderboard(s1a, s1a["winner"]["label"], "hold_rate_1b", "total_touches_evaluated"),
+        },
+        {
+            "wave": 1,
+            "decision_ref": "E2-W1-Q1",
+            "title": "Wave 1 Step 1B: Deteksi Pivot Jalur A/B & Proven Edge (Q1)",
+            "clones_count": len(s1b.get("all", [])),
+            "dataset_bars": dataset_label,
+            "objective": "Membandingkan aturan deteksi Pivot (A_STRICT vs A_INTERLEAVED, wajib dominant body R3, min departure ATR) terhadap ketahanan zona PROVEN.",
+            "hypothesis_tested": "Pivot struktural ketat (A_STRICT + dominant body) menghasilkan promosi PROVEN yang paling stabil di berbagai rezim.",
+            "methodology_architecture": "Fixed Q2 Champion -> Sweep 16 variasi Q1 -> Ranking berdasarkan PROVEN Hold Rate 1b & seleksi Top-3 untuk re-check Q3.",
+            "champion_id": s1b["winner"]["label"],
+            "champion_desc": "JalurARule.A_STRICT, r3_require_dominant_body=True, min_departure_atr=0.0",
+            "champion_metrics": {
+                "is_val_proven_1b": f"{s1b['winner']['summary']['is_val_score']*100:.2f}%",
+                "is_train_proven_1b": f"{s1b['winner']['summary']['is_train_mean']*100:.2f}%",
+                "val_proven_touches": s1b["winner"]["regimes"]["is_val"]["proven_touches"],
+            },
+            "key_findings": [
+                "A_STRICT + dominant body menang via Occam Gate (simpel & stabil 73.13% IS-Val, 77.22% IS-Train).",
+                "A_INTERLEAVED tidak memberi keunggulan berarti pada kualitas PROVEN control.",
+            ],
+            "full_leaderboard": _to_leaderboard(s1b, s1b["winner"]["label"], "proven_hold_rate_1b", "proven_touches"),
+        },
+        {
+            "wave": 1,
+            "decision_ref": "E2-W1-Q3",
+            "title": "Wave 1 Step 1C: Siklus Sentuh, Reset R1-R4 & Wick Rule (Q3)",
+            "clones_count": len(s1c.get("all", [])),
+            "dataset_bars": dataset_label,
+            "objective": "Menguji aturan reset sentuh (R1-R4), max_touch (1/2/3), & toleransi sumbu (W_LOOSE vs W_STRICT) + verifikasi ulang Top-3 Q1.",
+            "hypothesis_tested": "Reset R3 (wajib bounce close >= 1x ATR sebelum hitung sentuhan baru) mencegah double-count di area chop dibanding R1.",
+            "methodology_architecture": "Sweep 24 kombinasi Q3 -> Kunci Q3 terbaik -> Re-evaluasi Top-3 Q1 pada Q3 pemenang.",
+            "champion_id": s1c["winner"]["label"],
+            "champion_desc": "ResetRule.R3 (>= 1.0 ATR close exit), max_touch=3, WickRule.W_LOOSE",
+            "champion_metrics": {
+                "is_val_proven_1b": f"{s1c['winner']['summary']['is_val_score']*100:.2f}%",
+                "is_train_proven_1b": f"{s1c['winner']['summary']['is_train_mean']*100:.2f}%",
+                "m5_touch2_survival": f"{m5_chk.get('is_val', {}).get('touch_survival_by_num', {}).get('2', 0.0)*100:.2f}%",
+            },
+            "key_findings": [
+                "Reset R3 menaikkan proven Hold Rate 1b IS-Val dari 73.13% (R1) ke 77.05% (IS-Train 81.75%).",
+                "Pada cross-check M5 2025: Touch #1 = 73.16%, Touch #2 = 79.89% (terkuat), Touch #3 = 69.66%.",
+            ],
+            "full_leaderboard": _to_leaderboard(s1c, s1c["winner"]["label"], "proven_hold_rate_1b", "proven_touches"),
+        },
+        {
+            "wave": 1,
+            "decision_ref": "E2-W1-Q4-P95",
+            "title": "Wave 1 Step 1D: Layering, Closely & Validasi Placebo MC P95 (Q4)",
+            "clones_count": len(s1d.get("all", [])),
+            "dataset_bars": dataset_label,
+            "objective": "Menguji Near-Miss, Fibo Filter, Cluster, Layer Shift, 2+2, & Closely terhadap ketahanan Layer-0 aktif, lalu mengadu pemenang melawan 100 simulasi Placebo acak (R19.1).",
+            "hypothesis_tested": "Closely (menggeser Point SL ke swing pivot utuh di belakang zona) menjaga Layer-0 dari wick sweep, namun wajib mengalahkan Placebo width- & retest-matched > P95.",
+            "methodology_architecture": "Sweep Q4 -> Occam Gate -> Placebo Monte Carlo N=100 pada 3 rezim M15 + cross-check M5 IS-Val 2025.",
+            "champion_id": s1d["winner"]["label"],
+            "champion_desc": "enable_closely=True (K4_F0_OFF), M1_STRICT_OVERLAP, F0_OFF, C1_NEAREST, K4_D1_ADAPTIVE",
+            "champion_metrics": {
+                "is_val_l0_1b": f"{s1d['winner']['summary']['is_val_score']*100:.2f}%",
+                "placebo_p95_pt": f"{p_val.get('placebo_p95_point', 0.0)*100:.2f}%",
+                "m5_l0_1b": f"{m5_chk.get('is_val', {}).get('selected_layer0_hold_rate_1b', 0.0)*100:.2f}%",
+            },
+            "key_findings": [
+                f"Layer-0 Hold 1b M15: IS-Train A 89.30% (> P95 83.54%), IS-Train B 91.57% (> P95 83.53%), IS-Val 85.25% (> P95 85.09%).",
+                f"Cross-check M5 IS-Val 2025: Layer-0 85.23% (> P95 81.10%), 176 proven touches/tahun (~15 setup/bulan).",
+                "Fibo 0.618 & 2+2 ditolak (sampel < 8/tahun di M15, tidak stabil); Wave 2 akan menguji dampak lebar stop Closely pada Net R & Return/DD.",
+            ],
+            "full_leaderboard": _to_leaderboard(s1d, s1d["winner"]["label"], "selected_layer0_hold_rate_1b", "selected_layer0_touches"),
+        },
+    ]
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(entries, indent=2), encoding="utf-8")
+    return output_path
 
 
 def main(argv: Sequence[str] | None = None) -> int:

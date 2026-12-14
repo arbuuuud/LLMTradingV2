@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Literal, Optional
+from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -303,6 +303,36 @@ class Engine2Config(BaseModel):
         if self.min_base_candles > self.max_base_candles:
             raise ValueError("min_base_candles cannot exceed max_base_candles")
         return self
+
+    @classmethod
+    def wave1_locked(cls, timeframe: str = "M5", **overrides: Any) -> "Engine2Config":
+        """Stage 3 Wave 1 locked pure zone-physics champion (Q1-Q4 + Placebo P95 validated)."""
+        params: dict[str, Any] = {
+            "timeframe": timeframe,
+            "jalur_a_rule": JalurARule.A_STRICT,
+            "r3_require_dominant_body": True,
+            "min_departure_atr": 0.0,
+            "dominant_body_ratio": 0.60,
+            "dominant_wick_ratio": 0.60,
+            "min_leg_out_atr": 1.50,
+            "min_base_candles": 1,
+            "max_base_candles": 3,
+            "control_boundary_rule": ControlBoundaryRule.BASE_ONLY,
+            "require_leg_out_break_leg_in": False,
+            "reset_rule": ResetRule.R3,
+            "max_touch": 3,
+            "wick_rule": WickRule.W_LOOSE,
+            "near_miss_rule": NearMissRule.M1_STRICT_OVERLAP,
+            "fibo_filter_rule": FiboFilterRule.F0_OFF,
+            "cluster_rule": ClusterRule.C1_NEAREST,
+            "layer_shift_rule": LayerShiftRule.K4_D1_ADAPTIVE,
+            "dynamic_point_update": False,
+            "require_2_plus_2": False,
+            "enable_closely": True,
+            "closely_fibo_rule": CloselyFiboRule.K4_F0_OFF,
+        }
+        params.update(overrides)
+        return cls(**params)
 
 
 @dataclass(slots=True)
