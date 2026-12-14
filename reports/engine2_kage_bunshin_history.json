@@ -883,5 +883,537 @@
         "status": "REJECTED (LOW_N/UNSTABLE)"
       }
     ]
+  },
+  {
+    "wave": 2,
+    "decision_ref": "E2-W2-Q5-CL",
+    "title": "Wave 2 Step 2A: K5-CL x Closely Stop Width (Fixed-Risk 1R)",
+    "clones_count": 15,
+    "dataset_bars": "M5 16-24 (637,926b) + M3 20-24 (591,228b) + M1 24 (355,893b) | IS-Val 2025 | OOS 2026 Sealed",
+    "objective": "Menguji ambang Cut Loss (5%/7.5%/10%/15%/Base20) & interaksi lebar SL Closely di atas 3 Benchmark TP (Equal-Regime M5+M3+M1).",
+    "hypothesis_tested": "CL terlalu sempit memicu false CL, sedangkan Closely tanpa filter memperbesar jarak SL dan mengubah Return/DD.",
+    "methodology_architecture": "Fixed-Risk 1R to CL, Equal-Regime (1/3 M5 + 1/3 M3 + 1/3 M1) x 3 Orthogonal TP Benchmarks.",
+    "champion_id": "s2a_cl7.5_clF0",
+    "champion_desc": "CL=CL_PCT_7_5, Closely=True (K4_F0_OFF)",
+    "champion_metrics": {
+      "mean_eq_exp_r": -0.05624,
+      "mean_eq_exp_1r": -0.113289,
+      "mean_eq_ret_dd": -0.588353,
+      "mean_eq_max_dd_r": 43.491101,
+      "worst_cycle_loss_r": -4.344407,
+      "benchmarks_positive": 0,
+      "benchmarks_stable": 0,
+      "passes_bench_gate": false,
+      "passes_stability_gate": false
+    },
+    "key_findings": [
+      "Mean Equal-Regime Expectancy: -0.0562R/siklus.",
+      "Lolos >=2/3 Benchmark: 0/3; Stability: 0/3."
+    ],
+    "full_leaderboard": [
+      {
+        "rank": 1,
+        "clone_id": "s2a_cl7.5_clF0",
+        "description": "EqExp -0.0562R | Exp/1R -0.1133 | Ret/DD -0.59 | Bench+ 0/3 | R1",
+        "net_pnl": "-0.0562R/cyc",
+        "max_dd": "43.49R (W:-4.34R)",
+        "win_rate": "39.1%",
+        "max_streak": "1R:-0.113",
+        "trades": 588,
+        "status": "CHAMPION"
+      },
+      {
+        "rank": 2,
+        "clone_id": "s2a_cl15_clF0",
+        "description": "EqExp -0.0606R | Exp/1R -0.1130 | Ret/DD -0.63 | Bench+ 0/3 | R1",
+        "net_pnl": "-0.0606R/cyc",
+        "max_dd": "35.27R (W:-2.52R)",
+        "win_rate": "48.1%",
+        "max_streak": "1R:-0.113",
+        "trades": 574,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 3,
+        "clone_id": "s2a_cl15_clF382",
+        "description": "EqExp -0.0674R | Exp/1R -0.1341 | Ret/DD -0.64 | Bench+ 0/3 | R1",
+        "net_pnl": "-0.0674R/cyc",
+        "max_dd": "34.71R (W:-2.76R)",
+        "win_rate": "45.1%",
+        "max_streak": "1R:-0.134",
+        "trades": 534,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 4,
+        "clone_id": "s2a_cl15_clOff",
+        "description": "EqExp -0.0729R | Exp/1R -0.1466 | Ret/DD -0.70 | Bench+ 0/3 | R0",
+        "net_pnl": "-0.0729R/cyc",
+        "max_dd": "36.69R (W:-2.76R)",
+        "win_rate": "42.8%",
+        "max_streak": "1R:-0.147",
+        "trades": 528,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 5,
+        "clone_id": "s2a_cl7.5_clF382",
+        "description": "EqExp -0.0775R | Exp/1R -0.1637 | Ret/DD -0.68 | Bench+ 0/3 | R1",
+        "net_pnl": "-0.0775R/cyc",
+        "max_dd": "48.84R (W:-4.57R)",
+        "win_rate": "33.6%",
+        "max_streak": "1R:-0.164",
+        "trades": 536,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 6,
+        "clone_id": "s2a_cl10_clF0",
+        "description": "EqExp -0.0806R | Exp/1R -0.1555 | Ret/DD -0.73 | Bench+ 0/3 | R1",
+        "net_pnl": "-0.0806R/cyc",
+        "max_dd": "47.61R (W:-3.58R)",
+        "win_rate": "43.3%",
+        "max_streak": "1R:-0.156",
+        "trades": 596,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 7,
+        "clone_id": "s2a_cl10_clF382",
+        "description": "EqExp -0.0809R | Exp/1R -0.1642 | Ret/DD -0.69 | Bench+ 0/3 | R1",
+        "net_pnl": "-0.0809R/cyc",
+        "max_dd": "43.17R (W:-3.74R)",
+        "win_rate": "38.3%",
+        "max_streak": "1R:-0.164",
+        "trades": 548,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 8,
+        "clone_id": "s2a_cl10_clOff",
+        "description": "EqExp -0.0815R | Exp/1R -0.1664 | Ret/DD -0.75 | Bench+ 0/3 | R0",
+        "net_pnl": "-0.0815R/cyc",
+        "max_dd": "42.09R (W:-3.74R)",
+        "win_rate": "36.9%",
+        "max_streak": "1R:-0.166",
+        "trades": 537,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 9,
+        "clone_id": "s2a_cl5_clF0",
+        "description": "EqExp -0.0836R | Exp/1R -0.1703 | Ret/DD -0.69 | Bench+ 0/3 | R1",
+        "net_pnl": "-0.0836R/cyc",
+        "max_dd": "54.61R (W:-5.65R)",
+        "win_rate": "34.9%",
+        "max_streak": "1R:-0.170",
+        "trades": 576,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 10,
+        "clone_id": "s2a_cl7.5_clOff",
+        "description": "EqExp -0.0839R | Exp/1R -0.1786 | Ret/DD -0.71 | Bench+ 0/3 | R0",
+        "net_pnl": "-0.0839R/cyc",
+        "max_dd": "49.72R (W:-4.57R)",
+        "win_rate": "31.3%",
+        "max_streak": "1R:-0.179",
+        "trades": 533,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 11,
+        "clone_id": "s2a_cl5_clF382",
+        "description": "EqExp -0.0887R | Exp/1R -0.1990 | Ret/DD -0.67 | Bench+ 0/3 | R1",
+        "net_pnl": "-0.0887R/cyc",
+        "max_dd": "55.94R (W:-5.99R)",
+        "win_rate": "28.8%",
+        "max_streak": "1R:-0.199",
+        "trades": 511,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 12,
+        "clone_id": "s2a_cl5_clOff",
+        "description": "EqExp -0.0903R | Exp/1R -0.2029 | Ret/DD -0.68 | Bench+ 0/3 | R0",
+        "net_pnl": "-0.0903R/cyc",
+        "max_dd": "53.88R (W:-5.99R)",
+        "win_rate": "28.1%",
+        "max_streak": "1R:-0.203",
+        "trades": 513,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 13,
+        "clone_id": "s2a_clBase20_clF0",
+        "description": "EqExp -0.4934R | Exp/1R -1.3303 | Ret/DD -0.89 | Bench+ 0/3 | R2",
+        "net_pnl": "-0.4934R/cyc",
+        "max_dd": "19.09R (W:-3.43R)",
+        "win_rate": "14.8%",
+        "max_streak": "1R:-1.330",
+        "trades": 54,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 14,
+        "clone_id": "s2a_clBase20_clF382",
+        "description": "EqExp -0.6544R | Exp/1R -2.2163 | Ret/DD -0.91 | Bench+ 0/3 | R2",
+        "net_pnl": "-0.6544R/cyc",
+        "max_dd": "19.47R (W:-3.95R)",
+        "win_rate": "10.2%",
+        "max_streak": "1R:-2.216",
+        "trades": 59,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 15,
+        "clone_id": "s2a_clBase20_clOff",
+        "description": "EqExp -0.6545R | Exp/1R -2.2122 | Ret/DD -0.90 | Bench+ 0/3 | R1",
+        "net_pnl": "-0.6545R/cyc",
+        "max_dd": "19.50R (W:-3.95R)",
+        "win_rate": "10.3%",
+        "max_streak": "1R:-2.212",
+        "trades": 58,
+        "status": "REJECTED"
+      }
+    ]
+  },
+  {
+    "wave": 2,
+    "decision_ref": "E2-W2-Q5-HSL",
+    "title": "Wave 2 Step 2B: Emergency Hard SL Broker (K5-HSL)",
+    "clones_count": 3,
+    "dataset_bars": "M5 16-24 (637,926b) + M3 20-24 (591,228b) + M1 24 (355,893b) | IS-Val 2025 | OOS 2026 Sealed",
+    "objective": "Menguji jarak Hard SL (-38.2% vs -50% vs -75%) dengan guardrail Max DD & Worst Single Cycle Loss.",
+    "hypothesis_tested": "Hard SL terlalu dekat tersapu wick sebelum close CL, terlalu jauh memperburuk tail loss saat spike.",
+    "methodology_architecture": "Fixed Step 2A Winner -> Sweep K5-HSL x 3 Benchmark TP.",
+    "champion_id": "s2b_hsl50.0",
+    "champion_desc": "HardSL=HSL_50_0",
+    "champion_metrics": {
+      "mean_eq_exp_r": -0.05624,
+      "mean_eq_exp_1r": -0.113289,
+      "mean_eq_ret_dd": -0.588353,
+      "mean_eq_max_dd_r": 43.491101,
+      "worst_cycle_loss_r": -4.344407,
+      "benchmarks_positive": 0,
+      "benchmarks_stable": 0,
+      "passes_bench_gate": false,
+      "passes_stability_gate": false
+    },
+    "key_findings": [
+      "Worst Single Cycle Loss: -4.34R; Mean Max DD: 43.49R."
+    ],
+    "full_leaderboard": [
+      {
+        "rank": 1,
+        "clone_id": "s2b_hsl75.0",
+        "description": "EqExp -0.0559R | Exp/1R -0.1125 | Ret/DD -0.58 | Bench+ 0/3 | R1",
+        "net_pnl": "-0.0559R/cyc",
+        "max_dd": "43.67R (W:-3.84R)",
+        "win_rate": "39.1%",
+        "max_streak": "1R:-0.112",
+        "trades": 588,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 2,
+        "clone_id": "s2b_hsl50.0",
+        "description": "EqExp -0.0562R | Exp/1R -0.1133 | Ret/DD -0.59 | Bench+ 0/3 | R0",
+        "net_pnl": "-0.0562R/cyc",
+        "max_dd": "43.49R (W:-4.34R)",
+        "win_rate": "39.1%",
+        "max_streak": "1R:-0.113",
+        "trades": 588,
+        "status": "CHAMPION"
+      },
+      {
+        "rank": 3,
+        "clone_id": "s2b_hsl38.2",
+        "description": "EqExp -0.0578R | Exp/1R -0.1166 | Ret/DD -0.58 | Bench+ 0/3 | R0",
+        "net_pnl": "-0.0578R/cyc",
+        "max_dd": "44.76R (W:-3.42R)",
+        "win_rate": "38.9%",
+        "max_streak": "1R:-0.117",
+        "trades": 588,
+        "status": "REJECTED"
+      }
+    ]
+  },
+  {
+    "wave": 2,
+    "decision_ref": "E2-W2-Q5-VIR",
+    "title": "Wave 2 Step 2C: Virgin / Unused Area Touch #2->#3+ (K5-VIR)",
+    "clones_count": 3,
+    "dataset_bars": "M5 16-24 (637,926b) + M3 20-24 (591,228b) + M1 24 (355,893b) | IS-Val 2025 | OOS 2026 Sealed",
+    "objective": "Membandingkan V1 Strict Virgin vs V2 Reset Half Risk vs V3 50% Depth Gate.",
+    "hypothesis_tested": "Membatasi area termitigasi menurunkan CL hit rate pada Touch #2/#3+.",
+    "methodology_architecture": "Fixed Step 2B Winner -> Sweep K5-VIR x 3 Benchmark TP.",
+    "champion_id": "s2c_v1_strict",
+    "champion_desc": "Virgin=V1_STRICT_VIRGIN",
+    "champion_metrics": {
+      "mean_eq_exp_r": -0.05624,
+      "mean_eq_exp_1r": -0.113289,
+      "mean_eq_ret_dd": -0.588353,
+      "mean_eq_max_dd_r": 43.491101,
+      "worst_cycle_loss_r": -4.344407,
+      "benchmarks_positive": 0,
+      "benchmarks_stable": 0,
+      "passes_bench_gate": false,
+      "passes_stability_gate": false
+    },
+    "key_findings": [
+      "Mean Equal-Regime Expectancy: -0.0562R (Exp/1R: -0.1133)."
+    ],
+    "full_leaderboard": [
+      {
+        "rank": 1,
+        "clone_id": "s2c_v1_strict",
+        "description": "EqExp -0.0562R | Exp/1R -0.1133 | Ret/DD -0.59 | Bench+ 0/3 | R0",
+        "net_pnl": "-0.0562R/cyc",
+        "max_dd": "43.49R (W:-4.34R)",
+        "win_rate": "39.1%",
+        "max_streak": "1R:-0.113",
+        "trades": 588,
+        "status": "CHAMPION"
+      },
+      {
+        "rank": 2,
+        "clone_id": "s2c_v2_half_risk",
+        "description": "EqExp -0.0650R | Exp/1R -0.1492 | Ret/DD -0.76 | Bench+ 0/3 | R1",
+        "net_pnl": "-0.0650R/cyc",
+        "max_dd": "50.72R (W:-2.17R)",
+        "win_rate": "51.2%",
+        "max_streak": "1R:-0.149",
+        "trades": 935,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 3,
+        "clone_id": "s2c_v3_50pct_gate",
+        "description": "EqExp -0.1280R | Exp/1R -0.1596 | Ret/DD -0.58 | Bench+ 0/3 | R1",
+        "net_pnl": "-0.1280R/cyc",
+        "max_dd": "28.32R (W:-3.90R)",
+        "win_rate": "60.2%",
+        "max_streak": "1R:-0.160",
+        "trades": 206,
+        "status": "REJECTED"
+      }
+    ]
+  },
+  {
+    "wave": 2,
+    "decision_ref": "E2-W2-Q5-ENTRY",
+    "title": "Wave 2 Step 2D: Entry Mode (E1/E2/E3), Timing (E-A/E-B) & R10 + IS-Val 2025",
+    "clones_count": 17,
+    "dataset_bars": "M5 16-24 (637,926b) + M3 20-24 (591,228b) + M1 24 (355,893b) | IS-Val 2025 | OOS 2026 Sealed",
+    "objective": "Menyeleksi Top-3 Entry Q5 lintas 3 Benchmark TP lalu verifikasi 1x pada IS-Val 2025, Fraktal M30/M5 & Compat M1 20-23.",
+    "hypothesis_tested": "Eksekusi Entry & timing terbaik konsisten positif di >=2/3 Benchmark TP serta di rezim tenang maupun volatil 2025.",
+    "methodology_architecture": "17 non-redundant Entry x Timing x R10 clones -> Top-3 -> 1x Holdout IS-Val 2025 & Fractal Gate.",
+    "champion_id": "s2d_E1_L4_EA_R10A",
+    "champion_desc": "Top-3 Finalists: s2d_E1_L4_EA_R10A, s2d_E1_L5_EA_R10A, s2d_E1_L5_EA_R10B",
+    "champion_metrics": {
+      "mean_eq_exp_r": -0.05624,
+      "mean_eq_exp_1r": -0.113289,
+      "mean_eq_ret_dd": -0.588353,
+      "mean_eq_max_dd_r": 43.491101,
+      "worst_cycle_loss_r": -4.344407,
+      "benchmarks_positive": 0,
+      "benchmarks_stable": 0,
+      "passes_bench_gate": false,
+      "passes_stability_gate": false
+    },
+    "key_findings": [
+      "Top-3 dibawa ke Wave 3 (Naruto): s2d_E1_L4_EA_R10A, s2d_E1_L5_EA_R10A, s2d_E1_L5_EA_R10B.",
+      "Primary Champion Mean EqExp: -0.0562R/siklus."
+    ],
+    "full_leaderboard": [
+      {
+        "rank": 1,
+        "clone_id": "s2d_E1_L5_EA_R10A",
+        "description": "EqExp -0.0545R | Exp/1R -0.1141 | Ret/DD -0.58 | Bench+ 0/3 | R2",
+        "net_pnl": "-0.0545R/cyc",
+        "max_dd": "43.53R (W:-4.26R)",
+        "win_rate": "40.0%",
+        "max_streak": "1R:-0.114",
+        "trades": 602,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 2,
+        "clone_id": "s2d_E1_L4_EA_R10A",
+        "description": "EqExp -0.0562R | Exp/1R -0.1133 | Ret/DD -0.59 | Bench+ 0/3 | R1",
+        "net_pnl": "-0.0562R/cyc",
+        "max_dd": "43.49R (W:-4.34R)",
+        "win_rate": "39.1%",
+        "max_streak": "1R:-0.113",
+        "trades": 588,
+        "status": "CHAMPION"
+      },
+      {
+        "rank": 3,
+        "clone_id": "s2d_E1_L5_EA_R10B",
+        "description": "EqExp -0.0580R | Exp/1R -0.1237 | Ret/DD -0.60 | Bench+ 0/3 | R3",
+        "net_pnl": "-0.0580R/cyc",
+        "max_dd": "45.03R (W:-3.80R)",
+        "win_rate": "39.8%",
+        "max_streak": "1R:-0.124",
+        "trades": 598,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 4,
+        "clone_id": "s2d_E1_L4_EA_R10B",
+        "description": "EqExp -0.0589R | Exp/1R -0.1207 | Ret/DD -0.61 | Bench+ 0/3 | R2",
+        "net_pnl": "-0.0589R/cyc",
+        "max_dd": "44.68R (W:-3.89R)",
+        "win_rate": "38.9%",
+        "max_streak": "1R:-0.121",
+        "trades": 584,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 5,
+        "clone_id": "s2d_E1_L3_EA_R10A",
+        "description": "EqExp -0.0687R | Exp/1R -0.1284 | Ret/DD -0.62 | Bench+ 0/3 | R2",
+        "net_pnl": "-0.0687R/cyc",
+        "max_dd": "47.91R (W:-4.56R)",
+        "win_rate": "38.8%",
+        "max_streak": "1R:-0.128",
+        "trades": 565,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 6,
+        "clone_id": "s2d_E1_L5_EB_R10A",
+        "description": "EqExp -0.0713R | Exp/1R -0.1843 | Ret/DD -0.77 | Bench+ 0/3 | R3",
+        "net_pnl": "-0.0713R/cyc",
+        "max_dd": "46.83R (W:-3.80R)",
+        "win_rate": "38.4%",
+        "max_streak": "1R:-0.184",
+        "trades": 695,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 7,
+        "clone_id": "s2d_E1_L3_EA_R10B",
+        "description": "EqExp -0.0714R | Exp/1R -0.1360 | Ret/DD -0.64 | Bench+ 0/3 | R3",
+        "net_pnl": "-0.0714R/cyc",
+        "max_dd": "48.87R (W:-4.08R)",
+        "win_rate": "38.6%",
+        "max_streak": "1R:-0.136",
+        "trades": 565,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 8,
+        "clone_id": "s2d_E1_L5_EB_R10B",
+        "description": "EqExp -0.0727R | Exp/1R -0.1908 | Ret/DD -0.78 | Bench+ 0/3 | R4",
+        "net_pnl": "-0.0727R/cyc",
+        "max_dd": "47.14R (W:-3.80R)",
+        "win_rate": "38.4%",
+        "max_streak": "1R:-0.191",
+        "trades": 695,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 9,
+        "clone_id": "s2d_E1_L4_EB_R10A",
+        "description": "EqExp -0.0739R | Exp/1R -0.1809 | Ret/DD -0.73 | Bench+ 0/3 | R2",
+        "net_pnl": "-0.0739R/cyc",
+        "max_dd": "49.02R (W:-3.89R)",
+        "win_rate": "37.3%",
+        "max_streak": "1R:-0.181",
+        "trades": 678,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 10,
+        "clone_id": "s2d_E1_L4_EB_R10B",
+        "description": "EqExp -0.0748R | Exp/1R -0.1852 | Ret/DD -0.73 | Bench+ 0/3 | R3",
+        "net_pnl": "-0.0748R/cyc",
+        "max_dd": "48.90R (W:-3.89R)",
+        "win_rate": "37.2%",
+        "max_streak": "1R:-0.185",
+        "trades": 674,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 11,
+        "clone_id": "s2d_E1_L3_EB_R10A",
+        "description": "EqExp -0.0785R | Exp/1R -0.1769 | Ret/DD -0.72 | Bench+ 0/3 | R3",
+        "net_pnl": "-0.0785R/cyc",
+        "max_dd": "49.60R (W:-4.08R)",
+        "win_rate": "35.5%",
+        "max_streak": "1R:-0.177",
+        "trades": 637,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 12,
+        "clone_id": "s2d_E1_L3_EB_R10B",
+        "description": "EqExp -0.0788R | Exp/1R -0.1795 | Ret/DD -0.73 | Bench+ 0/3 | R4",
+        "net_pnl": "-0.0788R/cyc",
+        "max_dd": "49.61R (W:-4.08R)",
+        "win_rate": "35.5%",
+        "max_streak": "1R:-0.179",
+        "trades": 637,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 13,
+        "clone_id": "s2d_E3_reaction",
+        "description": "EqExp -0.1056R | Exp/1R -0.1058 | Ret/DD -0.80 | Bench+ 0/3 | R1",
+        "net_pnl": "-0.1056R/cyc",
+        "max_dd": "85.34R (W:-4.20R)",
+        "win_rate": "47.8%",
+        "max_streak": "1R:-0.106",
+        "trades": 878,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 14,
+        "clone_id": "s2d_E2_mid12.5_EA",
+        "description": "EqExp -0.1167R | Exp/1R -0.1168 | Ret/DD -0.61 | Bench+ 0/3 | R0",
+        "net_pnl": "-0.1167R/cyc",
+        "max_dd": "42.47R (W:-3.50R)",
+        "win_rate": "42.4%",
+        "max_streak": "1R:-0.117",
+        "trades": 278,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 15,
+        "clone_id": "s2d_E2_deep5_EA",
+        "description": "EqExp -0.2062R | Exp/1R -0.2064 | Ret/DD -0.69 | Bench+ 0/3 | R0",
+        "net_pnl": "-0.2062R/cyc",
+        "max_dd": "76.74R (W:-4.49R)",
+        "win_rate": "29.1%",
+        "max_streak": "1R:-0.206",
+        "trades": 344,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 16,
+        "clone_id": "s2d_E2_mid12.5_EB",
+        "description": "EqExp -0.2080R | Exp/1R -0.2082 | Ret/DD -0.77 | Bench+ 0/3 | R1",
+        "net_pnl": "-0.2080R/cyc",
+        "max_dd": "53.81R (W:-3.22R)",
+        "win_rate": "41.0%",
+        "max_streak": "1R:-0.208",
+        "trades": 271,
+        "status": "REJECTED"
+      },
+      {
+        "rank": 17,
+        "clone_id": "s2d_E2_deep5_EB",
+        "description": "EqExp -0.2286R | Exp/1R -0.2291 | Ret/DD -0.78 | Bench+ 0/3 | R1",
+        "net_pnl": "-0.2286R/cyc",
+        "max_dd": "89.92R (W:-4.49R)",
+        "win_rate": "27.8%",
+        "max_streak": "1R:-0.229",
+        "trades": 389,
+        "status": "REJECTED"
+      }
+    ]
   }
 ]
