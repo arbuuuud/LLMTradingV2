@@ -279,6 +279,7 @@ def build_engine2_replay_payload(
     closely_rule: str = "K4_F38_382",
     jalur_a: str = "A_STRICT",
     r3_free: bool = False,
+    min_leg_out_atr: float = 0.50,
     candles_override: Optional[Sequence[Candle]] = None,
     display_offset_override: int = 0,
 ) -> dict[str, Any]:
@@ -298,6 +299,7 @@ def build_engine2_replay_payload(
         timeframe=timeframe.upper(),
         jalur_a_rule=jalur_a_enum,
         r3_require_dominant_body=not r3_free,
+        min_leg_out_atr=max(0.0, float(min_leg_out_atr)),
         entry_mode=EntryMode(entry_mode),
         reset_rule=ResetRule(reset_rule),
         opp_action_rule=OppActionRule(opp_action),
@@ -643,6 +645,7 @@ def build_engine2_replay_payload(
         "closely_rule": "OFF" if not cfg.enable_closely else cfg.closely_fibo_rule.value,
         "jalur_a": cfg.jalur_a_rule.value,
         "r3_free": not cfg.r3_require_dominant_body,
+        "min_leg_out_atr": cfg.min_leg_out_atr,
         "auto_warmup": auto_warmup,
         "warmup_bars_used": display_offset,
         "layers_ready_at_start": layers_ready_at_start,

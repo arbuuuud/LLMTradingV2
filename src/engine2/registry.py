@@ -26,6 +26,7 @@ class PivotRegistry:
 
     def __init__(self) -> None:
         self.pivots: list[Pivot] = []
+        self._intact_pivots: list[Pivot] = []
         self.by_id: dict[int, Pivot] = {}
         self._seen_keys: set[tuple[str, int]] = set()
 
@@ -38,19 +39,31 @@ class PivotRegistry:
                 continue
             self._seen_keys.add(key)
             self.pivots.append(p)
+            if p.still_intact:
+                self._intact_pivots.append(p)
             self.by_id[p.pivot_id] = p
             added.append(p)
         return added
 
     def update_intactness(self, candle: Candle) -> None:
         """Mark prior pivots broken if price strictly exceeds their extreme on a subsequent bar."""
-        for p in self.pivots:
-            if not p.still_intact or candle.bar_index <= p.c_ext_bar:
+        bar_idx = candle.bar_index
+        hi = candle.high
+        lo = candle.low
+        still: list[Pivot] = []
+        for p in self._intact_pivots:
+            if not p.still_intact:
                 continue
-            if p.direction == "HIGH" and candle.high > p.price:
+            if bar_idx <= p.c_ext_bar:
+                still.append(p)
+                continue
+            if p.direction == "HIGH" and hi > p.price:
                 p.still_intact = False
-            elif p.direction == "LOW" and candle.low < p.price:
+            elif p.direction == "LOW" and lo < p.price:
                 p.still_intact = False
+            else:
+                still.append(p)
+        self._intact_pivots = still
 
     def latest_pair_before(self, birth_bar: int) -> Optional[tuple[Pivot, Pivot]]:
         """Return (last_low, last_high) confirmed strictly before birth_bar with swing_high > swing_low (R24.1)."""

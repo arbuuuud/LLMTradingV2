@@ -175,6 +175,8 @@ def test_dashboard_multi_engine_isolation_and_r31_accounts_api(
 
         st, kb2 = _http_json(f"{base}/api/kage-bunshin/history?engine=engine2&wave=1")
         assert st == 200 and kb2["engine_id"] == "engine2_pac"
+        if (Path(__file__).resolve().parents[2] / "reports" / "engine2_kage_bunshin_history.json").exists():
+            assert kb2["total_tournaments"] == 4
 
         # 2. Replay endpoint + 2026 OOS seal guard & custom range validation
         st_oos, err_oos = _http_json(f"{base}/api/engine2/replay?tf=M1&date=2026-02-01")
@@ -186,12 +188,13 @@ def test_dashboard_multi_engine_isolation_and_r31_accounts_api(
         assert "INVALID_DATE_RANGE" in err_inv["error"]
 
         if DEFAULT_PARQUET_PATH.exists():
-            st_rep, rep = _http_json(f"{base}/api/engine2/replay?tf=M3&date=2024-01-15&bars=80&warmup=auto&closely=K4_F38_382&jalur_a=A_INTERLEAVED&r3_free=1")
+            st_rep, rep = _http_json(f"{base}/api/engine2/replay?tf=M3&date=2024-01-15&bars=80&warmup=auto&closely=K4_F38_382&jalur_a=A_INTERLEAVED&r3_free=1&min_leg_out_atr=1.5")
             assert st_rep == 200
             assert rep["engine_id"] == "engine2_pac"
             assert rep["closely_rule"] == "K4_F38_382"
             assert rep["jalur_a"] == "A_INTERLEAVED"
             assert rep["r3_free"] is True
+            assert rep["min_leg_out_atr"] == pytest.approx(1.5)
             assert rep["auto_warmup"] is True
             assert "display_summary" in rep
             assert len(rep["frames"]) >= 80

@@ -716,6 +716,10 @@ class InstitutionalDashboardHandler(BaseHTTPRequestHandler):
             closely_rule = qs.get("closely", ["K4_F38_382"])[0]
             jalur_a = qs.get("jalur_a", ["A_STRICT"])[0]
             r3_free = qs.get("r3_free", ["0"])[0].lower() in ("1", "true", "yes")
+            try:
+                min_leg_out_atr = max(0.0, min(5.0, float(qs.get("min_leg_out_atr", ["0.5"])[0])))
+            except ValueError:
+                min_leg_out_atr = 0.50
             warmup_param = qs.get("warmup", ["auto"])[0].strip().lower()
             if warmup_param == "auto":
                 auto_warmup = True
@@ -740,6 +744,7 @@ class InstitutionalDashboardHandler(BaseHTTPRequestHandler):
                 closely_rule,
                 jalur_a,
                 r3_free,
+                min_leg_out_atr,
             )
             try:
                 if refresh or cache_key not in _ENGINE2_REPLAY_CACHE:
@@ -757,6 +762,7 @@ class InstitutionalDashboardHandler(BaseHTTPRequestHandler):
                         closely_rule=closely_rule,
                         jalur_a=jalur_a,
                         r3_free=r3_free,
+                        min_leg_out_atr=min_leg_out_atr,
                     )
                     _ENGINE2_REPLAY_CACHE[cache_key] = payload
                 self._set_json_headers(200)

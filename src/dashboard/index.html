@@ -405,10 +405,16 @@
 
           <!-- Parameter & Date Controls (Strictly <= 2025-12-31) -->
           <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-slate-800/80 text-xs font-mono">
-            <select id="e2-ctrl-tf" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
-              <option value="M1" selected>TF: M1</option>
+            <select id="e2-ctrl-cfg-preset" onchange="applyE2ConfigPreset()" class="bg-amber-950/60 border border-amber-500/50 rounded-lg px-2.5 py-1.5 text-amber-200 font-semibold" title="Bandingkan Stage 2 Baseline vs Kage Bunshin Wave 1 Winner">
+              <option value="wave1" selected>Config: Wave 1 Winner (Q1-Q4)</option>
+              <option value="baseline">Config: Stage 2 Baseline (Legacy)</option>
+              <option value="custom">Config: Custom</option>
+            </select>
+            <select id="e2-ctrl-tf" onchange="onE2CustomConfigChange()" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+              <option value="M1">TF: M1</option>
               <option value="M3">TF: M3</option>
-              <option value="M5">TF: M5</option>
+              <option value="M5" selected>TF: M5</option>
+              <option value="M15">TF: M15</option>
             </select>
             <select id="e2-ctrl-preset" onchange="applyE2DatePreset()" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" title="Preset Tanggal">
               <option value="2024-01-15" selected>Preset: 2024-01-15 (IS-Train)</option>
@@ -428,22 +434,27 @@
               <option value="E2_SINGLE">Entry: E2 Single</option>
               <option value="E3_REACTION">Entry: E3 Reaction</option>
             </select>
-            <select id="e2-ctrl-reset" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
-              <option value="R1" selected>Reset: R1 (Bounce Exit)</option>
+            <select id="e2-ctrl-legout" onchange="onE2CustomConfigChange()" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" title="Min Leg-Out ATR (Wave 1: 1.50 ATR)">
+              <option value="1.5" selected>Leg-Out: 1.5 ATR (Wave 1)</option>
+              <option value="1.0">Leg-Out: 1.0 ATR</option>
+              <option value="0.5">Leg-Out: 0.5 ATR (Base)</option>
+            </select>
+            <select id="e2-ctrl-reset" onchange="onE2CustomConfigChange()" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+              <option value="R1">Reset: R1 (Bounce Exit)</option>
               <option value="R2">Reset: R2 (1x Base)</option>
-              <option value="R3">Reset: R3 (1x ATR)</option>
+              <option value="R3" selected>Reset: R3 (1x ATR)</option>
               <option value="R4">Reset: R4 (Pivot)</option>
             </select>
-            <select id="e2-ctrl-closely" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" title="Closely Rule (K4-F)">
-              <option value="K4_F38_382" selected>Closely: &lt;=0.382</option>
+            <select id="e2-ctrl-closely" onchange="onE2CustomConfigChange()" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" title="Closely Rule (K4-F)">
+              <option value="K4_F38_382">Closely: &lt;=0.382</option>
               <option value="K4_F20_236">Closely: &lt;=0.236</option>
-              <option value="K4_F0_OFF">Closely: Unbounded</option>
+              <option value="K4_F0_OFF" selected>Closely: Unbounded</option>
               <option value="OFF">Closely: OFF</option>
             </select>
-            <select id="e2-ctrl-jalur-a" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" title="Pivot Rule (window=5, tetap wajib close break)">
-              <option value="A_INTERLEAVED_R3" selected>Pivot: Galak-Sah (Interleaved+R3)</option>
+            <select id="e2-ctrl-jalur-a" onchange="onE2CustomConfigChange()" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" title="Pivot Rule (window=5, tetap wajib close break)">
+              <option value="A_INTERLEAVED_R3">Pivot: Galak-Sah (Interleaved+R3)</option>
               <option value="A_INTERLEAVED">Pivot: A-Interleaved</option>
-              <option value="A_STRICT">Pivot: A-Strict (Spec)</option>
+              <option value="A_STRICT" selected>Pivot: A-Strict (Wave 1)</option>
             </select>
             <select id="e2-ctrl-warmup" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" title="Lookback history untuk mencari F0/F1/R0/R1 sebelum Start Date">
               <option value="auto" selected>Warmup: Auto (F0/F1/R0/R1)</option>
@@ -2675,8 +2686,36 @@
       if (presetEl) presetEl.value = 'custom';
     }
 
+    function applyE2ConfigPreset() {
+      const mode = document.getElementById('e2-ctrl-cfg-preset')?.value;
+      const tfEl = document.getElementById('e2-ctrl-tf');
+      const legEl = document.getElementById('e2-ctrl-legout');
+      const rstEl = document.getElementById('e2-ctrl-reset');
+      const clsEl = document.getElementById('e2-ctrl-closely');
+      const pivEl = document.getElementById('e2-ctrl-jalur-a');
+      if (mode === 'wave1') {
+        if (tfEl && tfEl.value === 'M1') tfEl.value = 'M5';
+        if (legEl) legEl.value = '1.5';
+        if (rstEl) rstEl.value = 'R3';
+        if (clsEl) clsEl.value = 'K4_F0_OFF';
+        if (pivEl) pivEl.value = 'A_STRICT';
+        loadEngine2Replay(true);
+      } else if (mode === 'baseline') {
+        if (legEl) legEl.value = '0.5';
+        if (rstEl) rstEl.value = 'R1';
+        if (clsEl) clsEl.value = 'K4_F38_382';
+        if (pivEl) pivEl.value = 'A_INTERLEAVED_R3';
+        loadEngine2Replay(true);
+      }
+    }
+
+    function onE2CustomConfigChange() {
+      const modeEl = document.getElementById('e2-ctrl-cfg-preset');
+      if (modeEl) modeEl.value = 'custom';
+    }
+
     async function loadEngine2Replay(forceRefresh = false) {
-      const tf = document.getElementById('e2-ctrl-tf')?.value || 'M1';
+      const tf = document.getElementById('e2-ctrl-tf')?.value || 'M5';
       const startDate = document.getElementById('e2-ctrl-start-date')?.value || '2024-01-15';
       const endDate = document.getElementById('e2-ctrl-end-date')?.value || '';
       if (endDate && endDate < startDate) {
@@ -2684,9 +2723,10 @@
         return;
       }
       const entryMode = document.getElementById('e2-ctrl-entry')?.value || 'E1_GRID';
-      const resetRule = document.getElementById('e2-ctrl-reset')?.value || 'R1';
-      const closelyRule = document.getElementById('e2-ctrl-closely')?.value || 'K4_F38_382';
-      const jalurRaw = document.getElementById('e2-ctrl-jalur-a')?.value || 'A_INTERLEAVED_R3';
+      const legOutAtr = document.getElementById('e2-ctrl-legout')?.value || '1.5';
+      const resetRule = document.getElementById('e2-ctrl-reset')?.value || 'R3';
+      const closelyRule = document.getElementById('e2-ctrl-closely')?.value || 'K4_F0_OFF';
+      const jalurRaw = document.getElementById('e2-ctrl-jalur-a')?.value || 'A_STRICT';
       const jalurA = jalurRaw === 'A_INTERLEAVED_R3' ? 'A_INTERLEAVED' : jalurRaw;
       const r3Free = jalurRaw === 'A_INTERLEAVED_R3' ? '1' : '0';
       const warmupMode = document.getElementById('e2-ctrl-warmup')?.value || 'auto';
@@ -2697,7 +2737,7 @@
 
       try {
         const endParam = endDate ? `&end_date=${encodeURIComponent(endDate)}` : '';
-        const url = `/api/engine2/replay?tf=${encodeURIComponent(tf)}&start_date=${encodeURIComponent(startDate)}${endParam}&bars=${encodeURIComponent(loadBars)}&warmup=${encodeURIComponent(warmupMode)}&entry_mode=${encodeURIComponent(entryMode)}&reset_rule=${encodeURIComponent(resetRule)}&closely=${encodeURIComponent(closelyRule)}&jalur_a=${encodeURIComponent(jalurA)}&r3_free=${r3Free}&refresh=${forceRefresh ? '1' : '0'}`;
+        const url = `/api/engine2/replay?tf=${encodeURIComponent(tf)}&start_date=${encodeURIComponent(startDate)}${endParam}&bars=${encodeURIComponent(loadBars)}&warmup=${encodeURIComponent(warmupMode)}&entry_mode=${encodeURIComponent(entryMode)}&reset_rule=${encodeURIComponent(resetRule)}&closely=${encodeURIComponent(closelyRule)}&jalur_a=${encodeURIComponent(jalurA)}&r3_free=${r3Free}&min_leg_out_atr=${encodeURIComponent(legOutAtr)}&refresh=${forceRefresh ? '1' : '0'}`;
         const res = await fetch(url);
         const data = await res.json();
         if (data.error) {
@@ -2730,8 +2770,9 @@
         document.getElementById('e2-sum-exp1r').innerText = `${Number(dsum.expectancy_per_1r_deployed || 0).toFixed(3)}R`;
         document.getElementById('e2-sum-counts').innerText = `${sum.pivots_count || 0} / ${sum.controls_count || 0} (${sum.proven_count || 0}P)`;
         const pivTag = data.r3_free ? `${data.jalur_a}+R3` : (data.jalur_a || 'A_STRICT');
+        const legTag = `Leg>=${Number(data.min_leg_out_atr ?? 0.5).toFixed(1)}`;
         const wmTag = `Warmup ${data.warmup_bars_used ?? data.display_offset ?? 0}b (${data.layers_ready_at_start ? '2+2 Ready' : 'Partial/ATH'})`;
-        if (titleEl) titleEl.innerText = `XAUUSD ${data.timeframe} | ${data.target_date} | ${data.entry_mode} + ${data.reset_rule} + ${data.closely_rule || 'K4_F38'} + ${pivTag} | ${wmTag}`;
+        if (titleEl) titleEl.innerText = `XAUUSD ${data.timeframe} | ${data.target_date} | ${legTag} + ${data.entry_mode} + ${data.reset_rule} + ${data.closely_rule || 'K4_F38'} + ${pivTag} | ${wmTag}`;
         setEngine2Frame(e2CurrentFrameIdx);
       } catch (err) {
         console.error('Engine 2 replay error:', err);

@@ -27,6 +27,7 @@ from src.engine2.models import (
     TPMode,
     TradeRecord,
     TradingArea,
+    WickRule,
     compute_r_multiple,
 )
 from src.engine2.naruto import (
@@ -71,6 +72,18 @@ class Wave1ControlStats:
     hold_rate_1b: float  # Bounce >= 1.0*ATR & >= 3*Spread before close beyond distal
     hold_rate_1a: float  # Bounce >= 1.0*BaseWidth before close beyond distal
     touch_survival_by_num: dict[int, float]
+    proven_controls: int = 0
+    candidate_touches: int = 0
+    candidate_hold_rate_1b: float = 0.0
+    proven_touches: int = 0
+    proven_hold_rate_1b: float = 0.0
+    proven_hold_rate_1a: float = 0.0
+    touch_counts_by_num: dict[int, int] = field(default_factory=dict)
+    touch_hold_1a_by_num: dict[int, float] = field(default_factory=dict)
+    selected_layer0_touches: int = 0
+    selected_layer0_hold_rate_1b: float = 0.0
+    selected_layer0_hold_rate_1a: float = 0.0
+    reference_controls: list[ControlZone] = field(default_factory=list)
 
 
 class Engine2Simulator:
@@ -696,6 +709,45 @@ class Engine2Simulator:
         )
 
 
+def _eval_touch_horizon(
+    candles: Sequence[Candle],
+    ctrl: ControlZone,
+    touch_bar: int,
+    boundary: float,
+    max_horizon_bars: int,
+    strict_wick: bool = False,
+) -> tuple[bool, bool]:
+    """Evaluate 1b (>= max(1.0*ATR14, 3*spread)) and 1a (>= base_width) before boundary break."""
+    tc = candles[touch_bar]
+    target_1b = max(1.0 * tc.atr14, 3.0 * tc.spread)
+    target_1a = ctrl.base_width
+    won_1b = False
+    won_1a = False
+    end_bar = min(len(candles), touch_bar + max_horizon_bars)
+
+    if ctrl.control_type == ControlType.RBR:
+        for b in range(touch_bar, end_bar):
+            c = candles[b]
+            if c.high - ctrl.proximal >= target_1a:
+                won_1a = True
+            if c.high - ctrl.proximal >= target_1b:
+                won_1b = True
+                break
+            if c.close < boundary or (strict_wick and c.low < boundary):
+                break
+    else:
+        for b in range(touch_bar, end_bar):
+            c = candles[b]
+            if ctrl.proximal - c.low >= target_1a:
+                won_1a = True
+            if ctrl.proximal - c.low >= target_1b:
+                won_1b = True
+                break
+            if c.close > boundary or (strict_wick and c.high > boundary):
+                break
+    return won_1b, won_1a
+
+
 def evaluate_wave1_zone_physics(
     candles: Sequence[Candle],
     cfg: Engine2Config,
@@ -703,17 +755,35 @@ def evaluate_wave1_zone_physics(
 ) -> Wave1ControlStats:
     """Pure Wave 1 zone-physics evaluator (NO lots, NO layers, NO TP/PF — R12 & R15)."""
     sim = Engine2Simulator(cfg)
+    # Record real-time visit events: (ctrl, touch_num, touch_bar, was_proven, was_layer0, eff_point)
+    visit_events: list[tuple[ControlZone, int, int, bool, bool, float]] = []
+
     # Run pure detection & lifecycle without trading
     for t, candle in enumerate(candles):
         if candle.bar_index < cfg.atr_period - 1 or candle.atr14 <= 0.0:
             continue
+        prev_f0_id = sim._prev_floor_0_id
+        prev_r0_id = sim._prev_roof_0_id
         sim.control_registry.step_early_expiry(
-            candle, None, None, None, None, lambda _: 0, cfg
+            candle, prev_f0_id, prev_r0_id, None, None, lambda _: 0, cfg
         )
         sim.pivot_registry.update_intactness(candle)
         sim.control_registry.step_visit_state_machine(
             candle, sim._latest_pivots_prev_bar, lambda _: 0, cfg
         )
+        for ctrl in sim.control_registry.active_controls.values():
+            if ctrl.last_touch_bar == candle.bar_index:
+                visit_events.append(
+                    (
+                        ctrl,
+                        ctrl.physical_touch,
+                        candle.bar_index,
+                        ctrl.status == ControlStatus.PROVEN,
+                        ctrl.control_id in (prev_f0_id, prev_r0_id),
+                        ctrl.point,
+                    )
+                )
+
         new_pivs = sim.pivot_registry.add_pivots(
             detect_pivots_at_bar(candles, t, cfg, sim._alloc_pivot_id)
         )
@@ -723,19 +793,27 @@ def evaluate_wave1_zone_physics(
         if nc is not None:
             sim.control_registry.add_control(nc, sim.pivot_registry, cfg)
 
+        floor_0, _, roof_0, _ = sim.control_registry.select_layers(
+            candle.close,
+            candle.atr14,
+            sim._prev_floor_0_id,
+            sim._prev_roof_0_id,
+            0,
+            0,
+            cfg,
+        )
+        sim._prev_floor_0_id = floor_0.control_id if floor_0 else None
+        sim._prev_roof_0_id = roof_0.control_id if roof_0 else None
+
     all_ctrls = list(sim.control_registry.active_controls.values()) + list(
         sim.control_registry.archived_controls.values()
     )
     holds_1b = 0
     holds_1a = 0
     eval_cnt = 0
-    touch_wins: dict[int, int] = {}
-    touch_totals: dict[int, int] = {}
 
     for ctrl in all_ctrls:
         # Evaluate Touch #1 on CANDIDATE population (R12)
-        t_bar = ctrl.last_touch_bar if ctrl.physical_touch == 1 else None
-        # Scan from birth_bar + 1 for first touch
         first_touch_bar: Optional[int] = None
         for b in range(ctrl.birth_bar + 1, min(len(candles), ctrl.birth_bar + 1 + max_horizon_bars)):
             c = candles[b]
@@ -755,46 +833,91 @@ def evaluate_wave1_zone_physics(
             continue
 
         eval_cnt += 1
-        tc = candles[first_touch_bar]
-        target_1b = max(1.0 * tc.atr14, 3.0 * tc.spread)
-        target_1a = ctrl.base_width
-        won_1b = False
-        won_1a = False
-        for b in range(first_touch_bar, min(len(candles), first_touch_bar + max_horizon_bars)):
-            c = candles[b]
-            if ctrl.control_type == ControlType.RBR:
-                if c.high - ctrl.proximal >= target_1a:
-                    won_1a = True
-                if c.high - ctrl.proximal >= target_1b:
-                    won_1b = True
-                    break
-                if c.close < ctrl.distal:
-                    break
-            else:
-                if ctrl.proximal - c.low >= target_1a:
-                    won_1a = True
-                if ctrl.proximal - c.low >= target_1b:
-                    won_1b = True
-                    break
-                if c.close > ctrl.distal:
-                    break
+        won_1b, won_1a = _eval_touch_horizon(
+            candles, ctrl, first_touch_bar, ctrl.distal, max_horizon_bars
+        )
         if won_1b:
             holds_1b += 1
         if won_1a:
             holds_1a += 1
-        touch_totals[1] = touch_totals.get(1, 0) + 1
+
+    # Aggregate real-time visit events for Q1 (PROVEN vs CANDIDATE), Q3 (Touch #1/#2/#3), Q4 (Layer0/Point)
+    strict_wick = cfg.wick_rule == WickRule.W_STRICT
+    touch_wins_1b: dict[int, int] = {}
+    touch_wins_1a: dict[int, int] = {}
+    touch_totals: dict[int, int] = {}
+    cand_cnt = 0
+    cand_wins_1b = 0
+    prov_cnt = 0
+    prov_wins_1b = 0
+    prov_wins_1a = 0
+    sel0_cnt = 0
+    sel0_wins_1b = 0
+    sel0_wins_1a = 0
+
+    for ctrl, t_num, t_bar, was_proven, was_layer0, eff_point in visit_events:
+        won_1b, won_1a = _eval_touch_horizon(
+            candles, ctrl, t_bar, ctrl.distal, max_horizon_bars, strict_wick=strict_wick
+        )
+        touch_totals[t_num] = touch_totals.get(t_num, 0) + 1
         if won_1b:
-            touch_wins[1] = touch_wins.get(1, 0) + 1
+            touch_wins_1b[t_num] = touch_wins_1b.get(t_num, 0) + 1
+        if won_1a:
+            touch_wins_1a[t_num] = touch_wins_1a.get(t_num, 0) + 1
+
+        if was_proven:
+            prov_cnt += 1
+            if won_1b:
+                prov_wins_1b += 1
+            if won_1a:
+                prov_wins_1a += 1
+        else:
+            cand_cnt += 1
+            if won_1b:
+                cand_wins_1b += 1
+
+        if was_layer0 and was_proven:
+            l0_1b, l0_1a = (
+                (won_1b, won_1a)
+                if eff_point == ctrl.distal
+                else _eval_touch_horizon(
+                    candles, ctrl, t_bar, eff_point, max_horizon_bars, strict_wick=strict_wick
+                )
+            )
+            sel0_cnt += 1
+            if l0_1b:
+                sel0_wins_1b += 1
+            if l0_1a:
+                sel0_wins_1a += 1
 
     survival = {
-        k: (touch_wins.get(k, 0) / v if v > 0 else 0.0) for k, v in touch_totals.items()
+        k: (touch_wins_1b.get(k, 0) / v if v > 0 else 0.0)
+        for k, v in sorted(touch_totals.items())
     }
+    survival_1a = {
+        k: (touch_wins_1a.get(k, 0) / v if v > 0 else 0.0)
+        for k, v in sorted(touch_totals.items())
+    }
+    proven_ctrls = sum(1 for c in all_ctrls if c.proving_bar is not None)
+
     return Wave1ControlStats(
         total_controls=len(all_ctrls),
         total_touches_evaluated=eval_cnt,
         hold_rate_1b=(holds_1b / eval_cnt) if eval_cnt > 0 else 0.0,
         hold_rate_1a=(holds_1a / eval_cnt) if eval_cnt > 0 else 0.0,
         touch_survival_by_num=survival,
+        proven_controls=proven_ctrls,
+        candidate_touches=cand_cnt,
+        candidate_hold_rate_1b=(cand_wins_1b / cand_cnt) if cand_cnt > 0 else 0.0,
+        proven_touches=prov_cnt,
+        proven_hold_rate_1b=(prov_wins_1b / prov_cnt) if prov_cnt > 0 else 0.0,
+        proven_hold_rate_1a=(prov_wins_1a / prov_cnt) if prov_cnt > 0 else 0.0,
+        touch_counts_by_num=dict(sorted(touch_totals.items())),
+        touch_hold_1a_by_num=survival_1a,
+        selected_layer0_touches=sel0_cnt,
+        selected_layer0_hold_rate_1b=(sel0_wins_1b / sel0_cnt) if sel0_cnt > 0 else 0.0,
+        selected_layer0_hold_rate_1a=(sel0_wins_1a / sel0_cnt) if sel0_cnt > 0 else 0.0,
+        reference_controls=all_ctrls,
     )
 
 
@@ -804,8 +927,9 @@ def run_placebo_mc_controls(
     n_mc: int = 100,
     seed: int = 42,
     max_horizon_bars: int = 240,
+    use_point: bool = False,
 ) -> float:
-    """Session- & volatility-matched random box Monte Carlo P95 threshold (R19.1)."""
+    """Session-, volatility-, width-, & retest-matched random box Monte Carlo P95 threshold (R19.1)."""
     if not reference_controls or len(candles) < 200:
         return 0.0
     rng = random.Random(seed)
@@ -823,16 +947,37 @@ def run_placebo_mc_controls(
             ref_c = candles[b]
             if ref_c.atr14 <= 0.0:
                 continue
-            width = ctrl.base_width
+            width = abs(ctrl.proximal - ctrl.point) if use_point else ctrl.base_width
             if ctrl.control_type == ControlType.RBR:
                 prox = ref_c.low
                 dist = prox - width
             else:
                 prox = ref_c.high
                 dist = prox + width
-            target = max(1.0 * ref_c.atr14, 3.0 * ref_c.spread)
-            total += 1
+
+            # Match evaluate_wave1_zone_physics: wait for first physical touch after birth+1
+            first_touch_bar: Optional[int] = None
             for k in range(b + 1, min(n_bars, b + 1 + max_horizon_bars)):
+                ck = candles[k]
+                if ctrl.control_type == ControlType.RBR:
+                    if ck.close < dist:
+                        break
+                    if ck.low <= prox:
+                        first_touch_bar = k
+                        break
+                else:
+                    if ck.close > dist:
+                        break
+                    if ck.high >= prox:
+                        first_touch_bar = k
+                        break
+            if first_touch_bar is None:
+                continue
+
+            tc = candles[first_touch_bar]
+            target = max(1.0 * tc.atr14, 3.0 * tc.spread)
+            total += 1
+            for k in range(first_touch_bar, min(n_bars, first_touch_bar + max_horizon_bars)):
                 ck = candles[k]
                 if ctrl.control_type == ControlType.RBR:
                     if ck.high - prox >= target:
