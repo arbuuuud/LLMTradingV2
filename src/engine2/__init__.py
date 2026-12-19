@@ -55,6 +55,13 @@ from src.engine2.simulator import (
     evaluate_wave1_zone_physics,
     run_placebo_mc_controls,
 )
+from src.engine2.unified_pac import (
+    UnifiedPACConfig,
+    UnifiedPACResult,
+    UnifiedSummary,
+    UnifiedTrade,
+    run_unified_pac_backtest,
+)
 
 __all__ = [
     "CLRule",
@@ -93,6 +100,10 @@ __all__ = [
     "TPMode",
     "TradeRecord",
     "TradingArea",
+    "UnifiedPACConfig",
+    "UnifiedPACResult",
+    "UnifiedSummary",
+    "UnifiedTrade",
     "VirginRule",
     "Wave1ControlStats",
     "WickRule",
@@ -106,6 +117,7 @@ __all__ = [
     "format_mt5_comment",
     "resample_m1_to_tf",
     "run_placebo_mc_controls",
+    "run_unified_pac_backtest",
     "sanitize_spreads",
     "select_daily_timeframe_r25",
     "validate_broker_order_invariant",

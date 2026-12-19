@@ -1,0 +1,637 @@
+{
+  "generated_at_utc": "2026-12-14T19:27:57.890294+00:00",
+  "architecture": "UNIFIED_PAC_5_MAX_2_PER_DIR",
+  "oos_2026_evaluated": true,
+  "max_loaded_bar_utc": "2026-09-15 23:45:00+00:00",
+  "config": {
+    "slippage_pts": 0.05,
+    "max_per_direction": 2,
+    "include_pdhl": true,
+    "ctrl_leg_out_atr": 1.2,
+    "piv_min_departure_atr": 1.5,
+    "h4_ema_period": 50,
+    "d1_ema_period": 50,
+    "h4_er_period": 20,
+    "h4_er_min": 0.24,
+    "atr_baseline_window": 100,
+    "freight_train_atr_mult": 1.8,
+    "atr_shock_ratio_max": 1.45,
+    "cooldown_bars_after_sl": 2,
+    "ctrl_session_utc": [
+      7,
+      19
+    ],
+    "piv_session_utc": [
+      7,
+      16
+    ],
+    "ctrl_sl_atr": 1.5,
+    "piv_sl_atr": 2.0,
+    "m15_ctrl_rr": 2.0,
+    "trail_atr_mult": 3.0,
+    "min_risk_atr": 0.8,
+    "min_risk_pts": 1.5,
+    "min_buffer_pts": 0.5,
+    "max_control_age_bars": 240,
+    "max_pivot_age_bars": 200,
+    "max_pivot_sweep_atr": 1.5
+  },
+  "unified_pac_5_cost_tiers": {
+    "0.05": {
+      "is_train": {
+        "trades": 339,
+        "win_rate_pct": 38.94,
+        "sum_r": 80.7759,
+        "expectancy_r": 0.2383,
+        "t_stat": 2.453,
+        "profit_factor": 1.5048,
+        "max_dd_r": 13.4811,
+        "max_losing_streak": 12,
+        "max_concurrent": 2,
+        "worst_trade_r": -1.0566,
+        "buy_trades": 209,
+        "buy_expectancy_r": 0.2549,
+        "sell_trades": 130,
+        "sell_expectancy_r": 0.2115,
+        "positive_years": 7,
+        "total_years": 9,
+        "yearly_r": {
+          "2016": 22.93,
+          "2017": 5.73,
+          "2018": -7.54,
+          "2019": 14.4,
+          "2020": 10.63,
+          "2021": -5.31,
+          "2022": 15.37,
+          "2023": 5.9,
+          "2024": 18.68
+        }
+      },
+      "is_val_2025": {
+        "trades": 51,
+        "win_rate_pct": 43.14,
+        "sum_r": 26.8263,
+        "expectancy_r": 0.526,
+        "t_stat": 1.936,
+        "profit_factor": 2.1609,
+        "max_dd_r": 7.1294,
+        "max_losing_streak": 7,
+        "max_concurrent": 2,
+        "worst_trade_r": -1.0072,
+        "buy_trades": 47,
+        "buy_expectancy_r": 0.4205,
+        "sell_trades": 4,
+        "sell_expectancy_r": 1.7657,
+        "positive_years": 1,
+        "total_years": 1,
+        "yearly_r": {
+          "2025": 26.83
+        }
+      },
+      "oos_2026": {
+        "trades": 11,
+        "win_rate_pct": 36.36,
+        "sum_r": -1.7818,
+        "expectancy_r": -0.162,
+        "t_stat": -0.559,
+        "profit_factor": 0.6766,
+        "max_dd_r": 3.2595,
+        "max_losing_streak": 3,
+        "max_concurrent": 2,
+        "worst_trade_r": -1.0035,
+        "buy_trades": 6,
+        "buy_expectancy_r": -0.0071,
+        "sell_trades": 5,
+        "sell_expectancy_r": -0.3478,
+        "positive_years": 0,
+        "total_years": 1,
+        "yearly_r": {
+          "2026": -1.78
+        }
+      }
+    },
+    "0.15": {
+      "is_train": {
+        "trades": 339,
+        "win_rate_pct": 38.64,
+        "sum_r": 65.4902,
+        "expectancy_r": 0.1932,
+        "t_stat": 2.038,
+        "profit_factor": 1.3953,
+        "max_dd_r": 16.0479,
+        "max_losing_streak": 12,
+        "max_concurrent": 2,
+        "worst_trade_r": -1.0843,
+        "buy_trades": 209,
+        "buy_expectancy_r": 0.2106,
+        "sell_trades": 130,
+        "sell_expectancy_r": 0.1652,
+        "positive_years": 7,
+        "total_years": 9,
+        "yearly_r": {
+          "2016": 20.57,
+          "2017": 3.15,
+          "2018": -9.26,
+          "2019": 12.31,
+          "2020": 9.33,
+          "2021": -6.03,
+          "2022": 13.91,
+          "2023": 4.1,
+          "2024": 17.41
+        }
+      },
+      "is_val_2025": {
+        "trades": 51,
+        "win_rate_pct": 43.14,
+        "sum_r": 25.7725,
+        "expectancy_r": 0.5053,
+        "t_stat": 1.877,
+        "profit_factor": 2.1009,
+        "max_dd_r": 7.259,
+        "max_losing_streak": 7,
+        "max_concurrent": 2,
+        "worst_trade_r": -1.0214,
+        "buy_trades": 47,
+        "buy_expectancy_r": 0.4014,
+        "sell_trades": 4,
+        "sell_expectancy_r": 1.7271,
+        "positive_years": 1,
+        "total_years": 1,
+        "yearly_r": {
+          "2025": 25.77
+        }
+      },
+      "oos_2026": {
+        "trades": 11,
+        "win_rate_pct": 36.36,
+        "sum_r": -1.8671,
+        "expectancy_r": -0.1697,
+        "t_stat": -0.588,
+        "profit_factor": 0.6636,
+        "max_dd_r": 3.3028,
+        "max_losing_streak": 3,
+        "max_concurrent": 2,
+        "worst_trade_r": -1.0104,
+        "buy_trades": 6,
+        "buy_expectancy_r": -0.0165,
+        "sell_trades": 5,
+        "sell_expectancy_r": -0.3537,
+        "positive_years": 0,
+        "total_years": 1,
+        "yearly_r": {
+          "2026": -1.87
+        }
+      }
+    },
+    "0.30": {
+      "is_train": {
+        "trades": 339,
+        "win_rate_pct": 37.76,
+        "sum_r": 44.069,
+        "expectancy_r": 0.13,
+        "t_stat": 1.42,
+        "profit_factor": 1.2537,
+        "max_dd_r": 19.5762,
+        "max_losing_streak": 12,
+        "max_concurrent": 2,
+        "worst_trade_r": -1.1555,
+        "buy_trades": 209,
+        "buy_expectancy_r": 0.1483,
+        "sell_trades": 130,
+        "sell_expectancy_r": 0.1005,
+        "positive_years": 6,
+        "total_years": 9,
+        "yearly_r": {
+          "2016": 17.27,
+          "2017": -0.4,
+          "2018": -11.64,
+          "2019": 9.43,
+          "2020": 7.5,
+          "2021": -7.07,
+          "2022": 11.82,
+          "2023": 1.57,
+          "2024": 15.59
+        }
+      },
+      "is_val_2025": {
+        "trades": 51,
+        "win_rate_pct": 43.14,
+        "sum_r": 24.2304,
+        "expectancy_r": 0.4751,
+        "t_stat": 1.788,
+        "profit_factor": 2.0159,
+        "max_dd_r": 7.4499,
+        "max_losing_streak": 7,
+        "max_concurrent": 2,
+        "worst_trade_r": -1.0419,
+        "buy_trades": 47,
+        "buy_expectancy_r": 0.3734,
+        "sell_trades": 4,
+        "sell_expectancy_r": 1.6707,
+        "positive_years": 1,
+        "total_years": 1,
+        "yearly_r": {
+          "2025": 24.23
+        }
+      },
+      "oos_2026": {
+        "trades": 11,
+        "win_rate_pct": 36.36,
+        "sum_r": -1.9934,
+        "expectancy_r": -0.1812,
+        "t_stat": -0.631,
+        "profit_factor": 0.6446,
+        "max_dd_r": 3.367,
+        "max_losing_streak": 3,
+        "max_concurrent": 2,
+        "worst_trade_r": -1.0206,
+        "buy_trades": 6,
+        "buy_expectancy_r": -0.0302,
+        "sell_trades": 5,
+        "sell_expectancy_r": -0.3624,
+        "positive_years": 0,
+        "total_years": 1,
+        "yearly_r": {
+          "2026": -1.99
+        }
+      }
+    }
+  },
+  "pure_pac_4_max1": {
+    "is_train": {
+      "trades": 210,
+      "win_rate_pct": 33.81,
+      "sum_r": 46.2359,
+      "expectancy_r": 0.2202,
+      "t_stat": 1.687,
+      "profit_factor": 1.4326,
+      "max_dd_r": 12.3146,
+      "max_losing_streak": 12,
+      "max_concurrent": 1,
+      "worst_trade_r": -1.0566,
+      "buy_trades": 129,
+      "buy_expectancy_r": 0.1924,
+      "sell_trades": 81,
+      "sell_expectancy_r": 0.2644,
+      "positive_years": 7,
+      "total_years": 9,
+      "yearly_r": {
+        "2016": 10.03,
+        "2017": 1.97,
+        "2018": -2.57,
+        "2019": 3.95,
+        "2020": 6.92,
+        "2021": -6.33,
+        "2022": 11.16,
+        "2023": 8.03,
+        "2024": 13.07
+      }
+    },
+    "is_val_2025": {
+      "trades": 35,
+      "win_rate_pct": 40.0,
+      "sum_r": 10.6966,
+      "expectancy_r": 0.3056,
+      "t_stat": 1.071,
+      "profit_factor": 1.6067,
+      "max_dd_r": 8.5281,
+      "max_losing_streak": 8,
+      "max_concurrent": 1,
+      "worst_trade_r": -1.0072,
+      "buy_trades": 33,
+      "buy_expectancy_r": 0.2397,
+      "sell_trades": 2,
+      "sell_expectancy_r": 1.3938,
+      "positive_years": 1,
+      "total_years": 1,
+      "yearly_r": {
+        "2025": 10.7
+      }
+    },
+    "oos_2026": {
+      "trades": 8,
+      "win_rate_pct": 25.0,
+      "sum_r": -2.9797,
+      "expectancy_r": -0.3725,
+      "t_stat": -1.012,
+      "profit_factor": 0.4543,
+      "max_dd_r": 4.4574,
+      "max_losing_streak": 5,
+      "max_concurrent": 1,
+      "worst_trade_r": -1.0035,
+      "buy_trades": 5,
+      "buy_expectancy_r": -0.1054,
+      "sell_trades": 3,
+      "sell_expectancy_r": -0.8176,
+      "positive_years": 0,
+      "total_years": 1,
+      "yearly_r": {
+        "2026": -2.98
+      }
+    }
+  },
+  "by_module_base_005": {
+    "M15_CTRL": {
+      "is_train": {
+        "trades": 45,
+        "win_rate_pct": 40.0,
+        "sum_r": 8.3674,
+        "expectancy_r": 0.1859,
+        "t_stat": 0.838,
+        "profit_factor": 1.3052,
+        "max_dd_r": 6.3601,
+        "max_losing_streak": 4,
+        "max_concurrent": 1,
+        "worst_trade_r": -1.0298,
+        "buy_trades": 26,
+        "buy_expectancy_r": 0.1392,
+        "sell_trades": 19,
+        "sell_expectancy_r": 0.2499,
+        "positive_years": 5,
+        "total_years": 9,
+        "yearly_r": {
+          "2016": -4.05,
+          "2017": -0.12,
+          "2018": 0.9,
+          "2019": 2.87,
+          "2020": 1.97,
+          "2021": 1.97,
+          "2022": -0.06,
+          "2023": -0.07,
+          "2024": 4.97
+        }
+      },
+      "is_val_2025": {
+        "trades": 5,
+        "win_rate_pct": 40.0,
+        "sum_r": 0.9733,
+        "expectancy_r": 0.1947,
+        "t_stat": 0.265,
+        "profit_factor": 1.3226,
+        "max_dd_r": 3.0171,
+        "max_losing_streak": 3,
+        "max_concurrent": 1,
+        "worst_trade_r": -1.0072,
+        "buy_trades": 5,
+        "buy_expectancy_r": 0.1947,
+        "sell_trades": 0,
+        "sell_expectancy_r": 0.0,
+        "positive_years": 1,
+        "total_years": 1,
+        "yearly_r": {
+          "2025": 0.97
+        }
+      }
+    },
+    "M30_CTRL": {
+      "is_train": {
+        "trades": 22,
+        "win_rate_pct": 36.36,
+        "sum_r": -3.3578,
+        "expectancy_r": -0.1526,
+        "t_stat": -0.573,
+        "profit_factor": 0.7093,
+        "max_dd_r": 8.4202,
+        "max_losing_streak": 9,
+        "max_concurrent": 1,
+        "worst_trade_r": -1.0117,
+        "buy_trades": 13,
+        "buy_expectancy_r": 0.271,
+        "sell_trades": 9,
+        "sell_expectancy_r": -0.7645,
+        "positive_years": 3,
+        "total_years": 9,
+        "yearly_r": {
+          "2016": -1.52,
+          "2017": -0.73,
+          "2018": 6.54,
+          "2019": 0.06,
+          "2020": 0.68,
+          "2021": -3.83,
+          "2022": -2.97,
+          "2023": -1.01,
+          "2024": -0.59
+        }
+      },
+      "is_val_2025": {
+        "trades": 5,
+        "win_rate_pct": 40.0,
+        "sum_r": 2.2539,
+        "expectancy_r": 0.4508,
+        "t_stat": 0.709,
+        "profit_factor": 2.5366,
+        "max_dd_r": 1.4332,
+        "max_losing_streak": 2,
+        "max_concurrent": 1,
+        "worst_trade_r": -0.8354,
+        "buy_trades": 5,
+        "buy_expectancy_r": 0.4508,
+        "sell_trades": 0,
+        "sell_expectancy_r": 0.0,
+        "positive_years": 1,
+        "total_years": 1,
+        "yearly_r": {
+          "2025": 2.25
+        }
+      }
+    },
+    "M15_PIV": {
+      "is_train": {
+        "trades": 104,
+        "win_rate_pct": 27.88,
+        "sum_r": 30.9931,
+        "expectancy_r": 0.298,
+        "t_stat": 1.339,
+        "profit_factor": 1.5991,
+        "max_dd_r": 14.3014,
+        "max_losing_streak": 10,
+        "max_concurrent": 1,
+        "worst_trade_r": -1.0566,
+        "buy_trades": 65,
+        "buy_expectancy_r": 0.0873,
+        "sell_trades": 39,
+        "sell_expectancy_r": 0.6492,
+        "positive_years": 5,
+        "total_years": 9,
+        "yearly_r": {
+          "2016": 15.23,
+          "2017": 0.5,
+          "2018": -6.01,
+          "2019": -0.36,
+          "2020": -0.3,
+          "2021": -5.58,
+          "2022": 14.9,
+          "2023": 7.05,
+          "2024": 5.57
+        }
+      },
+      "is_val_2025": {
+        "trades": 22,
+        "win_rate_pct": 40.91,
+        "sum_r": 8.9312,
+        "expectancy_r": 0.406,
+        "t_stat": 1.017,
+        "profit_factor": 1.7793,
+        "max_dd_r": 5.498,
+        "max_losing_streak": 6,
+        "max_concurrent": 1,
+        "worst_trade_r": -1.0071,
+        "buy_trades": 21,
+        "buy_expectancy_r": 0.2528,
+        "sell_trades": 1,
+        "sell_expectancy_r": 3.6231,
+        "positive_years": 1,
+        "total_years": 1,
+        "yearly_r": {
+          "2025": 8.93
+        }
+      },
+      "oos_2026": {
+        "trades": 8,
+        "win_rate_pct": 25.0,
+        "sum_r": -2.9797,
+        "expectancy_r": -0.3725,
+        "t_stat": -1.012,
+        "profit_factor": 0.4543,
+        "max_dd_r": 4.4574,
+        "max_losing_streak": 5,
+        "max_concurrent": 1,
+        "worst_trade_r": -1.0035,
+        "buy_trades": 5,
+        "buy_expectancy_r": -0.1054,
+        "sell_trades": 3,
+        "sell_expectancy_r": -0.8176,
+        "positive_years": 0,
+        "total_years": 1,
+        "yearly_r": {
+          "2026": -2.98
+        }
+      }
+    },
+    "M30_PIV": {
+      "is_train": {
+        "trades": 57,
+        "win_rate_pct": 42.11,
+        "sum_r": 15.8095,
+        "expectancy_r": 0.2774,
+        "t_stat": 1.368,
+        "profit_factor": 1.6663,
+        "max_dd_r": 4.6167,
+        "max_losing_streak": 4,
+        "max_concurrent": 1,
+        "worst_trade_r": -1.0134,
+        "buy_trades": 36,
+        "buy_expectancy_r": 0.5303,
+        "sell_trades": 21,
+        "sell_expectancy_r": -0.1563,
+        "positive_years": 6,
+        "total_years": 9,
+        "yearly_r": {
+          "2016": -2.06,
+          "2017": 2.79,
+          "2018": -4.62,
+          "2019": 10.17,
+          "2020": 3.97,
+          "2021": 1.87,
+          "2022": -0.49,
+          "2023": 2.06,
+          "2024": 2.11
+        }
+      },
+      "is_val_2025": {
+        "trades": 8,
+        "win_rate_pct": 37.5,
+        "sum_r": 7.2482,
+        "expectancy_r": 0.906,
+        "t_stat": 0.809,
+        "profit_factor": 2.7029,
+        "max_dd_r": 4.2005,
+        "max_losing_streak": 3,
+        "max_concurrent": 1,
+        "worst_trade_r": -1.0047,
+        "buy_trades": 6,
+        "buy_expectancy_r": 0.7434,
+        "sell_trades": 2,
+        "sell_expectancy_r": 1.3938,
+        "positive_years": 1,
+        "total_years": 1,
+        "yearly_r": {
+          "2025": 7.25
+        }
+      }
+    },
+    "H1_PDHL": {
+      "is_train": {
+        "trades": 111,
+        "win_rate_pct": 47.75,
+        "sum_r": 28.9636,
+        "expectancy_r": 0.2609,
+        "t_stat": 1.707,
+        "profit_factor": 1.6355,
+        "max_dd_r": 5.858,
+        "max_losing_streak": 5,
+        "max_concurrent": 1,
+        "worst_trade_r": -1.0413,
+        "buy_trades": 69,
+        "buy_expectancy_r": 0.3098,
+        "sell_trades": 42,
+        "sell_expectancy_r": 0.1807,
+        "positive_years": 7,
+        "total_years": 9,
+        "yearly_r": {
+          "2016": 15.33,
+          "2017": 3.29,
+          "2018": -4.35,
+          "2019": 1.66,
+          "2020": 4.3,
+          "2021": 0.26,
+          "2022": 3.99,
+          "2023": -2.14,
+          "2024": 6.61
+        }
+      },
+      "is_val_2025": {
+        "trades": 11,
+        "win_rate_pct": 54.55,
+        "sum_r": 7.4198,
+        "expectancy_r": 0.6745,
+        "t_stat": 1.469,
+        "profit_factor": 3.5522,
+        "max_dd_r": 1.5715,
+        "max_losing_streak": 2,
+        "max_concurrent": 1,
+        "worst_trade_r": -1.0016,
+        "buy_trades": 10,
+        "buy_expectancy_r": 0.6768,
+        "sell_trades": 1,
+        "sell_expectancy_r": 0.6522,
+        "positive_years": 1,
+        "total_years": 1,
+        "yearly_r": {
+          "2025": 7.42
+        }
+      },
+      "oos_2026": {
+        "trades": 3,
+        "win_rate_pct": 66.67,
+        "sum_r": 1.1979,
+        "expectancy_r": 0.3993,
+        "t_stat": 1.676,
+        "profit_factor": 25.3625,
+        "max_dd_r": 0.0492,
+        "max_losing_streak": 1,
+        "max_concurrent": 1,
+        "worst_trade_r": -0.0492,
+        "buy_trades": 1,
+        "buy_expectancy_r": 0.4842,
+        "sell_trades": 2,
+        "sell_expectancy_r": 0.3568,
+        "positive_years": 1,
+        "total_years": 1,
+        "yearly_r": {
+          "2026": 1.2
+        }
+      }
+    }
+  }
+}

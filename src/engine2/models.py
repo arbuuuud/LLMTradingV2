@@ -249,10 +249,21 @@ class Engine2Config(BaseModel):
     dominant_body_ratio: float = Field(default=0.60, gt=0.0, lt=1.0)
     dominant_wick_ratio: float = Field(default=0.60, gt=0.0, lt=1.0)
     min_leg_out_atr: float = Field(default=0.50, ge=0.0)
-    min_base_candles: int = Field(default=1, ge=1, le=3)
-    max_base_candles: int = Field(default=3, ge=1, le=3)
+    min_base_candles: int = Field(default=1, ge=1, le=6)
+    max_base_candles: int = Field(default=3, ge=1, le=6)
     control_boundary_rule: ControlBoundaryRule = ControlBoundaryRule.BASE_ONLY
     require_leg_out_break_leg_in: bool = False
+
+    # Multi-Candle S&D + Hybrid Base (MT5-Calibrated, disabled by default for Wave 1/2/3 backward parity)
+    multi_candle_control: bool = False
+    max_leg_in_candles: int = Field(default=1, ge=1, le=5)
+    max_leg_out_candles: int = Field(default=1, ge=1, le=5)
+    multi_leg_min_body_ratio: float = Field(default=0.45, gt=0.0, lt=1.0)
+    min_leg_in_atr: float = Field(default=0.80, ge=0.0)
+    min_departure_base_mult: float = Field(default=1.20, ge=0.0)
+    allow_small_base: bool = False
+    small_base_max_atr: float = Field(default=0.60, ge=0.0)
+    small_base_max_leg_ratio: float = Field(default=0.55, ge=0.0)
 
     # Q3: Touch & Expiry
     reset_rule: ResetRule = ResetRule.R1
@@ -334,6 +345,37 @@ class Engine2Config(BaseModel):
         params.update(overrides)
         return cls(**params)
 
+    @classmethod
+    def mtf_calibrated(cls, timeframe: str = "M1", **overrides: Any) -> "Engine2Config":
+        """MT5-calibrated Multi-Candle S&D + Hybrid Base + Wick-to-Wick preset."""
+        params: dict[str, Any] = {
+            "timeframe": timeframe,
+            "multi_candle_control": True,
+            "max_leg_in_candles": 3,
+            "min_base_candles": 1,
+            "max_base_candles": 5,
+            "max_leg_out_candles": 3,
+            "dominant_body_ratio": 0.60,
+            "multi_leg_min_body_ratio": 0.45,
+            "dominant_wick_ratio": 0.60,
+            "allow_small_base": True,
+            "small_base_max_atr": 0.60,
+            "small_base_max_leg_ratio": 0.55,
+            "min_leg_in_atr": 0.80,
+            "min_leg_out_atr": 1.50,
+            "min_departure_base_mult": 1.20,
+            "control_boundary_rule": ControlBoundaryRule.BASE_ONLY,
+            "require_leg_out_break_leg_in": False,
+            "reset_rule": ResetRule.R3,
+            "max_touch": 3,
+            "wick_rule": WickRule.W_LOOSE,
+            "near_miss_rule": NearMissRule.M1_STRICT_OVERLAP,
+            "enable_closely": True,
+            "closely_fibo_rule": CloselyFiboRule.K4_F0_OFF,
+        }
+        params.update(overrides)
+        return cls(**params)
+
 
 @dataclass(slots=True)
 class Candle:
@@ -397,6 +439,9 @@ class ControlZone:
     r4_ready_bar: Optional[int] = None
 
     # Lifecycle & metadata (K4-B, Closely, Wick)
+    leg_in_cnt: int = 1
+    base_cnt: int = 1
+    leg_out_cnt: int = 1
     wick_swept_point: bool = False
     max_excursion_atr: float = 0.0
     near_miss_count: int = 0

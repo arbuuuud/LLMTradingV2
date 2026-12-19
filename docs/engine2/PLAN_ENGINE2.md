@@ -229,8 +229,23 @@
 
 ## 4. Roadmap Tahap Selanjutnya & Posisi Checkpoint Saat Ini
 
-**Posisi Saat Ini**: **`STAGE 3 GELOMBANG 2 SELESAI (HOLD — 0/3 Benchmark Positif; Perlu Evaluasi Logika Sebelum Wave 3).`**  
+**Posisi Saat Ini**: **`STAGE 3 GELOMBANG 3 SELESAI (`OOS HOLD`): `UNIFIED_PAC_5` Lulus `IS-Train` & `IS-Val 2025`, Negatif Tipis di `OOS 2026` (`11` trades, `-1.78R`).`**  
 **Branch Aktif**: `feat/engine2-stage3-wave2`  
+**Hasil Resmi Wave 3 Unified PAC (`src/engine2/unified_pac.py`, `src/engine2/kage_bunshin_unified.py`, `reports/engine2/unified_pac_results.json`)**:
+- **Arsitektur Terkunci (`Occam Uniform`, Prioritas `Control > Pivot > PDHL`, `MAX_2_PER_DIR`, `R8 Gap-Open`, anti same-bar TP)**:
+  - Guard Engine 1 + Anti-Chop: `D1 + H4 EMA50 & Slope`, `H4 Kaufman ER(20) >= 0.24`, `Freight-Train <= 1.8*ATR14`, `ATR_ratio < 1.45`, `Cooldown 2 bar`.
+  - Modul: `M15/M30 Control E3` (`leg=1.2`, `S07–19 UTC`), `M15/M30 Pivot Sweep` (`min_dep=1.5`, `S07–16 UTC`), & `H1 PDHL Sweep` (`S07–16 UTC`).
+- **Rekap Multi-Regime (`slip = 0.05 pt`)**:
+  - `IS-Train (2016–2024)`: `n=339` (`37.7/thn`), `WR=38.94%`, **`+80.78R`**, `Exp=+0.2383R` (`t=+2.45`), `PF=1.505`, `DD=13.48R`, `7/9` thn positif (`BUY=+0.2549R / SELL=+0.2115R`); tahan stress slippage **`6x` (`0.30 pt`)** (`+44.07R, PF=1.254`).
+  - `IS-Val (2025 frozen)`: `n=51`, `WR=43.14%`, **`+26.83R`**, `Exp=+0.5260R` (`t=+1.94`), `PF=2.161`, `DD=7.13R`, `BUY=+0.4205R(47) / SELL=+1.7657R(4)`.
+  - **`1x Final Sealed OOS (2026-01 s/d 2026-09-15)`**: `n=11`, `WR=36.36%`, **`-1.78R`**, `Exp=-0.1620R` (`t=-0.56`), `PF=0.677`, `DD=3.26R` (`H1_PDHL +1.20R (3t)`, `M15_PIV -2.98R (8t)`, modul Control `0t` karena volatilitas/whipsaw makro 2026) $\to$ Status otomatis **`OOS HOLD`** (tidak langsung promosi Stage 4 tanpa keputusan ulang).
+- **Perbandingan Alternatif Murni (`PURE_PAC_4`, `MAX_1_PER_DIR`, tanpa PDHL)**: `IS-Train n=210, +46.24R (PF=1.433)` | `IS-Val 2025 n=35, +10.70R (PF=1.607)` | `OOS 2026 n=8, -2.98R (PF=0.454)`.
+**Audit Kausal Pasca-Wave 2 & Perbaikan Lookahead (`simulator.py`)**:
+- **Perbaikan Bug Kritis Wave 1 (`touch_bar + 1`)**: `_eval_touch_horizon` & `run_placebo_mc_controls` di `src/engine2/simulator.py` direfaktor ke `_eval_zone_bounce_causal` (+ unit test kausal di `tests/engine2/test_simulator_and_determinism.py`) untuk mengecualikan `High/Low` pra-sentuh pada `touch_bar`. Setelah kausal penuh (`2016–2024`), fisika zona PAC tidak mengungguli `Placebo P95` (`M15: H1b=0.6510 vs P95=0.6552–0.6637`; `M30: 0.6264 vs 0.6949`; `H1: 0.6299 vs 0.6878`) — membuktikan margin Wave 1 sebelumnya bersumber dari bug lookahead `touch_bar`.
+- **Falsifikasi Empiris PAC (`IS-Train 2016–2024` & Frozen `IS-Val 2025`, `OOS 2026+` Tetap Disegel)**:
+  - *Option A* (`Bounded TradingArea`), *Option B* (`Control`-anchored), revisi definisi inti `C1..C4` (`Body Proximal`, `Midpoint`, `Pivot BOS Decision Point` Virgin `PROVEN`, `Flex Engulf`, `FVG+Control`), serta scalp `M5/M3/M1` semuanya menghasilkan expectancy negatif (`-0.07R` s/d `-0.31R`).
+  - Kombinasi terbaik kausal `H1_BRK_closelyT_R3_tr2.5 + M15_E3_H4EMA_rr2.0` (`IS-Train +42.09R`, `PF=1.214`, `9/9` thn) diuji **1x frozen** pada `IS-Val 2025` dan **gagal** (`n=50`, `-2.90R`, `-0.0580R`, `PF=0.888`, `SELL=-0.2840R`).
+- **Audit Kausal Engine 1 (`Kuadran 20-bar` & `VWAP`)**: Setelah membuang pengisian limit pra-bar `mid=close[i]` & lookahead swing `window=5`, `Kuadran 20-bar` (`-0.18R..-0.24R`) & `VWAP ±1.5σ` (`-0.04R..-0.17R`) negatif pada `IS-Train`. Yang layak diadopsi dari Engine 1 ke Engine 2 hanya blok proteksi & regime: `D1+H4 EMA50+Slope`, `Freight-Train Guard`, `OFF_HOURS halt + Cooldown`, & `Regime-Aware Exit` (`Sasuke` / `Trailing`).
 **Hasil & Artefak Gelombang 2 (`Q5 Entry & Fixed-Risk 1R`)**:
 - **Runner & Tests**: `src/engine2/kage_bunshin_wave2.py`, `tests/engine2/test_kage_bunshin_wave2.py`, `reports/engine2/wave2_results.json`, `reports/engine2_kage_bunshin_history.json`, & `data/project_state_engine2.json` (OOS `2026` tetap tersegel mutlak).
 - **Hasil Empiris (`38` clone × `3` Benchmark TP pada `IS-Train M5/M3/M1` + `IS-Val 2025` + Fraktal `M30`)**:

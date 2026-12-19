@@ -332,4 +332,48 @@ def test_p2_opposing_partial_preserves_fixed_tp_in_non_runner_mode() -> None:
     assert [tr.exit_reason for tr in sim.trades if tr.layer_idx in (2, 3) and tr.exit_bar == 14] == ["TP", "TP"]
 
 
+def test_eval_touch_horizon_is_strictly_causal_no_touch_bar_lookahead() -> None:
+    """Pre-touch High/Low on touch_bar must NOT count as a bounce; only touch_bar+1.. may bounce."""
+    from src.engine2.models import ControlStatus, ControlType, ControlZone
+    from src.engine2.simulator import _eval_touch_horizon
+
+    ctrl = ControlZone(
+        control_id=1,
+        control_type=ControlType.RBR,
+        birth_bar=1,
+        birth_minute=1,
+        leg_in_bar=0,
+        base_start_bar=0,
+        base_end_bar=1,
+        leg_out_bar=1,
+        proximal=2600.0,
+        distal=2598.0,
+        base_width=2.0,
+        atr_birth=2.0,
+        status=ControlStatus.PROVEN,
+        point=2598.0,
+    )
+    # Bar 0 (touch_bar=0): opened high at 2605, fell to touch proximal=2600, closed 2599.5 (above distal=2598)
+    # Bar 1: immediately breaks close=2597.5 < distal=2598.0 without bouncing.
+    candles = [
+        Candle(0, 0, 2604.0, 2605.0, 2599.5, 2599.5, 0.20, 2.0, 0),
+        Candle(1, 1, 2599.5, 2599.8, 2597.0, 2597.5, 0.20, 2.0, 1),
+    ]
+    won_1b, won_1a = _eval_touch_horizon(candles, ctrl, touch_bar=0, boundary=2598.0, max_horizon_bars=10)
+    assert won_1b is False
+    assert won_1a is False
+
+    # If Bar 1 genuinely bounces +2.5 >= target_1b=2.0 and >= base_width=2.0, both must pass.
+    candles_bounce = [
+        Candle(0, 0, 2604.0, 2605.0, 2599.5, 2599.5, 0.20, 2.0, 0),
+        Candle(1, 1, 2599.5, 2602.5, 2599.0, 2602.0, 0.20, 2.0, 1),
+    ]
+    won_1b_ok, won_1a_ok = _eval_touch_horizon(
+        candles_bounce, ctrl, touch_bar=0, boundary=2598.0, max_horizon_bars=10
+    )
+    assert won_1b_ok is True
+    assert won_1a_ok is True
+
+
+
 

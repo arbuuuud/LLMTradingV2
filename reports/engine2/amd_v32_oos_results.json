@@ -1,0 +1,852 @@
+{
+  "study": "Engine 2 AMD v3.2 Frozen OOS 2026 Check (Post-M5-Boundary-Fix, 0.05/0.15/0.30)",
+  "year": 2026,
+  "by_slippage": {
+    "0.05": {
+      "V7_W6_DIRECT": {
+        "TREND_S3_H4_TR3_G": {
+          "trades": 11,
+          "win_rate": 0.2727,
+          "net_r": 0.7151,
+          "exp_r": 0.065,
+          "pf": 1.096,
+          "max_dd_r": 5.4707,
+          "t_stat": 0.11,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.25,
+            "net_r": 1.442,
+            "exp_r": 0.3605,
+            "pf": 1.477,
+            "max_dd_r": 3.0246,
+            "t_stat": 0.26
+          },
+          "sell": {
+            "trades": 7,
+            "win_rate": 0.2857,
+            "net_r": -0.7269,
+            "exp_r": -0.1038,
+            "pf": 0.837,
+            "max_dd_r": 2.4461,
+            "t_stat": -0.16
+          }
+        },
+        "JUDAS_S3_H4_TR3_G": {
+          "trades": 8,
+          "win_rate": 0.0,
+          "net_r": -8.0582,
+          "exp_r": -1.0073,
+          "pf": 0.0,
+          "max_dd_r": 8.0582,
+          "t_stat": -654.11,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.0,
+            "net_r": -4.0292,
+            "exp_r": -1.0073,
+            "pf": 0.0,
+            "max_dd_r": 4.0292,
+            "t_stat": -358.01
+          },
+          "sell": {
+            "trades": 4,
+            "win_rate": 0.0,
+            "net_r": -4.029,
+            "exp_r": -1.0073,
+            "pf": 0.0,
+            "max_dd_r": 4.029,
+            "t_stat": -567.56
+          }
+        }
+      },
+      "V7_W12_DIRECT": {
+        "TREND_S3_H4_TR3_G": {
+          "trades": 11,
+          "win_rate": 0.2727,
+          "net_r": 0.7151,
+          "exp_r": 0.065,
+          "pf": 1.096,
+          "max_dd_r": 5.4707,
+          "t_stat": 0.11,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.25,
+            "net_r": 1.442,
+            "exp_r": 0.3605,
+            "pf": 1.477,
+            "max_dd_r": 3.0246,
+            "t_stat": 0.26
+          },
+          "sell": {
+            "trades": 7,
+            "win_rate": 0.2857,
+            "net_r": -0.7269,
+            "exp_r": -0.1038,
+            "pf": 0.837,
+            "max_dd_r": 2.4461,
+            "t_stat": -0.16
+          }
+        },
+        "JUDAS_S3_H4_TR3_G": {
+          "trades": 8,
+          "win_rate": 0.0,
+          "net_r": -8.0582,
+          "exp_r": -1.0073,
+          "pf": 0.0,
+          "max_dd_r": 8.0582,
+          "t_stat": -654.11,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.0,
+            "net_r": -4.0292,
+            "exp_r": -1.0073,
+            "pf": 0.0,
+            "max_dd_r": 4.0292,
+            "t_stat": -358.01
+          },
+          "sell": {
+            "trades": 4,
+            "win_rate": 0.0,
+            "net_r": -4.029,
+            "exp_r": -1.0073,
+            "pf": 0.0,
+            "max_dd_r": 4.029,
+            "t_stat": -567.56
+          }
+        }
+      },
+      "V7_W18_DIRECT": {
+        "TREND_S3_H4_TR3_G": {
+          "trades": 11,
+          "win_rate": 0.2727,
+          "net_r": 0.7151,
+          "exp_r": 0.065,
+          "pf": 1.096,
+          "max_dd_r": 5.4707,
+          "t_stat": 0.11,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.25,
+            "net_r": 1.442,
+            "exp_r": 0.3605,
+            "pf": 1.477,
+            "max_dd_r": 3.0246,
+            "t_stat": 0.26
+          },
+          "sell": {
+            "trades": 7,
+            "win_rate": 0.2857,
+            "net_r": -0.7269,
+            "exp_r": -0.1038,
+            "pf": 0.837,
+            "max_dd_r": 2.4461,
+            "t_stat": -0.16
+          }
+        },
+        "JUDAS_S3_H4_TR3_G": {
+          "trades": 8,
+          "win_rate": 0.0,
+          "net_r": -8.0582,
+          "exp_r": -1.0073,
+          "pf": 0.0,
+          "max_dd_r": 8.0582,
+          "t_stat": -654.11,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.0,
+            "net_r": -4.0292,
+            "exp_r": -1.0073,
+            "pf": 0.0,
+            "max_dd_r": 4.0292,
+            "t_stat": -358.01
+          },
+          "sell": {
+            "trades": 4,
+            "win_rate": 0.0,
+            "net_r": -4.029,
+            "exp_r": -1.0073,
+            "pf": 0.0,
+            "max_dd_r": 4.029,
+            "t_stat": -567.56
+          }
+        }
+      },
+      "V7_W12_MANIP_ONLY": {
+        "TREND_S3_H4_TR3_G": {
+          "trades": 9,
+          "win_rate": 0.3333,
+          "net_r": 1.8199,
+          "exp_r": 0.2022,
+          "pf": 1.333,
+          "max_dd_r": 3.4568,
+          "t_stat": 0.3,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.25,
+            "net_r": 1.449,
+            "exp_r": 0.3622,
+            "pf": 1.48,
+            "max_dd_r": 3.0176,
+            "t_stat": 0.26
+          },
+          "sell": {
+            "trades": 5,
+            "win_rate": 0.4,
+            "net_r": 0.371,
+            "exp_r": 0.0742,
+            "pf": 1.151,
+            "max_dd_r": 1.4421,
+            "t_stat": 0.11
+          }
+        },
+        "JUDAS_S3_H4_TR3_G": {
+          "trades": 8,
+          "win_rate": 0.0,
+          "net_r": -8.0612,
+          "exp_r": -1.0076,
+          "pf": 0.0,
+          "max_dd_r": 8.0612,
+          "t_stat": -590.06,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.0,
+            "net_r": -4.0292,
+            "exp_r": -1.0073,
+            "pf": 0.0,
+            "max_dd_r": 4.0292,
+            "t_stat": -358.01
+          },
+          "sell": {
+            "trades": 4,
+            "win_rate": 0.0,
+            "net_r": -4.032,
+            "exp_r": -1.008,
+            "pf": 0.0,
+            "max_dd_r": 4.032,
+            "t_stat": -425.51
+          }
+        }
+      },
+      "V7_W18_MANIP_ONLY": {
+        "TREND_S3_H4_TR3_G": {
+          "trades": 9,
+          "win_rate": 0.3333,
+          "net_r": 1.8199,
+          "exp_r": 0.2022,
+          "pf": 1.333,
+          "max_dd_r": 3.4568,
+          "t_stat": 0.3,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.25,
+            "net_r": 1.449,
+            "exp_r": 0.3622,
+            "pf": 1.48,
+            "max_dd_r": 3.0176,
+            "t_stat": 0.26
+          },
+          "sell": {
+            "trades": 5,
+            "win_rate": 0.4,
+            "net_r": 0.371,
+            "exp_r": 0.0742,
+            "pf": 1.151,
+            "max_dd_r": 1.4421,
+            "t_stat": 0.11
+          }
+        },
+        "JUDAS_S3_H4_TR3_G": {
+          "trades": 10,
+          "win_rate": 0.0,
+          "net_r": -10.0655,
+          "exp_r": -1.0066,
+          "pf": 0.0,
+          "max_dd_r": 10.0655,
+          "t_stat": -769.91,
+          "buy": {
+            "trades": 5,
+            "win_rate": 0.0,
+            "net_r": -5.0326,
+            "exp_r": -1.0065,
+            "pf": 0.0,
+            "max_dd_r": 5.0326,
+            "t_stat": -434.43
+          },
+          "sell": {
+            "trades": 5,
+            "win_rate": 0.0,
+            "net_r": -5.033,
+            "exp_r": -1.0066,
+            "pf": 0.0,
+            "max_dd_r": 5.033,
+            "t_stat": -660.46
+          }
+        }
+      }
+    },
+    "0.15": {
+      "V7_W6_DIRECT": {
+        "TREND_S3_H4_TR3_G": {
+          "trades": 11,
+          "win_rate": 0.2727,
+          "net_r": 0.5347,
+          "exp_r": 0.0486,
+          "pf": 1.071,
+          "max_dd_r": 5.5466,
+          "t_stat": 0.08,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.25,
+            "net_r": 1.3554,
+            "exp_r": 0.3389,
+            "pf": 1.441,
+            "max_dd_r": 3.0725,
+            "t_stat": 0.25
+          },
+          "sell": {
+            "trades": 7,
+            "win_rate": 0.2857,
+            "net_r": -0.8207,
+            "exp_r": -0.1172,
+            "pf": 0.818,
+            "max_dd_r": 2.4741,
+            "t_stat": -0.19
+          }
+        },
+        "JUDAS_S3_H4_TR3_G": {
+          "trades": 8,
+          "win_rate": 0.0,
+          "net_r": -8.1714,
+          "exp_r": -1.0214,
+          "pf": 0.0,
+          "max_dd_r": 8.1714,
+          "t_stat": -228.48,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.0,
+            "net_r": -4.0858,
+            "exp_r": -1.0214,
+            "pf": 0.0,
+            "max_dd_r": 4.0858,
+            "t_stat": -125.37
+          },
+          "sell": {
+            "trades": 4,
+            "win_rate": 0.0,
+            "net_r": -4.0856,
+            "exp_r": -1.0214,
+            "pf": 0.0,
+            "max_dd_r": 4.0856,
+            "t_stat": -197.0
+          }
+        }
+      },
+      "V7_W12_DIRECT": {
+        "TREND_S3_H4_TR3_G": {
+          "trades": 11,
+          "win_rate": 0.2727,
+          "net_r": 0.5347,
+          "exp_r": 0.0486,
+          "pf": 1.071,
+          "max_dd_r": 5.5466,
+          "t_stat": 0.08,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.25,
+            "net_r": 1.3554,
+            "exp_r": 0.3389,
+            "pf": 1.441,
+            "max_dd_r": 3.0725,
+            "t_stat": 0.25
+          },
+          "sell": {
+            "trades": 7,
+            "win_rate": 0.2857,
+            "net_r": -0.8207,
+            "exp_r": -0.1172,
+            "pf": 0.818,
+            "max_dd_r": 2.4741,
+            "t_stat": -0.19
+          }
+        },
+        "JUDAS_S3_H4_TR3_G": {
+          "trades": 8,
+          "win_rate": 0.0,
+          "net_r": -8.1714,
+          "exp_r": -1.0214,
+          "pf": 0.0,
+          "max_dd_r": 8.1714,
+          "t_stat": -228.48,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.0,
+            "net_r": -4.0858,
+            "exp_r": -1.0214,
+            "pf": 0.0,
+            "max_dd_r": 4.0858,
+            "t_stat": -125.37
+          },
+          "sell": {
+            "trades": 4,
+            "win_rate": 0.0,
+            "net_r": -4.0856,
+            "exp_r": -1.0214,
+            "pf": 0.0,
+            "max_dd_r": 4.0856,
+            "t_stat": -197.0
+          }
+        }
+      },
+      "V7_W18_DIRECT": {
+        "TREND_S3_H4_TR3_G": {
+          "trades": 11,
+          "win_rate": 0.2727,
+          "net_r": 0.5347,
+          "exp_r": 0.0486,
+          "pf": 1.071,
+          "max_dd_r": 5.5466,
+          "t_stat": 0.08,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.25,
+            "net_r": 1.3554,
+            "exp_r": 0.3389,
+            "pf": 1.441,
+            "max_dd_r": 3.0725,
+            "t_stat": 0.25
+          },
+          "sell": {
+            "trades": 7,
+            "win_rate": 0.2857,
+            "net_r": -0.8207,
+            "exp_r": -0.1172,
+            "pf": 0.818,
+            "max_dd_r": 2.4741,
+            "t_stat": -0.19
+          }
+        },
+        "JUDAS_S3_H4_TR3_G": {
+          "trades": 8,
+          "win_rate": 0.0,
+          "net_r": -8.1714,
+          "exp_r": -1.0214,
+          "pf": 0.0,
+          "max_dd_r": 8.1714,
+          "t_stat": -228.48,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.0,
+            "net_r": -4.0858,
+            "exp_r": -1.0214,
+            "pf": 0.0,
+            "max_dd_r": 4.0858,
+            "t_stat": -125.37
+          },
+          "sell": {
+            "trades": 4,
+            "win_rate": 0.0,
+            "net_r": -4.0856,
+            "exp_r": -1.0214,
+            "pf": 0.0,
+            "max_dd_r": 4.0856,
+            "t_stat": -197.0
+          }
+        }
+      },
+      "V7_W12_MANIP_ONLY": {
+        "TREND_S3_H4_TR3_G": {
+          "trades": 9,
+          "win_rate": 0.3333,
+          "net_r": 1.672,
+          "exp_r": 0.1858,
+          "pf": 1.302,
+          "max_dd_r": 3.5056,
+          "t_stat": 0.28,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.25,
+            "net_r": 1.3759,
+            "exp_r": 0.344,
+            "pf": 1.451,
+            "max_dd_r": 3.0521,
+            "t_stat": 0.25
+          },
+          "sell": {
+            "trades": 5,
+            "win_rate": 0.4,
+            "net_r": 0.2961,
+            "exp_r": 0.0592,
+            "pf": 1.119,
+            "max_dd_r": 1.4622,
+            "t_stat": 0.09
+          }
+        },
+        "JUDAS_S3_H4_TR3_G": {
+          "trades": 8,
+          "win_rate": 0.0,
+          "net_r": -8.1798,
+          "exp_r": -1.0225,
+          "pf": 0.0,
+          "max_dd_r": 8.1798,
+          "t_stat": -206.58,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.0,
+            "net_r": -4.0858,
+            "exp_r": -1.0214,
+            "pf": 0.0,
+            "max_dd_r": 4.0858,
+            "t_stat": -125.37
+          },
+          "sell": {
+            "trades": 4,
+            "win_rate": 0.0,
+            "net_r": -4.0941,
+            "exp_r": -1.0235,
+            "pf": 0.0,
+            "max_dd_r": 4.0941,
+            "t_stat": -148.94
+          }
+        }
+      },
+      "V7_W18_MANIP_ONLY": {
+        "TREND_S3_H4_TR3_G": {
+          "trades": 9,
+          "win_rate": 0.3333,
+          "net_r": 1.672,
+          "exp_r": 0.1858,
+          "pf": 1.302,
+          "max_dd_r": 3.5056,
+          "t_stat": 0.28,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.25,
+            "net_r": 1.3759,
+            "exp_r": 0.344,
+            "pf": 1.451,
+            "max_dd_r": 3.0521,
+            "t_stat": 0.25
+          },
+          "sell": {
+            "trades": 5,
+            "win_rate": 0.4,
+            "net_r": 0.2961,
+            "exp_r": 0.0592,
+            "pf": 1.119,
+            "max_dd_r": 1.4622,
+            "t_stat": 0.09
+          }
+        },
+        "JUDAS_S3_H4_TR3_G": {
+          "trades": 10,
+          "win_rate": 0.0,
+          "net_r": -10.1932,
+          "exp_r": -1.0193,
+          "pf": 0.0,
+          "max_dd_r": 10.1932,
+          "t_stat": -268.48,
+          "buy": {
+            "trades": 5,
+            "win_rate": 0.0,
+            "net_r": -5.0958,
+            "exp_r": -1.0192,
+            "pf": 0.0,
+            "max_dd_r": 5.0958,
+            "t_stat": -151.87
+          },
+          "sell": {
+            "trades": 5,
+            "win_rate": 0.0,
+            "net_r": -5.0974,
+            "exp_r": -1.0195,
+            "pf": 0.0,
+            "max_dd_r": 5.0974,
+            "t_stat": -229.03
+          }
+        }
+      }
+    },
+    "0.30": {
+      "V7_W6_DIRECT": {
+        "TREND_S3_H4_TR3_G": {
+          "trades": 11,
+          "win_rate": 0.2727,
+          "net_r": 0.2708,
+          "exp_r": 0.0246,
+          "pf": 1.035,
+          "max_dd_r": 5.6568,
+          "t_stat": 0.04,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.25,
+            "net_r": 1.2294,
+            "exp_r": 0.3073,
+            "pf": 1.391,
+            "max_dd_r": 3.1415,
+            "t_stat": 0.23
+          },
+          "sell": {
+            "trades": 7,
+            "win_rate": 0.2857,
+            "net_r": -0.9586,
+            "exp_r": -0.1369,
+            "pf": 0.791,
+            "max_dd_r": 2.5154,
+            "t_stat": -0.22
+          }
+        },
+        "JUDAS_S3_H4_TR3_G": {
+          "trades": 8,
+          "win_rate": 0.0,
+          "net_r": -8.3335,
+          "exp_r": -1.0417,
+          "pf": 0.0,
+          "max_dd_r": 8.3335,
+          "t_stat": -122.19,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.0,
+            "net_r": -4.1665,
+            "exp_r": -1.0416,
+            "pf": 0.0,
+            "max_dd_r": 4.1665,
+            "t_stat": -67.28
+          },
+          "sell": {
+            "trades": 4,
+            "win_rate": 0.0,
+            "net_r": -4.167,
+            "exp_r": -1.0417,
+            "pf": 0.0,
+            "max_dd_r": 4.167,
+            "t_stat": -104.45
+          }
+        }
+      },
+      "V7_W12_DIRECT": {
+        "TREND_S3_H4_TR3_G": {
+          "trades": 11,
+          "win_rate": 0.2727,
+          "net_r": 0.2708,
+          "exp_r": 0.0246,
+          "pf": 1.035,
+          "max_dd_r": 5.6568,
+          "t_stat": 0.04,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.25,
+            "net_r": 1.2294,
+            "exp_r": 0.3073,
+            "pf": 1.391,
+            "max_dd_r": 3.1415,
+            "t_stat": 0.23
+          },
+          "sell": {
+            "trades": 7,
+            "win_rate": 0.2857,
+            "net_r": -0.9586,
+            "exp_r": -0.1369,
+            "pf": 0.791,
+            "max_dd_r": 2.5154,
+            "t_stat": -0.22
+          }
+        },
+        "JUDAS_S3_H4_TR3_G": {
+          "trades": 8,
+          "win_rate": 0.0,
+          "net_r": -8.3335,
+          "exp_r": -1.0417,
+          "pf": 0.0,
+          "max_dd_r": 8.3335,
+          "t_stat": -122.19,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.0,
+            "net_r": -4.1665,
+            "exp_r": -1.0416,
+            "pf": 0.0,
+            "max_dd_r": 4.1665,
+            "t_stat": -67.28
+          },
+          "sell": {
+            "trades": 4,
+            "win_rate": 0.0,
+            "net_r": -4.167,
+            "exp_r": -1.0417,
+            "pf": 0.0,
+            "max_dd_r": 4.167,
+            "t_stat": -104.45
+          }
+        }
+      },
+      "V7_W18_DIRECT": {
+        "TREND_S3_H4_TR3_G": {
+          "trades": 11,
+          "win_rate": 0.2727,
+          "net_r": 0.2708,
+          "exp_r": 0.0246,
+          "pf": 1.035,
+          "max_dd_r": 5.6568,
+          "t_stat": 0.04,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.25,
+            "net_r": 1.2294,
+            "exp_r": 0.3073,
+            "pf": 1.391,
+            "max_dd_r": 3.1415,
+            "t_stat": 0.23
+          },
+          "sell": {
+            "trades": 7,
+            "win_rate": 0.2857,
+            "net_r": -0.9586,
+            "exp_r": -0.1369,
+            "pf": 0.791,
+            "max_dd_r": 2.5154,
+            "t_stat": -0.22
+          }
+        },
+        "JUDAS_S3_H4_TR3_G": {
+          "trades": 8,
+          "win_rate": 0.0,
+          "net_r": -8.3335,
+          "exp_r": -1.0417,
+          "pf": 0.0,
+          "max_dd_r": 8.3335,
+          "t_stat": -122.19,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.0,
+            "net_r": -4.1665,
+            "exp_r": -1.0416,
+            "pf": 0.0,
+            "max_dd_r": 4.1665,
+            "t_stat": -67.28
+          },
+          "sell": {
+            "trades": 4,
+            "win_rate": 0.0,
+            "net_r": -4.167,
+            "exp_r": -1.0417,
+            "pf": 0.0,
+            "max_dd_r": 4.167,
+            "t_stat": -104.45
+          }
+        }
+      },
+      "V7_W12_MANIP_ONLY": {
+        "TREND_S3_H4_TR3_G": {
+          "trades": 9,
+          "win_rate": 0.3333,
+          "net_r": 1.4548,
+          "exp_r": 0.1616,
+          "pf": 1.258,
+          "max_dd_r": 3.5766,
+          "t_stat": 0.25,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.25,
+            "net_r": 1.2687,
+            "exp_r": 0.3172,
+            "pf": 1.409,
+            "max_dd_r": 3.1021,
+            "t_stat": 0.23
+          },
+          "sell": {
+            "trades": 5,
+            "win_rate": 0.4,
+            "net_r": 0.1861,
+            "exp_r": 0.0372,
+            "pf": 1.073,
+            "max_dd_r": 1.4917,
+            "t_stat": 0.06
+          }
+        },
+        "JUDAS_S3_H4_TR3_G": {
+          "trades": 8,
+          "win_rate": 0.0,
+          "net_r": -8.3492,
+          "exp_r": -1.0437,
+          "pf": 0.0,
+          "max_dd_r": 8.3492,
+          "t_stat": -110.83,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.0,
+            "net_r": -4.1665,
+            "exp_r": -1.0416,
+            "pf": 0.0,
+            "max_dd_r": 4.1665,
+            "t_stat": -67.28
+          },
+          "sell": {
+            "trades": 4,
+            "win_rate": 0.0,
+            "net_r": -4.1827,
+            "exp_r": -1.0457,
+            "pf": 0.0,
+            "max_dd_r": 4.1827,
+            "t_stat": -79.88
+          }
+        }
+      },
+      "V7_W18_MANIP_ONLY": {
+        "TREND_S3_H4_TR3_G": {
+          "trades": 9,
+          "win_rate": 0.3333,
+          "net_r": 1.4548,
+          "exp_r": 0.1616,
+          "pf": 1.258,
+          "max_dd_r": 3.5766,
+          "t_stat": 0.25,
+          "buy": {
+            "trades": 4,
+            "win_rate": 0.25,
+            "net_r": 1.2687,
+            "exp_r": 0.3172,
+            "pf": 1.409,
+            "max_dd_r": 3.1021,
+            "t_stat": 0.23
+          },
+          "sell": {
+            "trades": 5,
+            "win_rate": 0.4,
+            "net_r": 0.1861,
+            "exp_r": 0.0372,
+            "pf": 1.073,
+            "max_dd_r": 1.4917,
+            "t_stat": 0.06
+          }
+        },
+        "JUDAS_S3_H4_TR3_G": {
+          "trades": 10,
+          "win_rate": 0.0,
+          "net_r": -10.3766,
+          "exp_r": -1.0377,
+          "pf": 0.0,
+          "max_dd_r": 10.3766,
+          "t_stat": -143.26,
+          "buy": {
+            "trades": 5,
+            "win_rate": 0.0,
+            "net_r": -5.1863,
+            "exp_r": -1.0373,
+            "pf": 0.0,
+            "max_dd_r": 5.1863,
+            "t_stat": -81.31
+          },
+          "sell": {
+            "trades": 5,
+            "win_rate": 0.0,
+            "net_r": -5.1903,
+            "exp_r": -1.0381,
+            "pf": 0.0,
+            "max_dd_r": 5.1903,
+            "t_stat": -121.27
+          }
+        }
+      }
+    }
+  }
+}
