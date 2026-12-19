@@ -17,11 +17,37 @@ _TF_POLARS_EVERY: dict[str, str] = {
     "M1": "1m",
     "M2": "2m",
     "M3": "3m",
+    "M4": "4m",
     "M5": "5m",
+    "M6": "6m",
+    "M7": "7m",
+    "M8": "8m",
+    "M9": "9m",
+    "M10": "10m",
+    "M11": "11m",
+    "M12": "12m",
+    "M13": "13m",
+    "M14": "14m",
     "M15": "15m",
     "M30": "30m",
     "H1": "1h",
 }
+
+ALL_MTF_M1_TO_M15: tuple[str, ...] = tuple(f"M{m}" for m in range(1, 16))
+
+
+def tf_to_minutes(timeframe: str) -> int:
+    """Convert Engine 2 timeframe label (e.g. 'M1'..'M15', 'M30', 'H1') to minutes."""
+    tf = timeframe.upper().strip()
+    if tf.startswith("M") and tf[1:].isdigit():
+        mins = int(tf[1:])
+        if mins >= 1:
+            return mins
+    if tf.startswith("H") and tf[1:].isdigit():
+        hrs = int(tf[1:])
+        if hrs >= 1:
+            return hrs * 60
+    raise ValueError(f"Unsupported timeframe: {timeframe!r}")
 
 _R25_DEFAULT_CANDIDATE_TFS: tuple[str, ...] = ("M1", "M3", "M5", "M15", "M30")
 

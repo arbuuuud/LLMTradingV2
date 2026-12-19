@@ -65,8 +65,14 @@ if [ "$IS_WINDOWS" = true ]; then
     }
 
     compile_file_win "LLMTradingBridge.mq5"
+    if [ -f "$BRIDGE_DIR/PAC_Visual_Backtester.mq5" ]; then
+        compile_file_win "PAC_Visual_Backtester.mq5"
+    fi
+    if [ -f "$BRIDGE_DIR/PAC_Engine2_Visual.mq5" ]; then
+        compile_file_win "PAC_Engine2_Visual.mq5"
+    fi
     echo "--------------------------------------------------------"
-    echo "✅ Compiled successfully into bridge/mt5/LLMTradingBridge.ex5"
+    echo "✅ Compiled successfully into bridge/mt5/"
     exit 0
 fi
 
@@ -75,7 +81,13 @@ echo "[Mode] Wine environment detected."
 
 # 1. Auto-detect WINE_BIN
 if [ -z "$WINE_BIN" ] || [ ! -x "$WINE_BIN" ]; then
-    if command -v wine64 &>/dev/null; then
+    if [ -x "/Applications/Wine Stable.app/Contents/Resources/wine/bin/wine" ] && [ -d "$HOME/mt5prefix" ]; then
+        WINE_BIN="/Applications/Wine Stable.app/Contents/Resources/wine/bin/wine"
+    elif [ -x "/Applications/MetaTrader 5.app/Contents/SharedSupport/wine/bin/wine64" ]; then
+        WINE_BIN="/Applications/MetaTrader 5.app/Contents/SharedSupport/wine/bin/wine64"
+    elif [ -x "/Applications/MetaTrader 5 2.app/Contents/SharedSupport/wine/bin/wine64" ]; then
+        WINE_BIN="/Applications/MetaTrader 5 2.app/Contents/SharedSupport/wine/bin/wine64"
+    elif command -v wine64 &>/dev/null; then
         WINE_BIN="$(command -v wine64)"
     elif command -v wine &>/dev/null; then
         WINE_BIN="$(command -v wine)"
@@ -96,6 +108,7 @@ echo "Using Wine: $WINE_BIN"
 if [ -z "$WINEPREFIX" ] || [ ! -d "$WINEPREFIX" ]; then
     PREFIX_CANDIDATES=(
         "$HOME/mt5prefix"
+        "$HOME/Library/Application Support/net.metaquotes.wine.metatrader5"
         "$HOME/.wine"
         "/root/mt5prefix"
         "/root/.wine"
@@ -180,6 +193,11 @@ compile_file "MQL5/Experts/LLMTradingV2/LLMTradingBridge.mq5"
 # Standalone Visual Backtester EA for Strategy Tester
 if [ -f "$MT5_DIR/MQL5/Experts/LLMTradingV2/PAC_Visual_Backtester.mq5" ]; then
     compile_file "MQL5/Experts/LLMTradingV2/PAC_Visual_Backtester.mq5"
+fi
+
+# Engine 2 PAC Visual Inspector EA
+if [ -f "$MT5_DIR/MQL5/Experts/LLMTradingV2/PAC_Engine2_Visual.mq5" ]; then
+    compile_file "MQL5/Experts/LLMTradingV2/PAC_Engine2_Visual.mq5"
 fi
 
 echo "--------------------------------------------------------"

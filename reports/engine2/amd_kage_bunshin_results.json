@@ -1,0 +1,2526 @@
+{
+  "study": "Engine 2 AMD (MTF RBR/DBD M1..M15 + EMA 8/21/125) Kage Bunshin",
+  "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "slippage_pts": 0.05,
+  "variants": {
+    "AMD_V1_EMA_M1": {
+      "is_train_2020_2024": {
+        "phase_share": {
+          "ACCUMULATION": 0.4162,
+          "MANIP_SPRING": 0.106,
+          "MANIP_UPTHRUST": 0.1048,
+          "DIST_BULL": 0.195,
+          "DIST_BEAR": 0.1778
+        },
+        "regime_separation": {
+          "ALL_BOUNCE": {
+            "hits": 17902,
+            "samples": 32055,
+            "rate": 0.5585
+          },
+          "ACC_BOUNCE": {
+            "hits": 7132,
+            "samples": 12843,
+            "rate": 0.5553
+          },
+          "MANIP_REVERSAL": {
+            "hits": 16955,
+            "samples": 50678,
+            "rate": 0.3346
+          },
+          "DIST_CONT": {
+            "hits": 29911,
+            "samples": 52896,
+            "rate": 0.5655
+          }
+        },
+        "strategies": {
+          "PAC_RANGE_ALL": {
+            "trades": 23170,
+            "win_rate": 0.376,
+            "net_r": -9567.6901,
+            "exp_r": -0.4129,
+            "pf": 0.577,
+            "max_dd_r": 9571.2994,
+            "t_stat": -42.0
+          },
+          "PAC_RANGE_ACC": {
+            "trades": 14856,
+            "win_rate": 0.37,
+            "net_r": -6398.528,
+            "exp_r": -0.4307,
+            "pf": 0.563,
+            "max_dd_r": 6401.8048,
+            "t_stat": -35.18
+          },
+          "PAC_RANGE_S2_ACC": {
+            "trades": 7824,
+            "win_rate": 0.3687,
+            "net_r": -3420.2638,
+            "exp_r": -0.4372,
+            "pf": 0.559,
+            "max_dd_r": 3421.9806,
+            "t_stat": -25.9
+          },
+          "SNIPER_ALL": {
+            "trades": 6314,
+            "win_rate": 0.3028,
+            "net_r": -3000.6033,
+            "exp_r": -0.4752,
+            "pf": 0.56,
+            "max_dd_r": 3003.7908,
+            "t_stat": -22.95
+          },
+          "SNIPER_DIST": {
+            "trades": 4647,
+            "win_rate": 0.3097,
+            "net_r": -2114.5225,
+            "exp_r": -0.455,
+            "pf": 0.576,
+            "max_dd_r": 2115.71,
+            "t_stat": -18.7
+          }
+        }
+      },
+      "is_val_2025": {
+        "phase_share": {
+          "ACCUMULATION": 0.4073,
+          "MANIP_SPRING": 0.111,
+          "MANIP_UPTHRUST": 0.1051,
+          "DIST_BULL": 0.2133,
+          "DIST_BEAR": 0.1633
+        },
+        "regime_separation": {
+          "ALL_BOUNCE": {
+            "hits": 4480,
+            "samples": 8237,
+            "rate": 0.5439
+          },
+          "ACC_BOUNCE": {
+            "hits": 1780,
+            "samples": 3268,
+            "rate": 0.5447
+          },
+          "MANIP_REVERSAL": {
+            "hits": 3485,
+            "samples": 10588,
+            "rate": 0.3291
+          },
+          "DIST_CONT": {
+            "hits": 6121,
+            "samples": 10612,
+            "rate": 0.5768
+          }
+        },
+        "strategies": {
+          "PAC_RANGE_ALL": {
+            "trades": 6325,
+            "win_rate": 0.3804,
+            "net_r": -2408.9074,
+            "exp_r": -0.3809,
+            "pf": 0.6,
+            "max_dd_r": 2415.8,
+            "t_stat": -20.35
+          },
+          "PAC_RANGE_ACC": {
+            "trades": 4104,
+            "win_rate": 0.3752,
+            "net_r": -1610.0654,
+            "exp_r": -0.3923,
+            "pf": 0.589,
+            "max_dd_r": 1615.2505,
+            "t_stat": -16.97
+          },
+          "PAC_RANGE_S2_ACC": {
+            "trades": 2141,
+            "win_rate": 0.3741,
+            "net_r": -848.7119,
+            "exp_r": -0.3964,
+            "pf": 0.586,
+            "max_dd_r": 853.8853,
+            "t_stat": -12.41
+          },
+          "SNIPER_ALL": {
+            "trades": 1765,
+            "win_rate": 0.3303,
+            "net_r": -614.1147,
+            "exp_r": -0.3479,
+            "pf": 0.655,
+            "max_dd_r": 623.3148,
+            "t_stat": -8.8
+          },
+          "SNIPER_DIST": {
+            "trades": 1289,
+            "win_rate": 0.3351,
+            "net_r": -432.8757,
+            "exp_r": -0.3358,
+            "pf": 0.666,
+            "max_dd_r": 442.9051,
+            "t_stat": -7.22
+          }
+        }
+      },
+      "by_year": {
+        "2020": {
+          "phase_share": {
+            "ACCUMULATION": 0.4332,
+            "MANIP_SPRING": 0.1046,
+            "MANIP_UPTHRUST": 0.1076,
+            "DIST_BULL": 0.1933,
+            "DIST_BEAR": 0.1613
+          },
+          "regime_separation": {
+            "ACC_BOUNCE": {
+              "hits": 1434,
+              "samples": 2562,
+              "rate": 0.5597
+            },
+            "ALL_BOUNCE": {
+              "hits": 3534,
+              "samples": 6201,
+              "rate": 0.5699
+            },
+            "MANIP_REVERSAL": {
+              "hits": 3461,
+              "samples": 10241,
+              "rate": 0.338
+            },
+            "DIST_CONT": {
+              "hits": 5643,
+              "samples": 10261,
+              "rate": 0.5499
+            }
+          },
+          "strategies": {
+            "PAC_RANGE_ALL": {
+              "trades": 4328,
+              "win_rate": 0.3796,
+              "net_r": -1732.162,
+              "exp_r": -0.4002,
+              "pf": 0.587,
+              "max_dd_r": 1733.662,
+              "t_stat": -17.58
+            },
+            "PAC_RANGE_ACC": {
+              "trades": 2859,
+              "win_rate": 0.3753,
+              "net_r": -1177.5735,
+              "exp_r": -0.4119,
+              "pf": 0.577,
+              "max_dd_r": 1179.0735,
+              "t_stat": -14.75
+            },
+            "PAC_RANGE_S2_ACC": {
+              "trades": 1524,
+              "win_rate": 0.3661,
+              "net_r": -675.4905,
+              "exp_r": -0.4432,
+              "pf": 0.553,
+              "max_dd_r": 675.4905,
+              "t_stat": -11.63
+            },
+            "SNIPER_ALL": {
+              "trades": 1216,
+              "win_rate": 0.3141,
+              "net_r": -524.3157,
+              "exp_r": -0.4312,
+              "pf": 0.593,
+              "max_dd_r": 530.512,
+              "t_stat": -9.01
+            },
+            "SNIPER_DIST": {
+              "trades": 877,
+              "win_rate": 0.317,
+              "net_r": -378.1645,
+              "exp_r": -0.4312,
+              "pf": 0.595,
+              "max_dd_r": 381.654,
+              "t_stat": -7.59
+            }
+          }
+        },
+        "2021": {
+          "phase_share": {
+            "ACCUMULATION": 0.4175,
+            "MANIP_SPRING": 0.1046,
+            "MANIP_UPTHRUST": 0.1075,
+            "DIST_BULL": 0.1906,
+            "DIST_BEAR": 0.1798
+          },
+          "regime_separation": {
+            "ACC_BOUNCE": {
+              "hits": 1436,
+              "samples": 2491,
+              "rate": 0.5765
+            },
+            "ALL_BOUNCE": {
+              "hits": 3428,
+              "samples": 6124,
+              "rate": 0.5598
+            },
+            "MANIP_REVERSAL": {
+              "hits": 3339,
+              "samples": 10108,
+              "rate": 0.3303
+            },
+            "DIST_CONT": {
+              "hits": 5894,
+              "samples": 10446,
+              "rate": 0.5642
+            }
+          },
+          "strategies": {
+            "PAC_RANGE_ALL": {
+              "trades": 4236,
+              "win_rate": 0.3697,
+              "net_r": -1843.4151,
+              "exp_r": -0.4352,
+              "pf": 0.56,
+              "max_dd_r": 1844.9151,
+              "t_stat": -18.97
+            },
+            "PAC_RANGE_ACC": {
+              "trades": 2716,
+              "win_rate": 0.359,
+              "net_r": -1278.5017,
+              "exp_r": -0.4707,
+              "pf": 0.534,
+              "max_dd_r": 1280.7385,
+              "t_stat": -16.51
+            },
+            "PAC_RANGE_S2_ACC": {
+              "trades": 1429,
+              "win_rate": 0.3597,
+              "net_r": -681.6854,
+              "exp_r": -0.477,
+              "pf": 0.531,
+              "max_dd_r": 684.0937,
+              "t_stat": -12.09
+            },
+            "SNIPER_ALL": {
+              "trades": 1176,
+              "win_rate": 0.2772,
+              "net_r": -662.4738,
+              "exp_r": -0.5633,
+              "pf": 0.496,
+              "max_dd_r": 664.4738,
+              "t_stat": -12.07
+            },
+            "SNIPER_DIST": {
+              "trades": 850,
+              "win_rate": 0.2835,
+              "net_r": -460.0528,
+              "exp_r": -0.5412,
+              "pf": 0.512,
+              "max_dd_r": 462.0528,
+              "t_stat": -9.8
+            }
+          }
+        },
+        "2022": {
+          "phase_share": {
+            "ACCUMULATION": 0.4091,
+            "MANIP_SPRING": 0.1072,
+            "MANIP_UPTHRUST": 0.1045,
+            "DIST_BULL": 0.1878,
+            "DIST_BEAR": 0.1913
+          },
+          "regime_separation": {
+            "ACC_BOUNCE": {
+              "hits": 1412,
+              "samples": 2537,
+              "rate": 0.5566
+            },
+            "ALL_BOUNCE": {
+              "hits": 3609,
+              "samples": 6391,
+              "rate": 0.5647
+            },
+            "MANIP_REVERSAL": {
+              "hits": 3424,
+              "samples": 10250,
+              "rate": 0.334
+            },
+            "DIST_CONT": {
+              "hits": 6143,
+              "samples": 10724,
+              "rate": 0.5728
+            }
+          },
+          "strategies": {
+            "PAC_RANGE_ALL": {
+              "trades": 4808,
+              "win_rate": 0.3742,
+              "net_r": -2070.032,
+              "exp_r": -0.4305,
+              "pf": 0.566,
+              "max_dd_r": 2071.1729,
+              "t_stat": -19.86
+            },
+            "PAC_RANGE_ACC": {
+              "trades": 3084,
+              "win_rate": 0.3674,
+              "net_r": -1378.568,
+              "exp_r": -0.447,
+              "pf": 0.552,
+              "max_dd_r": 1384.8825,
+              "t_stat": -16.6
+            },
+            "PAC_RANGE_S2_ACC": {
+              "trades": 1580,
+              "win_rate": 0.3747,
+              "net_r": -674.6732,
+              "exp_r": -0.427,
+              "pf": 0.568,
+              "max_dd_r": 682.0425,
+              "t_stat": -11.29
+            },
+            "SNIPER_ALL": {
+              "trades": 1257,
+              "win_rate": 0.3007,
+              "net_r": -633.6862,
+              "exp_r": -0.5041,
+              "pf": 0.544,
+              "max_dd_r": 635.6862,
+              "t_stat": -10.81
+            },
+            "SNIPER_DIST": {
+              "trades": 935,
+              "win_rate": 0.3241,
+              "net_r": -398.3846,
+              "exp_r": -0.4261,
+              "pf": 0.603,
+              "max_dd_r": 400.475,
+              "t_stat": -7.71
+            }
+          }
+        },
+        "2023": {
+          "phase_share": {
+            "ACCUMULATION": 0.4145,
+            "MANIP_SPRING": 0.1054,
+            "MANIP_UPTHRUST": 0.1012,
+            "DIST_BULL": 0.194,
+            "DIST_BEAR": 0.1847
+          },
+          "regime_separation": {
+            "ACC_BOUNCE": {
+              "hits": 1277,
+              "samples": 2282,
+              "rate": 0.5596
+            },
+            "ALL_BOUNCE": {
+              "hits": 3232,
+              "samples": 5776,
+              "rate": 0.5596
+            },
+            "MANIP_REVERSAL": {
+              "hits": 3281,
+              "samples": 9822,
+              "rate": 0.334
+            },
+            "DIST_CONT": {
+              "hits": 5994,
+              "samples": 10635,
+              "rate": 0.5636
+            }
+          },
+          "strategies": {
+            "PAC_RANGE_ALL": {
+              "trades": 4212,
+              "win_rate": 0.3763,
+              "net_r": -1728.3395,
+              "exp_r": -0.4103,
+              "pf": 0.579,
+              "max_dd_r": 1729.8395,
+              "t_stat": -17.77
+            },
+            "PAC_RANGE_ACC": {
+              "trades": 2619,
+              "win_rate": 0.378,
+              "net_r": -1062.8571,
+              "exp_r": -0.4058,
+              "pf": 0.583,
+              "max_dd_r": 1062.8571,
+              "t_stat": -13.83
+            },
+            "PAC_RANGE_S2_ACC": {
+              "trades": 1374,
+              "win_rate": 0.3675,
+              "net_r": -604.1909,
+              "exp_r": -0.4397,
+              "pf": 0.556,
+              "max_dd_r": 604.1909,
+              "t_stat": -10.88
+            },
+            "SNIPER_ALL": {
+              "trades": 1108,
+              "win_rate": 0.2888,
+              "net_r": -591.6222,
+              "exp_r": -0.534,
+              "pf": 0.52,
+              "max_dd_r": 596.13,
+              "t_stat": -10.92
+            },
+            "SNIPER_DIST": {
+              "trades": 812,
+              "win_rate": 0.282,
+              "net_r": -458.6871,
+              "exp_r": -0.5649,
+              "pf": 0.5,
+              "max_dd_r": 464.9257,
+              "t_stat": -9.93
+            }
+          }
+        },
+        "2024": {
+          "phase_share": {
+            "ACCUMULATION": 0.4068,
+            "MANIP_SPRING": 0.1083,
+            "MANIP_UPTHRUST": 0.1034,
+            "DIST_BULL": 0.2095,
+            "DIST_BEAR": 0.172
+          },
+          "regime_separation": {
+            "ACC_BOUNCE": {
+              "hits": 1573,
+              "samples": 2971,
+              "rate": 0.5295
+            },
+            "ALL_BOUNCE": {
+              "hits": 4099,
+              "samples": 7563,
+              "rate": 0.542
+            },
+            "MANIP_REVERSAL": {
+              "hits": 3450,
+              "samples": 10257,
+              "rate": 0.3364
+            },
+            "DIST_CONT": {
+              "hits": 6237,
+              "samples": 10830,
+              "rate": 0.5759
+            }
+          },
+          "strategies": {
+            "PAC_RANGE_ALL": {
+              "trades": 5586,
+              "win_rate": 0.3792,
+              "net_r": -2193.7415,
+              "exp_r": -0.3927,
+              "pf": 0.592,
+              "max_dd_r": 2198.8508,
+              "t_stat": -19.67
+            },
+            "PAC_RANGE_ACC": {
+              "trades": 3578,
+              "win_rate": 0.3703,
+              "net_r": -1501.0277,
+              "exp_r": -0.4195,
+              "pf": 0.57,
+              "max_dd_r": 1507.9929,
+              "t_stat": -16.89
+            },
+            "PAC_RANGE_S2_ACC": {
+              "trades": 1917,
+              "win_rate": 0.3735,
+              "net_r": -784.2238,
+              "exp_r": -0.4091,
+              "pf": 0.578,
+              "max_dd_r": 795.1418,
+              "t_stat": -12.05
+            },
+            "SNIPER_ALL": {
+              "trades": 1557,
+              "win_rate": 0.325,
+              "net_r": -588.5054,
+              "exp_r": -0.378,
+              "pf": 0.632,
+              "max_dd_r": 592.1905,
+              "t_stat": -8.97
+            },
+            "SNIPER_DIST": {
+              "trades": 1173,
+              "win_rate": 0.3308,
+              "net_r": -419.2334,
+              "exp_r": -0.3574,
+              "pf": 0.649,
+              "max_dd_r": 420.4209,
+              "t_stat": -7.33
+            }
+          }
+        },
+        "2025": {
+          "phase_share": {
+            "ACCUMULATION": 0.4073,
+            "MANIP_SPRING": 0.111,
+            "MANIP_UPTHRUST": 0.1051,
+            "DIST_BULL": 0.2133,
+            "DIST_BEAR": 0.1633
+          },
+          "regime_separation": {
+            "ACC_BOUNCE": {
+              "hits": 1780,
+              "samples": 3268,
+              "rate": 0.5447
+            },
+            "ALL_BOUNCE": {
+              "hits": 4480,
+              "samples": 8237,
+              "rate": 0.5439
+            },
+            "MANIP_REVERSAL": {
+              "hits": 3485,
+              "samples": 10588,
+              "rate": 0.3291
+            },
+            "DIST_CONT": {
+              "hits": 6121,
+              "samples": 10612,
+              "rate": 0.5768
+            }
+          },
+          "strategies": {
+            "PAC_RANGE_ALL": {
+              "trades": 6325,
+              "win_rate": 0.3804,
+              "net_r": -2408.9074,
+              "exp_r": -0.3809,
+              "pf": 0.6,
+              "max_dd_r": 2415.8,
+              "t_stat": -20.35
+            },
+            "PAC_RANGE_ACC": {
+              "trades": 4104,
+              "win_rate": 0.3752,
+              "net_r": -1610.0654,
+              "exp_r": -0.3923,
+              "pf": 0.589,
+              "max_dd_r": 1615.2505,
+              "t_stat": -16.97
+            },
+            "PAC_RANGE_S2_ACC": {
+              "trades": 2141,
+              "win_rate": 0.3741,
+              "net_r": -848.7119,
+              "exp_r": -0.3964,
+              "pf": 0.586,
+              "max_dd_r": 853.8853,
+              "t_stat": -12.41
+            },
+            "SNIPER_ALL": {
+              "trades": 1765,
+              "win_rate": 0.3303,
+              "net_r": -614.1147,
+              "exp_r": -0.3479,
+              "pf": 0.655,
+              "max_dd_r": 623.3148,
+              "t_stat": -8.8
+            },
+            "SNIPER_DIST": {
+              "trades": 1289,
+              "win_rate": 0.3351,
+              "net_r": -432.8757,
+              "exp_r": -0.3358,
+              "pf": 0.666,
+              "max_dd_r": 442.9051,
+              "t_stat": -7.22
+            }
+          }
+        }
+      }
+    },
+    "AMD_V2_MTF_ANCHORED": {
+      "is_train_2020_2024": {
+        "phase_share": {
+          "ACCUMULATION": 0.5785,
+          "MANIP_SPRING": 0.0606,
+          "MANIP_UPTHRUST": 0.0613,
+          "DIST_BULL": 0.157,
+          "DIST_BEAR": 0.1425
+        },
+        "regime_separation": {
+          "ALL_BOUNCE": {
+            "hits": 17902,
+            "samples": 32055,
+            "rate": 0.5585
+          },
+          "ACC_BOUNCE": {
+            "hits": 10119,
+            "samples": 18093,
+            "rate": 0.5593
+          },
+          "MANIP_REVERSAL": {
+            "hits": 10029,
+            "samples": 31039,
+            "rate": 0.3231
+          },
+          "DIST_CONT": {
+            "hits": 24906,
+            "samples": 43216,
+            "rate": 0.5763
+          }
+        },
+        "strategies": {
+          "PAC_RANGE_ALL": {
+            "trades": 23170,
+            "win_rate": 0.376,
+            "net_r": -9567.6901,
+            "exp_r": -0.4129,
+            "pf": 0.577,
+            "max_dd_r": 9571.2994,
+            "t_stat": -42.0
+          },
+          "PAC_RANGE_ACC": {
+            "trades": 16265,
+            "win_rate": 0.3696,
+            "net_r": -7040.1966,
+            "exp_r": -0.4328,
+            "pf": 0.562,
+            "max_dd_r": 7042.3743,
+            "t_stat": -36.99
+          },
+          "PAC_RANGE_S2_ACC": {
+            "trades": 8585,
+            "win_rate": 0.3688,
+            "net_r": -3751.0767,
+            "exp_r": -0.4369,
+            "pf": 0.559,
+            "max_dd_r": 3752.7934,
+            "t_stat": -27.12
+          },
+          "SNIPER_ALL": {
+            "trades": 6314,
+            "win_rate": 0.3028,
+            "net_r": -3000.6033,
+            "exp_r": -0.4752,
+            "pf": 0.56,
+            "max_dd_r": 3003.7908,
+            "t_stat": -22.95
+          },
+          "SNIPER_DIST": {
+            "trades": 3897,
+            "win_rate": 0.302,
+            "net_r": -1881.8484,
+            "exp_r": -0.4829,
+            "pf": 0.556,
+            "max_dd_r": 1885.9591,
+            "t_stat": -18.29
+          }
+        }
+      },
+      "is_val_2025": {
+        "phase_share": {
+          "ACCUMULATION": 0.5714,
+          "MANIP_SPRING": 0.0644,
+          "MANIP_UPTHRUST": 0.0585,
+          "DIST_BULL": 0.1753,
+          "DIST_BEAR": 0.1303
+        },
+        "regime_separation": {
+          "ALL_BOUNCE": {
+            "hits": 4480,
+            "samples": 8237,
+            "rate": 0.5439
+          },
+          "ACC_BOUNCE": {
+            "hits": 2577,
+            "samples": 4726,
+            "rate": 0.5453
+          },
+          "MANIP_REVERSAL": {
+            "hits": 1990,
+            "samples": 6313,
+            "rate": 0.3152
+          },
+          "DIST_CONT": {
+            "hits": 5161,
+            "samples": 8779,
+            "rate": 0.5879
+          }
+        },
+        "strategies": {
+          "PAC_RANGE_ALL": {
+            "trades": 6325,
+            "win_rate": 0.3804,
+            "net_r": -2408.9074,
+            "exp_r": -0.3809,
+            "pf": 0.6,
+            "max_dd_r": 2415.8,
+            "t_stat": -20.35
+          },
+          "PAC_RANGE_ACC": {
+            "trades": 4528,
+            "win_rate": 0.3737,
+            "net_r": -1809.6461,
+            "exp_r": -0.3997,
+            "pf": 0.584,
+            "max_dd_r": 1816.1259,
+            "t_stat": -18.15
+          },
+          "PAC_RANGE_S2_ACC": {
+            "trades": 2371,
+            "win_rate": 0.3762,
+            "net_r": -928.3644,
+            "exp_r": -0.3915,
+            "pf": 0.59,
+            "max_dd_r": 936.3124,
+            "t_stat": -12.88
+          },
+          "SNIPER_ALL": {
+            "trades": 1765,
+            "win_rate": 0.3303,
+            "net_r": -614.1147,
+            "exp_r": -0.3479,
+            "pf": 0.655,
+            "max_dd_r": 623.3148,
+            "t_stat": -8.8
+          },
+          "SNIPER_DIST": {
+            "trades": 1068,
+            "win_rate": 0.324,
+            "net_r": -392.4227,
+            "exp_r": -0.3674,
+            "pf": 0.638,
+            "max_dd_r": 398.8804,
+            "t_stat": -7.27
+          }
+        }
+      },
+      "by_year": {
+        "2020": {
+          "phase_share": {
+            "ACCUMULATION": 0.5961,
+            "MANIP_SPRING": 0.0594,
+            "MANIP_UPTHRUST": 0.0626,
+            "DIST_BULL": 0.1552,
+            "DIST_BEAR": 0.1267
+          },
+          "regime_separation": {
+            "ACC_BOUNCE": {
+              "hits": 2073,
+              "samples": 3632,
+              "rate": 0.5708
+            },
+            "ALL_BOUNCE": {
+              "hits": 3534,
+              "samples": 6201,
+              "rate": 0.5699
+            },
+            "MANIP_REVERSAL": {
+              "hits": 2018,
+              "samples": 6212,
+              "rate": 0.3249
+            },
+            "DIST_CONT": {
+              "hits": 4675,
+              "samples": 8286,
+              "rate": 0.5642
+            }
+          },
+          "strategies": {
+            "PAC_RANGE_ALL": {
+              "trades": 4328,
+              "win_rate": 0.3796,
+              "net_r": -1732.162,
+              "exp_r": -0.4002,
+              "pf": 0.587,
+              "max_dd_r": 1733.662,
+              "t_stat": -17.58
+            },
+            "PAC_RANGE_ACC": {
+              "trades": 3115,
+              "win_rate": 0.3705,
+              "net_r": -1334.4966,
+              "exp_r": -0.4284,
+              "pf": 0.565,
+              "max_dd_r": 1335.9966,
+              "t_stat": -16.04
+            },
+            "PAC_RANGE_S2_ACC": {
+              "trades": 1654,
+              "win_rate": 0.3634,
+              "net_r": -747.8799,
+              "exp_r": -0.4522,
+              "pf": 0.547,
+              "max_dd_r": 747.8799,
+              "t_stat": -12.38
+            },
+            "SNIPER_ALL": {
+              "trades": 1216,
+              "win_rate": 0.3141,
+              "net_r": -524.3157,
+              "exp_r": -0.4312,
+              "pf": 0.593,
+              "max_dd_r": 530.512,
+              "t_stat": -9.01
+            },
+            "SNIPER_DIST": {
+              "trades": 709,
+              "win_rate": 0.3131,
+              "net_r": -313.9021,
+              "exp_r": -0.4427,
+              "pf": 0.586,
+              "max_dd_r": 318.0275,
+              "t_stat": -7.02
+            }
+          }
+        },
+        "2021": {
+          "phase_share": {
+            "ACCUMULATION": 0.5788,
+            "MANIP_SPRING": 0.0604,
+            "MANIP_UPTHRUST": 0.0622,
+            "DIST_BULL": 0.1531,
+            "DIST_BEAR": 0.1455
+          },
+          "regime_separation": {
+            "ACC_BOUNCE": {
+              "hits": 1967,
+              "samples": 3414,
+              "rate": 0.5762
+            },
+            "ALL_BOUNCE": {
+              "hits": 3428,
+              "samples": 6124,
+              "rate": 0.5598
+            },
+            "MANIP_REVERSAL": {
+              "hits": 2010,
+              "samples": 6249,
+              "rate": 0.3217
+            },
+            "DIST_CONT": {
+              "hits": 4946,
+              "samples": 8600,
+              "rate": 0.5751
+            }
+          },
+          "strategies": {
+            "PAC_RANGE_ALL": {
+              "trades": 4236,
+              "win_rate": 0.3697,
+              "net_r": -1843.4151,
+              "exp_r": -0.4352,
+              "pf": 0.56,
+              "max_dd_r": 1844.9151,
+              "t_stat": -18.97
+            },
+            "PAC_RANGE_ACC": {
+              "trades": 2957,
+              "win_rate": 0.3639,
+              "net_r": -1344.4238,
+              "exp_r": -0.4547,
+              "pf": 0.546,
+              "max_dd_r": 1346.6606,
+              "t_stat": -16.6
+            },
+            "PAC_RANGE_S2_ACC": {
+              "trades": 1559,
+              "win_rate": 0.3624,
+              "net_r": -728.2295,
+              "exp_r": -0.4671,
+              "pf": 0.538,
+              "max_dd_r": 736.0666,
+              "t_stat": -12.35
+            },
+            "SNIPER_ALL": {
+              "trades": 1176,
+              "win_rate": 0.2772,
+              "net_r": -662.4738,
+              "exp_r": -0.5633,
+              "pf": 0.496,
+              "max_dd_r": 664.4738,
+              "t_stat": -12.07
+            },
+            "SNIPER_DIST": {
+              "trades": 738,
+              "win_rate": 0.2737,
+              "net_r": -427.0662,
+              "exp_r": -0.5787,
+              "pf": 0.486,
+              "max_dd_r": 429.0662,
+              "t_stat": -9.85
+            }
+          }
+        },
+        "2022": {
+          "phase_share": {
+            "ACCUMULATION": 0.5792,
+            "MANIP_SPRING": 0.0613,
+            "MANIP_UPTHRUST": 0.0586,
+            "DIST_BULL": 0.1499,
+            "DIST_BEAR": 0.151
+          },
+          "regime_separation": {
+            "ACC_BOUNCE": {
+              "hits": 2020,
+              "samples": 3607,
+              "rate": 0.56
+            },
+            "ALL_BOUNCE": {
+              "hits": 3609,
+              "samples": 6391,
+              "rate": 0.5647
+            },
+            "MANIP_REVERSAL": {
+              "hits": 1996,
+              "samples": 6124,
+              "rate": 0.3259
+            },
+            "DIST_CONT": {
+              "hits": 5054,
+              "samples": 8636,
+              "rate": 0.5852
+            }
+          },
+          "strategies": {
+            "PAC_RANGE_ALL": {
+              "trades": 4808,
+              "win_rate": 0.3742,
+              "net_r": -2070.032,
+              "exp_r": -0.4305,
+              "pf": 0.566,
+              "max_dd_r": 2071.1729,
+              "t_stat": -19.86
+            },
+            "PAC_RANGE_ACC": {
+              "trades": 3390,
+              "win_rate": 0.3664,
+              "net_r": -1530.2191,
+              "exp_r": -0.4514,
+              "pf": 0.549,
+              "max_dd_r": 1535.0865,
+              "t_stat": -17.58
+            },
+            "PAC_RANGE_S2_ACC": {
+              "trades": 1749,
+              "win_rate": 0.3768,
+              "net_r": -736.8688,
+              "exp_r": -0.4213,
+              "pf": 0.573,
+              "max_dd_r": 741.5091,
+              "t_stat": -11.71
+            },
+            "SNIPER_ALL": {
+              "trades": 1257,
+              "win_rate": 0.3007,
+              "net_r": -633.6862,
+              "exp_r": -0.5041,
+              "pf": 0.544,
+              "max_dd_r": 635.6862,
+              "t_stat": -10.81
+            },
+            "SNIPER_DIST": {
+              "trades": 765,
+              "win_rate": 0.3255,
+              "net_r": -325.3551,
+              "exp_r": -0.4253,
+              "pf": 0.605,
+              "max_dd_r": 327.3551,
+              "t_stat": -6.94
+            }
+          }
+        },
+        "2023": {
+          "phase_share": {
+            "ACCUMULATION": 0.5741,
+            "MANIP_SPRING": 0.0612,
+            "MANIP_UPTHRUST": 0.0591,
+            "DIST_BULL": 0.1564,
+            "DIST_BEAR": 0.1492
+          },
+          "regime_separation": {
+            "ACC_BOUNCE": {
+              "hits": 1815,
+              "samples": 3210,
+              "rate": 0.5654
+            },
+            "ALL_BOUNCE": {
+              "hits": 3232,
+              "samples": 5776,
+              "rate": 0.5596
+            },
+            "MANIP_REVERSAL": {
+              "hits": 1997,
+              "samples": 6014,
+              "rate": 0.3321
+            },
+            "DIST_CONT": {
+              "hits": 5015,
+              "samples": 8703,
+              "rate": 0.5762
+            }
+          },
+          "strategies": {
+            "PAC_RANGE_ALL": {
+              "trades": 4212,
+              "win_rate": 0.3763,
+              "net_r": -1728.3395,
+              "exp_r": -0.4103,
+              "pf": 0.579,
+              "max_dd_r": 1729.8395,
+              "t_stat": -17.77
+            },
+            "PAC_RANGE_ACC": {
+              "trades": 2878,
+              "win_rate": 0.3773,
+              "net_r": -1177.8826,
+              "exp_r": -0.4093,
+              "pf": 0.58,
+              "max_dd_r": 1177.8826,
+              "t_stat": -14.62
+            },
+            "PAC_RANGE_S2_ACC": {
+              "trades": 1514,
+              "win_rate": 0.3672,
+              "net_r": -667.4176,
+              "exp_r": -0.4408,
+              "pf": 0.555,
+              "max_dd_r": 667.4176,
+              "t_stat": -11.46
+            },
+            "SNIPER_ALL": {
+              "trades": 1108,
+              "win_rate": 0.2888,
+              "net_r": -591.6222,
+              "exp_r": -0.534,
+              "pf": 0.52,
+              "max_dd_r": 596.13,
+              "t_stat": -10.92
+            },
+            "SNIPER_DIST": {
+              "trades": 681,
+              "win_rate": 0.2761,
+              "net_r": -400.7983,
+              "exp_r": -0.5885,
+              "pf": 0.484,
+              "max_dd_r": 407.4534,
+              "t_stat": -9.52
+            }
+          }
+        },
+        "2024": {
+          "phase_share": {
+            "ACCUMULATION": 0.5642,
+            "MANIP_SPRING": 0.0609,
+            "MANIP_UPTHRUST": 0.0641,
+            "DIST_BULL": 0.1705,
+            "DIST_BEAR": 0.1403
+          },
+          "regime_separation": {
+            "ACC_BOUNCE": {
+              "hits": 2244,
+              "samples": 4230,
+              "rate": 0.5305
+            },
+            "ALL_BOUNCE": {
+              "hits": 4099,
+              "samples": 7563,
+              "rate": 0.542
+            },
+            "MANIP_REVERSAL": {
+              "hits": 2008,
+              "samples": 6440,
+              "rate": 0.3118
+            },
+            "DIST_CONT": {
+              "hits": 5216,
+              "samples": 8991,
+              "rate": 0.5801
+            }
+          },
+          "strategies": {
+            "PAC_RANGE_ALL": {
+              "trades": 5586,
+              "win_rate": 0.3792,
+              "net_r": -2193.7415,
+              "exp_r": -0.3927,
+              "pf": 0.592,
+              "max_dd_r": 2198.8508,
+              "t_stat": -19.67
+            },
+            "PAC_RANGE_ACC": {
+              "trades": 3925,
+              "win_rate": 0.3702,
+              "net_r": -1653.1746,
+              "exp_r": -0.4212,
+              "pf": 0.569,
+              "max_dd_r": 1657.561,
+              "t_stat": -17.75
+            },
+            "PAC_RANGE_S2_ACC": {
+              "trades": 2109,
+              "win_rate": 0.3722,
+              "net_r": -870.681,
+              "exp_r": -0.4128,
+              "pf": 0.575,
+              "max_dd_r": 881.599,
+              "t_stat": -12.77
+            },
+            "SNIPER_ALL": {
+              "trades": 1557,
+              "win_rate": 0.325,
+              "net_r": -588.5054,
+              "exp_r": -0.378,
+              "pf": 0.632,
+              "max_dd_r": 592.1905,
+              "t_stat": -8.97
+            },
+            "SNIPER_DIST": {
+              "trades": 1004,
+              "win_rate": 0.3147,
+              "net_r": -414.7268,
+              "exp_r": -0.4131,
+              "pf": 0.604,
+              "max_dd_r": 417.0133,
+              "t_stat": -7.94
+            }
+          }
+        },
+        "2025": {
+          "phase_share": {
+            "ACCUMULATION": 0.5714,
+            "MANIP_SPRING": 0.0644,
+            "MANIP_UPTHRUST": 0.0585,
+            "DIST_BULL": 0.1753,
+            "DIST_BEAR": 0.1303
+          },
+          "regime_separation": {
+            "ACC_BOUNCE": {
+              "hits": 2577,
+              "samples": 4726,
+              "rate": 0.5453
+            },
+            "ALL_BOUNCE": {
+              "hits": 4480,
+              "samples": 8237,
+              "rate": 0.5439
+            },
+            "MANIP_REVERSAL": {
+              "hits": 1990,
+              "samples": 6313,
+              "rate": 0.3152
+            },
+            "DIST_CONT": {
+              "hits": 5161,
+              "samples": 8779,
+              "rate": 0.5879
+            }
+          },
+          "strategies": {
+            "PAC_RANGE_ALL": {
+              "trades": 6325,
+              "win_rate": 0.3804,
+              "net_r": -2408.9074,
+              "exp_r": -0.3809,
+              "pf": 0.6,
+              "max_dd_r": 2415.8,
+              "t_stat": -20.35
+            },
+            "PAC_RANGE_ACC": {
+              "trades": 4528,
+              "win_rate": 0.3737,
+              "net_r": -1809.6461,
+              "exp_r": -0.3997,
+              "pf": 0.584,
+              "max_dd_r": 1816.1259,
+              "t_stat": -18.15
+            },
+            "PAC_RANGE_S2_ACC": {
+              "trades": 2371,
+              "win_rate": 0.3762,
+              "net_r": -928.3644,
+              "exp_r": -0.3915,
+              "pf": 0.59,
+              "max_dd_r": 936.3124,
+              "t_stat": -12.88
+            },
+            "SNIPER_ALL": {
+              "trades": 1765,
+              "win_rate": 0.3303,
+              "net_r": -614.1147,
+              "exp_r": -0.3479,
+              "pf": 0.655,
+              "max_dd_r": 623.3148,
+              "t_stat": -8.8
+            },
+            "SNIPER_DIST": {
+              "trades": 1068,
+              "win_rate": 0.324,
+              "net_r": -392.4227,
+              "exp_r": -0.3674,
+              "pf": 0.638,
+              "max_dd_r": 398.8804,
+              "t_stat": -7.27
+            }
+          }
+        }
+      }
+    },
+    "AMD_V3_BOS_HYSTERESIS": {
+      "is_train_2020_2024": {
+        "phase_share": {
+          "ACCUMULATION": 0.4015,
+          "MANIP_SPRING": 0.0605,
+          "MANIP_UPTHRUST": 0.0601,
+          "DIST_BULL": 0.2497,
+          "DIST_BEAR": 0.2282
+        },
+        "regime_separation": {
+          "ALL_BOUNCE": {
+            "hits": 17902,
+            "samples": 32055,
+            "rate": 0.5585
+          },
+          "ACC_BOUNCE": {
+            "hits": 7095,
+            "samples": 12754,
+            "rate": 0.5563
+          },
+          "MANIP_REVERSAL": {
+            "hits": 6408,
+            "samples": 20218,
+            "rate": 0.3169
+          },
+          "DIST_CONT": {
+            "hits": 30420,
+            "samples": 54555,
+            "rate": 0.5576
+          }
+        },
+        "strategies": {
+          "PAC_RANGE_ALL": {
+            "trades": 23170,
+            "win_rate": 0.376,
+            "net_r": -9567.6901,
+            "exp_r": -0.4129,
+            "pf": 0.577,
+            "max_dd_r": 9571.2994,
+            "t_stat": -42.0
+          },
+          "PAC_RANGE_ACC": {
+            "trades": 12538,
+            "win_rate": 0.3663,
+            "net_r": -5579.911,
+            "exp_r": -0.445,
+            "pf": 0.553,
+            "max_dd_r": 5581.8753,
+            "t_stat": -33.41
+          },
+          "PAC_RANGE_S2_ACC": {
+            "trades": 6489,
+            "win_rate": 0.3635,
+            "net_r": -2947.9136,
+            "exp_r": -0.4543,
+            "pf": 0.546,
+            "max_dd_r": 2949.6304,
+            "t_stat": -24.56
+          },
+          "SNIPER_ALL": {
+            "trades": 6314,
+            "win_rate": 0.3028,
+            "net_r": -3000.6033,
+            "exp_r": -0.4752,
+            "pf": 0.56,
+            "max_dd_r": 3003.7908,
+            "t_stat": -22.95
+          },
+          "SNIPER_DIST": {
+            "trades": 4350,
+            "win_rate": 0.303,
+            "net_r": -2055.0399,
+            "exp_r": -0.4724,
+            "pf": 0.562,
+            "max_dd_r": 2057.0399,
+            "t_stat": -18.97
+          }
+        }
+      },
+      "is_val_2025": {
+        "phase_share": {
+          "ACCUMULATION": 0.392,
+          "MANIP_SPRING": 0.0609,
+          "MANIP_UPTHRUST": 0.0549,
+          "DIST_BULL": 0.2816,
+          "DIST_BEAR": 0.2105
+        },
+        "regime_separation": {
+          "ALL_BOUNCE": {
+            "hits": 4480,
+            "samples": 8237,
+            "rate": 0.5439
+          },
+          "ACC_BOUNCE": {
+            "hits": 1812,
+            "samples": 3369,
+            "rate": 0.5378
+          },
+          "MANIP_REVERSAL": {
+            "hits": 1308,
+            "samples": 4102,
+            "rate": 0.3189
+          },
+          "DIST_CONT": {
+            "hits": 6248,
+            "samples": 11139,
+            "rate": 0.5609
+          }
+        },
+        "strategies": {
+          "PAC_RANGE_ALL": {
+            "trades": 6325,
+            "win_rate": 0.3804,
+            "net_r": -2408.9074,
+            "exp_r": -0.3809,
+            "pf": 0.6,
+            "max_dd_r": 2415.8,
+            "t_stat": -20.35
+          },
+          "PAC_RANGE_ACC": {
+            "trades": 3451,
+            "win_rate": 0.37,
+            "net_r": -1429.7214,
+            "exp_r": -0.4143,
+            "pf": 0.573,
+            "max_dd_r": 1435.6158,
+            "t_stat": -16.4
+          },
+          "PAC_RANGE_S2_ACC": {
+            "trades": 1764,
+            "win_rate": 0.3753,
+            "net_r": -703.7942,
+            "exp_r": -0.399,
+            "pf": 0.585,
+            "max_dd_r": 709.181,
+            "t_stat": -11.28
+          },
+          "SNIPER_ALL": {
+            "trades": 1765,
+            "win_rate": 0.3303,
+            "net_r": -614.1147,
+            "exp_r": -0.3479,
+            "pf": 0.655,
+            "max_dd_r": 623.3148,
+            "t_stat": -8.8
+          },
+          "SNIPER_DIST": {
+            "trades": 1218,
+            "win_rate": 0.3292,
+            "net_r": -422.5444,
+            "exp_r": -0.3469,
+            "pf": 0.655,
+            "max_dd_r": 428.4946,
+            "t_stat": -7.31
+          }
+        }
+      },
+      "by_year": {
+        "2020": {
+          "phase_share": {
+            "ACCUMULATION": 0.4145,
+            "MANIP_SPRING": 0.0631,
+            "MANIP_UPTHRUST": 0.064,
+            "DIST_BULL": 0.2497,
+            "DIST_BEAR": 0.2087
+          },
+          "regime_separation": {
+            "ACC_BOUNCE": {
+              "hits": 1465,
+              "samples": 2533,
+              "rate": 0.5784
+            },
+            "ALL_BOUNCE": {
+              "hits": 3534,
+              "samples": 6201,
+              "rate": 0.5699
+            },
+            "MANIP_REVERSAL": {
+              "hits": 1332,
+              "samples": 4121,
+              "rate": 0.3232
+            },
+            "DIST_CONT": {
+              "hits": 5765,
+              "samples": 10564,
+              "rate": 0.5457
+            }
+          },
+          "strategies": {
+            "PAC_RANGE_ALL": {
+              "trades": 4328,
+              "win_rate": 0.3796,
+              "net_r": -1732.162,
+              "exp_r": -0.4002,
+              "pf": 0.587,
+              "max_dd_r": 1733.662,
+              "t_stat": -17.58
+            },
+            "PAC_RANGE_ACC": {
+              "trades": 2443,
+              "win_rate": 0.3745,
+              "net_r": -1006.1597,
+              "exp_r": -0.4119,
+              "pf": 0.577,
+              "max_dd_r": 1006.1597,
+              "t_stat": -13.65
+            },
+            "PAC_RANGE_S2_ACC": {
+              "trades": 1268,
+              "win_rate": 0.358,
+              "net_r": -590.9818,
+              "exp_r": -0.4661,
+              "pf": 0.535,
+              "max_dd_r": 590.9818,
+              "t_stat": -11.21
+            },
+            "SNIPER_ALL": {
+              "trades": 1216,
+              "win_rate": 0.3141,
+              "net_r": -524.3157,
+              "exp_r": -0.4312,
+              "pf": 0.593,
+              "max_dd_r": 530.512,
+              "t_stat": -9.01
+            },
+            "SNIPER_DIST": {
+              "trades": 798,
+              "win_rate": 0.307,
+              "net_r": -361.2599,
+              "exp_r": -0.4527,
+              "pf": 0.576,
+              "max_dd_r": 367.7409,
+              "t_stat": -7.77
+            }
+          }
+        },
+        "2021": {
+          "phase_share": {
+            "ACCUMULATION": 0.4026,
+            "MANIP_SPRING": 0.0612,
+            "MANIP_UPTHRUST": 0.0591,
+            "DIST_BULL": 0.2435,
+            "DIST_BEAR": 0.2335
+          },
+          "regime_separation": {
+            "ACC_BOUNCE": {
+              "hits": 1354,
+              "samples": 2416,
+              "rate": 0.5604
+            },
+            "ALL_BOUNCE": {
+              "hits": 3428,
+              "samples": 6124,
+              "rate": 0.5598
+            },
+            "MANIP_REVERSAL": {
+              "hits": 1263,
+              "samples": 3988,
+              "rate": 0.3167
+            },
+            "DIST_CONT": {
+              "hits": 6049,
+              "samples": 10884,
+              "rate": 0.5558
+            }
+          },
+          "strategies": {
+            "PAC_RANGE_ALL": {
+              "trades": 4236,
+              "win_rate": 0.3697,
+              "net_r": -1843.4151,
+              "exp_r": -0.4352,
+              "pf": 0.56,
+              "max_dd_r": 1844.9151,
+              "t_stat": -18.97
+            },
+            "PAC_RANGE_ACC": {
+              "trades": 2285,
+              "win_rate": 0.3628,
+              "net_r": -1054.4959,
+              "exp_r": -0.4615,
+              "pf": 0.541,
+              "max_dd_r": 1055.768,
+              "t_stat": -14.8
+            },
+            "PAC_RANGE_S2_ACC": {
+              "trades": 1167,
+              "win_rate": 0.359,
+              "net_r": -561.2796,
+              "exp_r": -0.481,
+              "pf": 0.528,
+              "max_dd_r": 562.9539,
+              "t_stat": -11.01
+            },
+            "SNIPER_ALL": {
+              "trades": 1176,
+              "win_rate": 0.2772,
+              "net_r": -662.4738,
+              "exp_r": -0.5633,
+              "pf": 0.496,
+              "max_dd_r": 664.4738,
+              "t_stat": -12.07
+            },
+            "SNIPER_DIST": {
+              "trades": 819,
+              "win_rate": 0.2747,
+              "net_r": -465.7297,
+              "exp_r": -0.5687,
+              "pf": 0.491,
+              "max_dd_r": 467.7297,
+              "t_stat": -10.21
+            }
+          }
+        },
+        "2022": {
+          "phase_share": {
+            "ACCUMULATION": 0.3962,
+            "MANIP_SPRING": 0.0593,
+            "MANIP_UPTHRUST": 0.0592,
+            "DIST_BULL": 0.2399,
+            "DIST_BEAR": 0.2454
+          },
+          "regime_separation": {
+            "ACC_BOUNCE": {
+              "hits": 1400,
+              "samples": 2561,
+              "rate": 0.5467
+            },
+            "ALL_BOUNCE": {
+              "hits": 3609,
+              "samples": 6391,
+              "rate": 0.5647
+            },
+            "MANIP_REVERSAL": {
+              "hits": 1227,
+              "samples": 3980,
+              "rate": 0.3083
+            },
+            "DIST_CONT": {
+              "hits": 6167,
+              "samples": 11057,
+              "rate": 0.5577
+            }
+          },
+          "strategies": {
+            "PAC_RANGE_ALL": {
+              "trades": 4808,
+              "win_rate": 0.3742,
+              "net_r": -2070.032,
+              "exp_r": -0.4305,
+              "pf": 0.566,
+              "max_dd_r": 2071.1729,
+              "t_stat": -19.86
+            },
+            "PAC_RANGE_ACC": {
+              "trades": 2597,
+              "win_rate": 0.3589,
+              "net_r": -1249.9217,
+              "exp_r": -0.4813,
+              "pf": 0.528,
+              "max_dd_r": 1254.5691,
+              "t_stat": -16.42
+            },
+            "PAC_RANGE_S2_ACC": {
+              "trades": 1325,
+              "win_rate": 0.3585,
+              "net_r": -632.5071,
+              "exp_r": -0.4774,
+              "pf": 0.53,
+              "max_dd_r": 635.6545,
+              "t_stat": -11.66
+            },
+            "SNIPER_ALL": {
+              "trades": 1257,
+              "win_rate": 0.3007,
+              "net_r": -633.6862,
+              "exp_r": -0.5041,
+              "pf": 0.544,
+              "max_dd_r": 635.6862,
+              "t_stat": -10.81
+            },
+            "SNIPER_DIST": {
+              "trades": 890,
+              "win_rate": 0.3124,
+              "net_r": -409.8995,
+              "exp_r": -0.4606,
+              "pf": 0.576,
+              "max_dd_r": 409.8995,
+              "t_stat": -8.23
+            }
+          }
+        },
+        "2023": {
+          "phase_share": {
+            "ACCUMULATION": 0.3971,
+            "MANIP_SPRING": 0.0613,
+            "MANIP_UPTHRUST": 0.0608,
+            "DIST_BULL": 0.2488,
+            "DIST_BEAR": 0.232
+          },
+          "regime_separation": {
+            "ACC_BOUNCE": {
+              "hits": 1283,
+              "samples": 2263,
+              "rate": 0.5669
+            },
+            "ALL_BOUNCE": {
+              "hits": 3232,
+              "samples": 5776,
+              "rate": 0.5596
+            },
+            "MANIP_REVERSAL": {
+              "hits": 1337,
+              "samples": 4061,
+              "rate": 0.3292
+            },
+            "DIST_CONT": {
+              "hits": 6150,
+              "samples": 10900,
+              "rate": 0.5642
+            }
+          },
+          "strategies": {
+            "PAC_RANGE_ALL": {
+              "trades": 4212,
+              "win_rate": 0.3763,
+              "net_r": -1728.3395,
+              "exp_r": -0.4103,
+              "pf": 0.579,
+              "max_dd_r": 1729.8395,
+              "t_stat": -17.77
+            },
+            "PAC_RANGE_ACC": {
+              "trades": 2249,
+              "win_rate": 0.3717,
+              "net_r": -968.4115,
+              "exp_r": -0.4306,
+              "pf": 0.564,
+              "max_dd_r": 968.4115,
+              "t_stat": -13.6
+            },
+            "PAC_RANGE_S2_ACC": {
+              "trades": 1160,
+              "win_rate": 0.381,
+              "net_r": -467.3219,
+              "exp_r": -0.4029,
+              "pf": 0.587,
+              "max_dd_r": 468.8984,
+              "t_stat": -9.07
+            },
+            "SNIPER_ALL": {
+              "trades": 1108,
+              "win_rate": 0.2888,
+              "net_r": -591.6222,
+              "exp_r": -0.534,
+              "pf": 0.52,
+              "max_dd_r": 596.13,
+              "t_stat": -10.92
+            },
+            "SNIPER_DIST": {
+              "trades": 754,
+              "win_rate": 0.2878,
+              "net_r": -404.5023,
+              "exp_r": -0.5365,
+              "pf": 0.518,
+              "max_dd_r": 412.9042,
+              "t_stat": -9.05
+            }
+          }
+        },
+        "2024": {
+          "phase_share": {
+            "ACCUMULATION": 0.3973,
+            "MANIP_SPRING": 0.0578,
+            "MANIP_UPTHRUST": 0.0573,
+            "DIST_BULL": 0.2664,
+            "DIST_BEAR": 0.2212
+          },
+          "regime_separation": {
+            "ACC_BOUNCE": {
+              "hits": 1593,
+              "samples": 2981,
+              "rate": 0.5344
+            },
+            "ALL_BOUNCE": {
+              "hits": 4099,
+              "samples": 7563,
+              "rate": 0.542
+            },
+            "MANIP_REVERSAL": {
+              "hits": 1249,
+              "samples": 4068,
+              "rate": 0.307
+            },
+            "DIST_CONT": {
+              "hits": 6289,
+              "samples": 11150,
+              "rate": 0.564
+            }
+          },
+          "strategies": {
+            "PAC_RANGE_ALL": {
+              "trades": 5586,
+              "win_rate": 0.3792,
+              "net_r": -2193.7415,
+              "exp_r": -0.3927,
+              "pf": 0.592,
+              "max_dd_r": 2198.8508,
+              "t_stat": -19.67
+            },
+            "PAC_RANGE_ACC": {
+              "trades": 2964,
+              "win_rate": 0.3647,
+              "net_r": -1300.9221,
+              "exp_r": -0.4389,
+              "pf": 0.555,
+              "max_dd_r": 1304.3863,
+              "t_stat": -16.1
+            },
+            "PAC_RANGE_S2_ACC": {
+              "trades": 1569,
+              "win_rate": 0.3627,
+              "net_r": -695.8232,
+              "exp_r": -0.4435,
+              "pf": 0.551,
+              "max_dd_r": 700.087,
+              "t_stat": -11.88
+            },
+            "SNIPER_ALL": {
+              "trades": 1557,
+              "win_rate": 0.325,
+              "net_r": -588.5054,
+              "exp_r": -0.378,
+              "pf": 0.632,
+              "max_dd_r": 592.1905,
+              "t_stat": -8.97
+            },
+            "SNIPER_DIST": {
+              "trades": 1089,
+              "win_rate": 0.3242,
+              "net_r": -413.6486,
+              "exp_r": -0.3798,
+              "pf": 0.631,
+              "max_dd_r": 417.0663,
+              "t_stat": -7.55
+            }
+          }
+        },
+        "2025": {
+          "phase_share": {
+            "ACCUMULATION": 0.392,
+            "MANIP_SPRING": 0.0609,
+            "MANIP_UPTHRUST": 0.0549,
+            "DIST_BULL": 0.2816,
+            "DIST_BEAR": 0.2105
+          },
+          "regime_separation": {
+            "ACC_BOUNCE": {
+              "hits": 1812,
+              "samples": 3369,
+              "rate": 0.5378
+            },
+            "ALL_BOUNCE": {
+              "hits": 4480,
+              "samples": 8237,
+              "rate": 0.5439
+            },
+            "MANIP_REVERSAL": {
+              "hits": 1308,
+              "samples": 4102,
+              "rate": 0.3189
+            },
+            "DIST_CONT": {
+              "hits": 6248,
+              "samples": 11139,
+              "rate": 0.5609
+            }
+          },
+          "strategies": {
+            "PAC_RANGE_ALL": {
+              "trades": 6325,
+              "win_rate": 0.3804,
+              "net_r": -2408.9074,
+              "exp_r": -0.3809,
+              "pf": 0.6,
+              "max_dd_r": 2415.8,
+              "t_stat": -20.35
+            },
+            "PAC_RANGE_ACC": {
+              "trades": 3451,
+              "win_rate": 0.37,
+              "net_r": -1429.7214,
+              "exp_r": -0.4143,
+              "pf": 0.573,
+              "max_dd_r": 1435.6158,
+              "t_stat": -16.4
+            },
+            "PAC_RANGE_S2_ACC": {
+              "trades": 1764,
+              "win_rate": 0.3753,
+              "net_r": -703.7942,
+              "exp_r": -0.399,
+              "pf": 0.585,
+              "max_dd_r": 709.181,
+              "t_stat": -11.28
+            },
+            "SNIPER_ALL": {
+              "trades": 1765,
+              "win_rate": 0.3303,
+              "net_r": -614.1147,
+              "exp_r": -0.3479,
+              "pf": 0.655,
+              "max_dd_r": 623.3148,
+              "t_stat": -8.8
+            },
+            "SNIPER_DIST": {
+              "trades": 1218,
+              "win_rate": 0.3292,
+              "net_r": -422.5444,
+              "exp_r": -0.3469,
+              "pf": 0.655,
+              "max_dd_r": 428.4946,
+              "t_stat": -7.31
+            }
+          }
+        }
+      }
+    },
+    "AMD_V4_M5_MACRO": {
+      "is_train_2020_2024": {
+        "phase_share": {
+          "ACCUMULATION": 0.3855,
+          "MANIP_SPRING": 0.1334,
+          "MANIP_UPTHRUST": 0.1303,
+          "DIST_BULL": 0.1909,
+          "DIST_BEAR": 0.16
+        },
+        "regime_separation": {
+          "ALL_BOUNCE": {
+            "hits": 17902,
+            "samples": 32055,
+            "rate": 0.5585
+          },
+          "ACC_BOUNCE": {
+            "hits": 6501,
+            "samples": 11614,
+            "rate": 0.5598
+          },
+          "MANIP_REVERSAL": {
+            "hits": 6150,
+            "samples": 18195,
+            "rate": 0.338
+          },
+          "DIST_CONT": {
+            "hits": 18087,
+            "samples": 37303,
+            "rate": 0.4849
+          }
+        },
+        "strategies": {
+          "PAC_RANGE_ALL": {
+            "trades": 23170,
+            "win_rate": 0.376,
+            "net_r": -9567.6901,
+            "exp_r": -0.4129,
+            "pf": 0.577,
+            "max_dd_r": 9571.2994,
+            "t_stat": -42.0
+          },
+          "PAC_RANGE_ACC": {
+            "trades": 14905,
+            "win_rate": 0.3722,
+            "net_r": -6388.0302,
+            "exp_r": -0.4286,
+            "pf": 0.566,
+            "max_dd_r": 6389.9945,
+            "t_stat": -34.95
+          },
+          "PAC_RANGE_S2_ACC": {
+            "trades": 7832,
+            "win_rate": 0.3704,
+            "net_r": -3408.766,
+            "exp_r": -0.4352,
+            "pf": 0.561,
+            "max_dd_r": 3412.0051,
+            "t_stat": -25.74
+          },
+          "SNIPER_ALL": {
+            "trades": 6314,
+            "win_rate": 0.3028,
+            "net_r": -3000.6033,
+            "exp_r": -0.4752,
+            "pf": 0.56,
+            "max_dd_r": 3003.7908,
+            "t_stat": -22.95
+          },
+          "SNIPER_DIST": {
+            "trades": 2684,
+            "win_rate": 0.3044,
+            "net_r": -1222.8245,
+            "exp_r": -0.4556,
+            "pf": 0.572,
+            "max_dd_r": 1228.5946,
+            "t_stat": -14.42
+          }
+        }
+      },
+      "is_val_2025": {
+        "phase_share": {
+          "ACCUMULATION": 0.3639,
+          "MANIP_SPRING": 0.1396,
+          "MANIP_UPTHRUST": 0.1275,
+          "DIST_BULL": 0.2307,
+          "DIST_BEAR": 0.1383
+        },
+        "regime_separation": {
+          "ALL_BOUNCE": {
+            "hits": 4480,
+            "samples": 8237,
+            "rate": 0.5439
+          },
+          "ACC_BOUNCE": {
+            "hits": 1559,
+            "samples": 2887,
+            "rate": 0.54
+          },
+          "MANIP_REVERSAL": {
+            "hits": 1252,
+            "samples": 3750,
+            "rate": 0.3339
+          },
+          "DIST_CONT": {
+            "hits": 3862,
+            "samples": 7821,
+            "rate": 0.4938
+          }
+        },
+        "strategies": {
+          "PAC_RANGE_ALL": {
+            "trades": 6325,
+            "win_rate": 0.3804,
+            "net_r": -2408.9074,
+            "exp_r": -0.3809,
+            "pf": 0.6,
+            "max_dd_r": 2415.8,
+            "t_stat": -20.35
+          },
+          "PAC_RANGE_ACC": {
+            "trades": 4028,
+            "win_rate": 0.3704,
+            "net_r": -1673.9571,
+            "exp_r": -0.4156,
+            "pf": 0.572,
+            "max_dd_r": 1679.9571,
+            "t_stat": -17.76
+          },
+          "PAC_RANGE_S2_ACC": {
+            "trades": 2090,
+            "win_rate": 0.3689,
+            "net_r": -878.0799,
+            "exp_r": -0.4201,
+            "pf": 0.568,
+            "max_dd_r": 881.0799,
+            "t_stat": -12.96
+          },
+          "SNIPER_ALL": {
+            "trades": 1765,
+            "win_rate": 0.3303,
+            "net_r": -614.1147,
+            "exp_r": -0.3479,
+            "pf": 0.655,
+            "max_dd_r": 623.3148,
+            "t_stat": -8.8
+          },
+          "SNIPER_DIST": {
+            "trades": 732,
+            "win_rate": 0.3429,
+            "net_r": -208.3542,
+            "exp_r": -0.2846,
+            "pf": 0.707,
+            "max_dd_r": 214.3542,
+            "t_stat": -4.63
+          }
+        }
+      },
+      "by_year": {
+        "2020": {
+          "phase_share": {
+            "ACCUMULATION": 0.394,
+            "MANIP_SPRING": 0.1387,
+            "MANIP_UPTHRUST": 0.1314,
+            "DIST_BULL": 0.1939,
+            "DIST_BEAR": 0.1421
+          },
+          "regime_separation": {
+            "ACC_BOUNCE": {
+              "hits": 1283,
+              "samples": 2255,
+              "rate": 0.569
+            },
+            "ALL_BOUNCE": {
+              "hits": 3534,
+              "samples": 6201,
+              "rate": 0.5699
+            },
+            "MANIP_REVERSAL": {
+              "hits": 1308,
+              "samples": 3672,
+              "rate": 0.3562
+            },
+            "DIST_CONT": {
+              "hits": 3386,
+              "samples": 7165,
+              "rate": 0.4726
+            }
+          },
+          "strategies": {
+            "PAC_RANGE_ALL": {
+              "trades": 4328,
+              "win_rate": 0.3796,
+              "net_r": -1732.162,
+              "exp_r": -0.4002,
+              "pf": 0.587,
+              "max_dd_r": 1733.662,
+              "t_stat": -17.58
+            },
+            "PAC_RANGE_ACC": {
+              "trades": 2859,
+              "win_rate": 0.376,
+              "net_r": -1183.9153,
+              "exp_r": -0.4141,
+              "pf": 0.577,
+              "max_dd_r": 1183.9153,
+              "t_stat": -14.79
+            },
+            "PAC_RANGE_S2_ACC": {
+              "trades": 1516,
+              "win_rate": 0.3694,
+              "net_r": -662.7913,
+              "exp_r": -0.4372,
+              "pf": 0.559,
+              "max_dd_r": 664.3136,
+              "t_stat": -11.4
+            },
+            "SNIPER_ALL": {
+              "trades": 1216,
+              "win_rate": 0.3141,
+              "net_r": -524.3157,
+              "exp_r": -0.4312,
+              "pf": 0.593,
+              "max_dd_r": 530.512,
+              "t_stat": -9.01
+            },
+            "SNIPER_DIST": {
+              "trades": 490,
+              "win_rate": 0.3,
+              "net_r": -221.4618,
+              "exp_r": -0.452,
+              "pf": 0.57,
+              "max_dd_r": 223.2319,
+              "t_stat": -6.18
+            }
+          }
+        },
+        "2021": {
+          "phase_share": {
+            "ACCUMULATION": 0.3986,
+            "MANIP_SPRING": 0.1298,
+            "MANIP_UPTHRUST": 0.1259,
+            "DIST_BULL": 0.1811,
+            "DIST_BEAR": 0.1645
+          },
+          "regime_separation": {
+            "ACC_BOUNCE": {
+              "hits": 1284,
+              "samples": 2287,
+              "rate": 0.5614
+            },
+            "ALL_BOUNCE": {
+              "hits": 3428,
+              "samples": 6124,
+              "rate": 0.5598
+            },
+            "MANIP_REVERSAL": {
+              "hits": 1178,
+              "samples": 3561,
+              "rate": 0.3308
+            },
+            "DIST_CONT": {
+              "hits": 3545,
+              "samples": 7344,
+              "rate": 0.4827
+            }
+          },
+          "strategies": {
+            "PAC_RANGE_ALL": {
+              "trades": 4236,
+              "win_rate": 0.3697,
+              "net_r": -1843.4151,
+              "exp_r": -0.4352,
+              "pf": 0.56,
+              "max_dd_r": 1844.9151,
+              "t_stat": -18.97
+            },
+            "PAC_RANGE_ACC": {
+              "trades": 2700,
+              "win_rate": 0.3693,
+              "net_r": -1190.9781,
+              "exp_r": -0.4411,
+              "pf": 0.557,
+              "max_dd_r": 1191.0671,
+              "t_stat": -15.32
+            },
+            "PAC_RANGE_S2_ACC": {
+              "trades": 1430,
+              "win_rate": 0.3713,
+              "net_r": -631.1247,
+              "exp_r": -0.4413,
+              "pf": 0.558,
+              "max_dd_r": 634.7977,
+              "t_stat": -11.11
+            },
+            "SNIPER_ALL": {
+              "trades": 1176,
+              "win_rate": 0.2772,
+              "net_r": -662.4738,
+              "exp_r": -0.5633,
+              "pf": 0.496,
+              "max_dd_r": 664.4738,
+              "t_stat": -12.07
+            },
+            "SNIPER_DIST": {
+              "trades": 541,
+              "win_rate": 0.281,
+              "net_r": -290.3996,
+              "exp_r": -0.5368,
+              "pf": 0.511,
+              "max_dd_r": 293.9106,
+              "t_stat": -7.81
+            }
+          }
+        },
+        "2022": {
+          "phase_share": {
+            "ACCUMULATION": 0.3762,
+            "MANIP_SPRING": 0.1295,
+            "MANIP_UPTHRUST": 0.1299,
+            "DIST_BULL": 0.183,
+            "DIST_BEAR": 0.1815
+          },
+          "regime_separation": {
+            "ACC_BOUNCE": {
+              "hits": 1270,
+              "samples": 2274,
+              "rate": 0.5585
+            },
+            "ALL_BOUNCE": {
+              "hits": 3609,
+              "samples": 6391,
+              "rate": 0.5647
+            },
+            "MANIP_REVERSAL": {
+              "hits": 1184,
+              "samples": 3645,
+              "rate": 0.3248
+            },
+            "DIST_CONT": {
+              "hits": 3764,
+              "samples": 7740,
+              "rate": 0.4863
+            }
+          },
+          "strategies": {
+            "PAC_RANGE_ALL": {
+              "trades": 4808,
+              "win_rate": 0.3742,
+              "net_r": -2070.032,
+              "exp_r": -0.4305,
+              "pf": 0.566,
+              "max_dd_r": 2071.1729,
+              "t_stat": -19.86
+            },
+            "PAC_RANGE_ACC": {
+              "trades": 3085,
+              "win_rate": 0.3663,
+              "net_r": -1410.9869,
+              "exp_r": -0.4574,
+              "pf": 0.546,
+              "max_dd_r": 1414.3543,
+              "t_stat": -16.94
+            },
+            "PAC_RANGE_S2_ACC": {
+              "trades": 1565,
+              "win_rate": 0.3706,
+              "net_r": -692.1268,
+              "exp_r": -0.4423,
+              "pf": 0.557,
+              "max_dd_r": 692.4942,
+              "t_stat": -11.65
+            },
+            "SNIPER_ALL": {
+              "trades": 1257,
+              "win_rate": 0.3007,
+              "net_r": -633.6862,
+              "exp_r": -0.5041,
+              "pf": 0.544,
+              "max_dd_r": 635.6862,
+              "t_stat": -10.81
+            },
+            "SNIPER_DIST": {
+              "trades": 557,
+              "win_rate": 0.3088,
+              "net_r": -262.7058,
+              "exp_r": -0.4716,
+              "pf": 0.567,
+              "max_dd_r": 262.7058,
+              "t_stat": -6.69
+            }
+          }
+        },
+        "2023": {
+          "phase_share": {
+            "ACCUMULATION": 0.3854,
+            "MANIP_SPRING": 0.1343,
+            "MANIP_UPTHRUST": 0.1324,
+            "DIST_BULL": 0.1821,
+            "DIST_BEAR": 0.1658
+          },
+          "regime_separation": {
+            "ACC_BOUNCE": {
+              "hits": 1225,
+              "samples": 2121,
+              "rate": 0.5776
+            },
+            "ALL_BOUNCE": {
+              "hits": 3232,
+              "samples": 5776,
+              "rate": 0.5596
+            },
+            "MANIP_REVERSAL": {
+              "hits": 1232,
+              "samples": 3588,
+              "rate": 0.3434
+            },
+            "DIST_CONT": {
+              "hits": 3618,
+              "samples": 7376,
+              "rate": 0.4905
+            }
+          },
+          "strategies": {
+            "PAC_RANGE_ALL": {
+              "trades": 4212,
+              "win_rate": 0.3763,
+              "net_r": -1728.3395,
+              "exp_r": -0.4103,
+              "pf": 0.579,
+              "max_dd_r": 1729.8395,
+              "t_stat": -17.77
+            },
+            "PAC_RANGE_ACC": {
+              "trades": 2719,
+              "win_rate": 0.3693,
+              "net_r": -1198.4624,
+              "exp_r": -0.4408,
+              "pf": 0.557,
+              "max_dd_r": 1204.2423,
+              "t_stat": -15.32
+            },
+            "PAC_RANGE_S2_ACC": {
+              "trades": 1412,
+              "win_rate": 0.3555,
+              "net_r": -681.4083,
+              "exp_r": -0.4826,
+              "pf": 0.525,
+              "max_dd_r": 684.4083,
+              "t_stat": -12.17
+            },
+            "SNIPER_ALL": {
+              "trades": 1108,
+              "win_rate": 0.2888,
+              "net_r": -591.6222,
+              "exp_r": -0.534,
+              "pf": 0.52,
+              "max_dd_r": 596.13,
+              "t_stat": -10.92
+            },
+            "SNIPER_DIST": {
+              "trades": 458,
+              "win_rate": 0.2926,
+              "net_r": -227.7119,
+              "exp_r": -0.4972,
+              "pf": 0.541,
+              "max_dd_r": 232.3789,
+              "t_stat": -6.56
+            }
+          }
+        },
+        "2024": {
+          "phase_share": {
+            "ACCUMULATION": 0.3734,
+            "MANIP_SPRING": 0.1345,
+            "MANIP_UPTHRUST": 0.1319,
+            "DIST_BULL": 0.2143,
+            "DIST_BEAR": 0.1459
+          },
+          "regime_separation": {
+            "ACC_BOUNCE": {
+              "hits": 1439,
+              "samples": 2677,
+              "rate": 0.5375
+            },
+            "ALL_BOUNCE": {
+              "hits": 4099,
+              "samples": 7563,
+              "rate": 0.542
+            },
+            "MANIP_REVERSAL": {
+              "hits": 1248,
+              "samples": 3729,
+              "rate": 0.3347
+            },
+            "DIST_CONT": {
+              "hits": 3774,
+              "samples": 7678,
+              "rate": 0.4915
+            }
+          },
+          "strategies": {
+            "PAC_RANGE_ALL": {
+              "trades": 5586,
+              "win_rate": 0.3792,
+              "net_r": -2193.7415,
+              "exp_r": -0.3927,
+              "pf": 0.592,
+              "max_dd_r": 2198.8508,
+              "t_stat": -19.67
+            },
+            "PAC_RANGE_ACC": {
+              "trades": 3542,
+              "win_rate": 0.3786,
+              "net_r": -1403.6876,
+              "exp_r": -0.3963,
+              "pf": 0.589,
+              "max_dd_r": 1407.1518,
+              "t_stat": -15.79
+            },
+            "PAC_RANGE_S2_ACC": {
+              "trades": 1909,
+              "win_rate": 0.3814,
+              "net_r": -741.3149,
+              "exp_r": -0.3883,
+              "pf": 0.596,
+              "max_dd_r": 752.1838,
+              "t_stat": -11.35
+            },
+            "SNIPER_ALL": {
+              "trades": 1557,
+              "win_rate": 0.325,
+              "net_r": -588.5054,
+              "exp_r": -0.378,
+              "pf": 0.632,
+              "max_dd_r": 592.1905,
+              "t_stat": -8.97
+            },
+            "SNIPER_DIST": {
+              "trades": 638,
+              "win_rate": 0.3323,
+              "net_r": -220.5454,
+              "exp_r": -0.3457,
+              "pf": 0.658,
+              "max_dd_r": 226.5454,
+              "t_stat": -5.23
+            }
+          }
+        },
+        "2025": {
+          "phase_share": {
+            "ACCUMULATION": 0.3639,
+            "MANIP_SPRING": 0.1396,
+            "MANIP_UPTHRUST": 0.1275,
+            "DIST_BULL": 0.2307,
+            "DIST_BEAR": 0.1383
+          },
+          "regime_separation": {
+            "ACC_BOUNCE": {
+              "hits": 1559,
+              "samples": 2887,
+              "rate": 0.54
+            },
+            "ALL_BOUNCE": {
+              "hits": 4480,
+              "samples": 8237,
+              "rate": 0.5439
+            },
+            "MANIP_REVERSAL": {
+              "hits": 1252,
+              "samples": 3750,
+              "rate": 0.3339
+            },
+            "DIST_CONT": {
+              "hits": 3862,
+              "samples": 7821,
+              "rate": 0.4938
+            }
+          },
+          "strategies": {
+            "PAC_RANGE_ALL": {
+              "trades": 6325,
+              "win_rate": 0.3804,
+              "net_r": -2408.9074,
+              "exp_r": -0.3809,
+              "pf": 0.6,
+              "max_dd_r": 2415.8,
+              "t_stat": -20.35
+            },
+            "PAC_RANGE_ACC": {
+              "trades": 4028,
+              "win_rate": 0.3704,
+              "net_r": -1673.9571,
+              "exp_r": -0.4156,
+              "pf": 0.572,
+              "max_dd_r": 1679.9571,
+              "t_stat": -17.76
+            },
+            "PAC_RANGE_S2_ACC": {
+              "trades": 2090,
+              "win_rate": 0.3689,
+              "net_r": -878.0799,
+              "exp_r": -0.4201,
+              "pf": 0.568,
+              "max_dd_r": 881.0799,
+              "t_stat": -12.96
+            },
+            "SNIPER_ALL": {
+              "trades": 1765,
+              "win_rate": 0.3303,
+              "net_r": -614.1147,
+              "exp_r": -0.3479,
+              "pf": 0.655,
+              "max_dd_r": 623.3148,
+              "t_stat": -8.8
+            },
+            "SNIPER_DIST": {
+              "trades": 732,
+              "win_rate": 0.3429,
+              "net_r": -208.3542,
+              "exp_r": -0.2846,
+              "pf": 0.707,
+              "max_dd_r": 214.3542,
+              "t_stat": -4.63
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1430 @@
+{
+  "study": "Engine 2 AMD v2 (HTF Asia/M15 Map + MTF S>=2 M5-Confirmed Entry)",
+  "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "slippage_pts": 0.05,
+  "baseline": {
+    "is_train_2020_2024": {
+      "BASE_M5_CONF_15R": {
+        "trades": 12665,
+        "win_rate": 0.3161,
+        "net_r": -3271.1031,
+        "exp_r": -0.2583,
+        "pf": 0.633,
+        "max_dd_r": 3280.8857,
+        "t_stat": -24.58
+      },
+      "BASE_M5_CONF_20R": {
+        "trades": 10302,
+        "win_rate": 0.2619,
+        "net_r": -2691.0192,
+        "exp_r": -0.2612,
+        "pf": 0.656,
+        "max_dd_r": 2701.9992,
+        "t_stat": -19.82
+      },
+      "BASE_M5_CONF_20R_H4": {
+        "trades": 5819,
+        "win_rate": 0.2758,
+        "net_r": -1311.6737,
+        "exp_r": -0.2254,
+        "pf": 0.697,
+        "max_dd_r": 1319.1969,
+        "t_stat": -12.77
+      }
+    },
+    "is_val_2025": {
+      "BASE_M5_CONF_15R": {
+        "trades": 2772,
+        "win_rate": 0.3351,
+        "net_r": -574.9107,
+        "exp_r": -0.2074,
+        "pf": 0.695,
+        "max_dd_r": 586.3728,
+        "t_stat": -9.13
+      },
+      "BASE_M5_CONF_20R": {
+        "trades": 2346,
+        "win_rate": 0.2886,
+        "net_r": -429.0809,
+        "exp_r": -0.1829,
+        "pf": 0.748,
+        "max_dd_r": 442.8252,
+        "t_stat": -6.48
+      },
+      "BASE_M5_CONF_20R_H4": {
+        "trades": 1178,
+        "win_rate": 0.3031,
+        "net_r": -139.0051,
+        "exp_r": -0.118,
+        "pf": 0.833,
+        "max_dd_r": 169.7677,
+        "t_stat": -2.89
+      }
+    }
+  },
+  "variants": {
+    "AMD_V5_ASIA_BOX": {
+      "is_train_2020_2024": {
+        "phase_share": {
+          "ACCUMULATION": 0.5631,
+          "MANIP_SPRING": 0.0397,
+          "MANIP_UPTHRUST": 0.0408,
+          "DIST_BULL": 0.1918,
+          "DIST_BEAR": 0.1645
+        },
+        "strategies": {
+          "PAC_RANGE_CONF": {
+            "trades": 5299,
+            "win_rate": 0.3063,
+            "net_r": -1495.6513,
+            "exp_r": -0.2823,
+            "pf": 0.604,
+            "max_dd_r": 1495.6513,
+            "t_stat": -17.72
+          },
+          "JUDAS_RAW": {
+            "trades": 2192,
+            "win_rate": 0.2436,
+            "net_r": -676.8485,
+            "exp_r": -0.3088,
+            "pf": 0.604,
+            "max_dd_r": 678.9261,
+            "t_stat": -11.32
+          },
+          "JUDAS_MTF_S2": {
+            "trades": 780,
+            "win_rate": 0.2321,
+            "net_r": -263.4359,
+            "exp_r": -0.3377,
+            "pf": 0.573,
+            "max_dd_r": 264.0596,
+            "t_stat": -7.46
+          },
+          "TREND_SNIPER": {
+            "trades": 2170,
+            "win_rate": 0.2756,
+            "net_r": -488.8351,
+            "exp_r": -0.2253,
+            "pf": 0.696,
+            "max_dd_r": 495.8339,
+            "t_stat": -7.9
+          },
+          "TREND_SNIPER_H4": {
+            "trades": 1069,
+            "win_rate": 0.2778,
+            "net_r": -238.1617,
+            "exp_r": -0.2228,
+            "pf": 0.698,
+            "max_dd_r": 245.5577,
+            "t_stat": -5.5
+          }
+        }
+      },
+      "is_val_2025": {
+        "phase_share": {
+          "ACCUMULATION": 0.6306,
+          "MANIP_SPRING": 0.0318,
+          "MANIP_UPTHRUST": 0.0289,
+          "DIST_BULL": 0.1931,
+          "DIST_BEAR": 0.1156
+        },
+        "strategies": {
+          "PAC_RANGE_CONF": {
+            "trades": 1070,
+            "win_rate": 0.3523,
+            "net_r": -173.1316,
+            "exp_r": -0.1618,
+            "pf": 0.755,
+            "max_dd_r": 176.9004,
+            "t_stat": -4.37
+          },
+          "JUDAS_RAW": {
+            "trades": 354,
+            "win_rate": 0.2429,
+            "net_r": -105.2971,
+            "exp_r": -0.2974,
+            "pf": 0.617,
+            "max_dd_r": 112.6258,
+            "t_stat": -4.34
+          },
+          "JUDAS_MTF_S2": {
+            "trades": 109,
+            "win_rate": 0.2661,
+            "net_r": -25.7872,
+            "exp_r": -0.2366,
+            "pf": 0.69,
+            "max_dd_r": 32.6751,
+            "t_stat": -1.82
+          },
+          "TREND_SNIPER": {
+            "trades": 369,
+            "win_rate": 0.2602,
+            "net_r": -94.1634,
+            "exp_r": -0.2552,
+            "pf": 0.66,
+            "max_dd_r": 100.284,
+            "t_stat": -3.75
+          },
+          "TREND_SNIPER_H4": {
+            "trades": 167,
+            "win_rate": 0.3114,
+            "net_r": -18.5704,
+            "exp_r": -0.1112,
+            "pf": 0.841,
+            "max_dd_r": 38.5544,
+            "t_stat": -1.04
+          }
+        }
+      },
+      "by_year": {
+        "2020": {
+          "phase_share": {
+            "ACCUMULATION": 0.5754,
+            "MANIP_SPRING": 0.0405,
+            "MANIP_UPTHRUST": 0.0391,
+            "DIST_BULL": 0.212,
+            "DIST_BEAR": 0.1331
+          },
+          "strategies": {
+            "PAC_RANGE_CONF": {
+              "trades": 1016,
+              "win_rate": 0.2972,
+              "net_r": -297.4999,
+              "exp_r": -0.2928,
+              "pf": 0.593,
+              "max_dd_r": 302.7221,
+              "t_stat": -8.01
+            },
+            "JUDAS_RAW": {
+              "trades": 407,
+              "win_rate": 0.2604,
+              "net_r": -100.856,
+              "exp_r": -0.2478,
+              "pf": 0.673,
+              "max_dd_r": 103.4746,
+              "t_stat": -3.8
+            },
+            "JUDAS_MTF_S2": {
+              "trades": 122,
+              "win_rate": 0.2213,
+              "net_r": -42.4424,
+              "exp_r": -0.3479,
+              "pf": 0.564,
+              "max_dd_r": 43.0661,
+              "t_stat": -2.99
+            },
+            "TREND_SNIPER": {
+              "trades": 444,
+              "win_rate": 0.2477,
+              "net_r": -126.6425,
+              "exp_r": -0.2852,
+              "pf": 0.63,
+              "max_dd_r": 139.1008,
+              "t_stat": -4.57
+            },
+            "TREND_SNIPER_H4": {
+              "trades": 223,
+              "win_rate": 0.2422,
+              "net_r": -66.3538,
+              "exp_r": -0.2976,
+              "pf": 0.615,
+              "max_dd_r": 79.8081,
+              "t_stat": -3.39
+            }
+          }
+        },
+        "2021": {
+          "phase_share": {
+            "ACCUMULATION": 0.57,
+            "MANIP_SPRING": 0.0411,
+            "MANIP_UPTHRUST": 0.0373,
+            "DIST_BULL": 0.1722,
+            "DIST_BEAR": 0.1794
+          },
+          "strategies": {
+            "PAC_RANGE_CONF": {
+              "trades": 1116,
+              "win_rate": 0.3163,
+              "net_r": -289.6384,
+              "exp_r": -0.2595,
+              "pf": 0.632,
+              "max_dd_r": 293.119,
+              "t_stat": -7.37
+            },
+            "JUDAS_RAW": {
+              "trades": 422,
+              "win_rate": 0.2417,
+              "net_r": -134.0663,
+              "exp_r": -0.3177,
+              "pf": 0.595,
+              "max_dd_r": 136.7689,
+              "t_stat": -5.12
+            },
+            "JUDAS_MTF_S2": {
+              "trades": 155,
+              "win_rate": 0.2387,
+              "net_r": -51.5474,
+              "exp_r": -0.3326,
+              "pf": 0.578,
+              "max_dd_r": 55.4073,
+              "t_stat": -3.28
+            },
+            "TREND_SNIPER": {
+              "trades": 415,
+              "win_rate": 0.2771,
+              "net_r": -96.291,
+              "exp_r": -0.232,
+              "pf": 0.687,
+              "max_dd_r": 108.6833,
+              "t_stat": -3.59
+            },
+            "TREND_SNIPER_H4": {
+              "trades": 197,
+              "win_rate": 0.2944,
+              "net_r": -34.8396,
+              "exp_r": -0.1769,
+              "pf": 0.756,
+              "max_dd_r": 43.0468,
+              "t_stat": -1.82
+            }
+          }
+        },
+        "2022": {
+          "phase_share": {
+            "ACCUMULATION": 0.5299,
+            "MANIP_SPRING": 0.0394,
+            "MANIP_UPTHRUST": 0.0439,
+            "DIST_BULL": 0.1941,
+            "DIST_BEAR": 0.1927
+          },
+          "strategies": {
+            "PAC_RANGE_CONF": {
+              "trades": 1013,
+              "win_rate": 0.2981,
+              "net_r": -296.2824,
+              "exp_r": -0.2925,
+              "pf": 0.594,
+              "max_dd_r": 296.2824,
+              "t_stat": -7.99
+            },
+            "JUDAS_RAW": {
+              "trades": 464,
+              "win_rate": 0.2457,
+              "net_r": -142.6133,
+              "exp_r": -0.3074,
+              "pf": 0.605,
+              "max_dd_r": 144.8531,
+              "t_stat": -5.21
+            },
+            "JUDAS_MTF_S2": {
+              "trades": 159,
+              "win_rate": 0.2264,
+              "net_r": -57.5823,
+              "exp_r": -0.3622,
+              "pf": 0.544,
+              "max_dd_r": 60.6295,
+              "t_stat": -3.7
+            },
+            "TREND_SNIPER": {
+              "trades": 464,
+              "win_rate": 0.2866,
+              "net_r": -98.595,
+              "exp_r": -0.2125,
+              "pf": 0.708,
+              "max_dd_r": 103.5797,
+              "t_stat": -3.46
+            },
+            "TREND_SNIPER_H4": {
+              "trades": 237,
+              "win_rate": 0.2954,
+              "net_r": -46.2175,
+              "exp_r": -0.195,
+              "pf": 0.729,
+              "max_dd_r": 50.2164,
+              "t_stat": -2.28
+            }
+          }
+        },
+        "2023": {
+          "phase_share": {
+            "ACCUMULATION": 0.5713,
+            "MANIP_SPRING": 0.0419,
+            "MANIP_UPTHRUST": 0.0444,
+            "DIST_BULL": 0.1707,
+            "DIST_BEAR": 0.1717
+          },
+          "strategies": {
+            "PAC_RANGE_CONF": {
+              "trades": 1030,
+              "win_rate": 0.3,
+              "net_r": -324.0304,
+              "exp_r": -0.3146,
+              "pf": 0.565,
+              "max_dd_r": 324.0304,
+              "t_stat": -8.96
+            },
+            "JUDAS_RAW": {
+              "trades": 448,
+              "win_rate": 0.2545,
+              "net_r": -125.042,
+              "exp_r": -0.2791,
+              "pf": 0.639,
+              "max_dd_r": 133.3015,
+              "t_stat": -4.53
+            },
+            "JUDAS_MTF_S2": {
+              "trades": 170,
+              "win_rate": 0.2765,
+              "net_r": -34.5784,
+              "exp_r": -0.2034,
+              "pf": 0.728,
+              "max_dd_r": 43.5703,
+              "t_stat": -1.96
+            },
+            "TREND_SNIPER": {
+              "trades": 398,
+              "win_rate": 0.2764,
+              "net_r": -90.7671,
+              "exp_r": -0.2281,
+              "pf": 0.692,
+              "max_dd_r": 105.2531,
+              "t_stat": -3.43
+            },
+            "TREND_SNIPER_H4": {
+              "trades": 199,
+              "win_rate": 0.2613,
+              "net_r": -56.9497,
+              "exp_r": -0.2862,
+              "pf": 0.622,
+              "max_dd_r": 63.4631,
+              "t_stat": -3.16
+            }
+          }
+        },
+        "2024": {
+          "phase_share": {
+            "ACCUMULATION": 0.569,
+            "MANIP_SPRING": 0.0357,
+            "MANIP_UPTHRUST": 0.0394,
+            "DIST_BULL": 0.2102,
+            "DIST_BEAR": 0.1457
+          },
+          "strategies": {
+            "PAC_RANGE_CONF": {
+              "trades": 1124,
+              "win_rate": 0.3176,
+              "net_r": -288.2003,
+              "exp_r": -0.2564,
+              "pf": 0.634,
+              "max_dd_r": 288.726,
+              "t_stat": -7.38
+            },
+            "JUDAS_RAW": {
+              "trades": 451,
+              "win_rate": 0.2173,
+              "net_r": -174.271,
+              "exp_r": -0.3864,
+              "pf": 0.521,
+              "max_dd_r": 176.3486,
+              "t_stat": -6.68
+            },
+            "JUDAS_MTF_S2": {
+              "trades": 174,
+              "win_rate": 0.1954,
+              "net_r": -77.2854,
+              "exp_r": -0.4442,
+              "pf": 0.463,
+              "max_dd_r": 77.2854,
+              "t_stat": -4.91
+            },
+            "TREND_SNIPER": {
+              "trades": 449,
+              "win_rate": 0.2895,
+              "net_r": -76.5394,
+              "exp_r": -0.1705,
+              "pf": 0.764,
+              "max_dd_r": 80.2192,
+              "t_stat": -2.64
+            },
+            "TREND_SNIPER_H4": {
+              "trades": 213,
+              "win_rate": 0.2958,
+              "net_r": -33.8011,
+              "exp_r": -0.1587,
+              "pf": 0.779,
+              "max_dd_r": 35.5291,
+              "t_stat": -1.7
+            }
+          }
+        },
+        "2025": {
+          "phase_share": {
+            "ACCUMULATION": 0.6306,
+            "MANIP_SPRING": 0.0318,
+            "MANIP_UPTHRUST": 0.0289,
+            "DIST_BULL": 0.1931,
+            "DIST_BEAR": 0.1156
+          },
+          "strategies": {
+            "PAC_RANGE_CONF": {
+              "trades": 1070,
+              "win_rate": 0.3523,
+              "net_r": -173.1316,
+              "exp_r": -0.1618,
+              "pf": 0.755,
+              "max_dd_r": 176.9004,
+              "t_stat": -4.37
+            },
+            "JUDAS_RAW": {
+              "trades": 354,
+              "win_rate": 0.2429,
+              "net_r": -105.2971,
+              "exp_r": -0.2974,
+              "pf": 0.617,
+              "max_dd_r": 112.6258,
+              "t_stat": -4.34
+            },
+            "JUDAS_MTF_S2": {
+              "trades": 109,
+              "win_rate": 0.2661,
+              "net_r": -25.7872,
+              "exp_r": -0.2366,
+              "pf": 0.69,
+              "max_dd_r": 32.6751,
+              "t_stat": -1.82
+            },
+            "TREND_SNIPER": {
+              "trades": 369,
+              "win_rate": 0.2602,
+              "net_r": -94.1634,
+              "exp_r": -0.2552,
+              "pf": 0.66,
+              "max_dd_r": 100.284,
+              "t_stat": -3.75
+            },
+            "TREND_SNIPER_H4": {
+              "trades": 167,
+              "win_rate": 0.3114,
+              "net_r": -18.5704,
+              "exp_r": -0.1112,
+              "pf": 0.841,
+              "max_dd_r": 38.5544,
+              "t_stat": -1.04
+            }
+          }
+        }
+      }
+    },
+    "AMD_V6_HTF_M15": {
+      "is_train_2020_2024": {
+        "phase_share": {
+          "ACCUMULATION": 0.4781,
+          "MANIP_SPRING": 0.0853,
+          "MANIP_UPTHRUST": 0.0829,
+          "DIST_BULL": 0.1929,
+          "DIST_BEAR": 0.1607
+        },
+        "strategies": {
+          "PAC_RANGE_CONF": {
+            "trades": 4068,
+            "win_rate": 0.3026,
+            "net_r": -1186.6831,
+            "exp_r": -0.2917,
+            "pf": 0.594,
+            "max_dd_r": 1189.7619,
+            "t_stat": -16.02
+          },
+          "JUDAS_RAW": {
+            "trades": 2468,
+            "win_rate": 0.2642,
+            "net_r": -618.7269,
+            "exp_r": -0.2507,
+            "pf": 0.67,
+            "max_dd_r": 626.9005,
+            "t_stat": -9.52
+          },
+          "JUDAS_MTF_S2": {
+            "trades": 1063,
+            "win_rate": 0.2747,
+            "net_r": -230.8169,
+            "exp_r": -0.2171,
+            "pf": 0.711,
+            "max_dd_r": 249.2914,
+            "t_stat": -5.32
+          },
+          "TREND_SNIPER": {
+            "trades": 2835,
+            "win_rate": 0.2751,
+            "net_r": -638.19,
+            "exp_r": -0.2251,
+            "pf": 0.697,
+            "max_dd_r": 645.3034,
+            "t_stat": -8.99
+          },
+          "TREND_SNIPER_H4": {
+            "trades": 1433,
+            "win_rate": 0.2861,
+            "net_r": -276.2256,
+            "exp_r": -0.1928,
+            "pf": 0.736,
+            "max_dd_r": 282.1327,
+            "t_stat": -5.4
+          }
+        }
+      },
+      "is_val_2025": {
+        "phase_share": {
+          "ACCUMULATION": 0.4387,
+          "MANIP_SPRING": 0.084,
+          "MANIP_UPTHRUST": 0.0793,
+          "DIST_BULL": 0.256,
+          "DIST_BEAR": 0.142
+        },
+        "strategies": {
+          "PAC_RANGE_CONF": {
+            "trades": 724,
+            "win_rate": 0.3343,
+            "net_r": -164.241,
+            "exp_r": -0.2269,
+            "pf": 0.668,
+            "max_dd_r": 174.0987,
+            "t_stat": -5.26
+          },
+          "JUDAS_RAW": {
+            "trades": 531,
+            "win_rate": 0.2881,
+            "net_r": -84.3647,
+            "exp_r": -0.1589,
+            "pf": 0.781,
+            "max_dd_r": 86.9731,
+            "t_stat": -2.7
+          },
+          "JUDAS_MTF_S2": {
+            "trades": 207,
+            "win_rate": 0.3478,
+            "net_r": 4.9958,
+            "exp_r": 0.0241,
+            "pf": 1.036,
+            "max_dd_r": 18.4733,
+            "t_stat": 0.24
+          },
+          "TREND_SNIPER": {
+            "trades": 601,
+            "win_rate": 0.3045,
+            "net_r": -68.6465,
+            "exp_r": -0.1142,
+            "pf": 0.838,
+            "max_dd_r": 82.1868,
+            "t_stat": -2.0
+          },
+          "TREND_SNIPER_H4": {
+            "trades": 302,
+            "win_rate": 0.3146,
+            "net_r": -27.8066,
+            "exp_r": -0.0921,
+            "pf": 0.868,
+            "max_dd_r": 50.0593,
+            "t_stat": -1.14
+          }
+        }
+      },
+      "by_year": {
+        "2020": {
+          "phase_share": {
+            "ACCUMULATION": 0.4877,
+            "MANIP_SPRING": 0.093,
+            "MANIP_UPTHRUST": 0.0782,
+            "DIST_BULL": 0.2045,
+            "DIST_BEAR": 0.1366
+          },
+          "strategies": {
+            "PAC_RANGE_CONF": {
+              "trades": 861,
+              "win_rate": 0.3089,
+              "net_r": -231.8233,
+              "exp_r": -0.2692,
+              "pf": 0.621,
+              "max_dd_r": 234.9021,
+              "t_stat": -6.76
+            },
+            "JUDAS_RAW": {
+              "trades": 468,
+              "win_rate": 0.2906,
+              "net_r": -76.1975,
+              "exp_r": -0.1628,
+              "pf": 0.777,
+              "max_dd_r": 90.2424,
+              "t_stat": -2.59
+            },
+            "JUDAS_MTF_S2": {
+              "trades": 197,
+              "win_rate": 0.2995,
+              "net_r": -25.3199,
+              "exp_r": -0.1285,
+              "pf": 0.823,
+              "max_dd_r": 47.0316,
+              "t_stat": -1.29
+            },
+            "TREND_SNIPER": {
+              "trades": 559,
+              "win_rate": 0.2558,
+              "net_r": -149.4184,
+              "exp_r": -0.2673,
+              "pf": 0.648,
+              "max_dd_r": 161.9913,
+              "t_stat": -4.77
+            },
+            "TREND_SNIPER_H4": {
+              "trades": 288,
+              "win_rate": 0.2812,
+              "net_r": -55.4099,
+              "exp_r": -0.1924,
+              "pf": 0.738,
+              "max_dd_r": 66.7764,
+              "t_stat": -2.37
+            }
+          }
+        },
+        "2021": {
+          "phase_share": {
+            "ACCUMULATION": 0.5055,
+            "MANIP_SPRING": 0.08,
+            "MANIP_UPTHRUST": 0.0773,
+            "DIST_BULL": 0.1789,
+            "DIST_BEAR": 0.1583
+          },
+          "strategies": {
+            "PAC_RANGE_CONF": {
+              "trades": 818,
+              "win_rate": 0.2861,
+              "net_r": -262.7902,
+              "exp_r": -0.3213,
+              "pf": 0.564,
+              "max_dd_r": 266.7687,
+              "t_stat": -7.92
+            },
+            "JUDAS_RAW": {
+              "trades": 464,
+              "win_rate": 0.2802,
+              "net_r": -94.4343,
+              "exp_r": -0.2035,
+              "pf": 0.726,
+              "max_dd_r": 104.8784,
+              "t_stat": -3.29
+            },
+            "JUDAS_MTF_S2": {
+              "trades": 196,
+              "win_rate": 0.2653,
+              "net_r": -48.7776,
+              "exp_r": -0.2489,
+              "pf": 0.673,
+              "max_dd_r": 57.4061,
+              "t_stat": -2.66
+            },
+            "TREND_SNIPER": {
+              "trades": 561,
+              "win_rate": 0.2602,
+              "net_r": -156.6441,
+              "exp_r": -0.2792,
+              "pf": 0.633,
+              "max_dd_r": 170.1382,
+              "t_stat": -5.08
+            },
+            "TREND_SNIPER_H4": {
+              "trades": 266,
+              "win_rate": 0.2707,
+              "net_r": -62.6386,
+              "exp_r": -0.2355,
+              "pf": 0.687,
+              "max_dd_r": 69.6676,
+              "t_stat": -2.86
+            }
+          }
+        },
+        "2022": {
+          "phase_share": {
+            "ACCUMULATION": 0.4612,
+            "MANIP_SPRING": 0.0903,
+            "MANIP_UPTHRUST": 0.081,
+            "DIST_BULL": 0.1741,
+            "DIST_BEAR": 0.1935
+          },
+          "strategies": {
+            "PAC_RANGE_CONF": {
+              "trades": 801,
+              "win_rate": 0.2871,
+              "net_r": -257.4056,
+              "exp_r": -0.3214,
+              "pf": 0.562,
+              "max_dd_r": 259.1183,
+              "t_stat": -7.76
+            },
+            "JUDAS_RAW": {
+              "trades": 538,
+              "win_rate": 0.2323,
+              "net_r": -187.6094,
+              "exp_r": -0.3487,
+              "pf": 0.56,
+              "max_dd_r": 188.391,
+              "t_stat": -6.49
+            },
+            "JUDAS_MTF_S2": {
+              "trades": 238,
+              "win_rate": 0.2437,
+              "net_r": -75.521,
+              "exp_r": -0.3173,
+              "pf": 0.594,
+              "max_dd_r": 80.5514,
+              "t_stat": -3.86
+            },
+            "TREND_SNIPER": {
+              "trades": 573,
+              "win_rate": 0.2792,
+              "net_r": -121.5829,
+              "exp_r": -0.2122,
+              "pf": 0.713,
+              "max_dd_r": 121.5829,
+              "t_stat": -3.79
+            },
+            "TREND_SNIPER_H4": {
+              "trades": 289,
+              "win_rate": 0.301,
+              "net_r": -46.634,
+              "exp_r": -0.1614,
+              "pf": 0.774,
+              "max_dd_r": 46.634,
+              "t_stat": -2.03
+            }
+          }
+        },
+        "2023": {
+          "phase_share": {
+            "ACCUMULATION": 0.4788,
+            "MANIP_SPRING": 0.0819,
+            "MANIP_UPTHRUST": 0.086,
+            "DIST_BULL": 0.1859,
+            "DIST_BEAR": 0.1673
+          },
+          "strategies": {
+            "PAC_RANGE_CONF": {
+              "trades": 765,
+              "win_rate": 0.3203,
+              "net_r": -214.0998,
+              "exp_r": -0.2799,
+              "pf": 0.602,
+              "max_dd_r": 221.8962,
+              "t_stat": -6.85
+            },
+            "JUDAS_RAW": {
+              "trades": 462,
+              "win_rate": 0.2403,
+              "net_r": -148.1018,
+              "exp_r": -0.3206,
+              "pf": 0.592,
+              "max_dd_r": 149.0479,
+              "t_stat": -5.4
+            },
+            "JUDAS_MTF_S2": {
+              "trades": 209,
+              "win_rate": 0.2775,
+              "net_r": -43.2209,
+              "exp_r": -0.2068,
+              "pf": 0.724,
+              "max_dd_r": 48.3944,
+              "t_stat": -2.22
+            },
+            "TREND_SNIPER": {
+              "trades": 542,
+              "win_rate": 0.2841,
+              "net_r": -103.8013,
+              "exp_r": -0.1915,
+              "pf": 0.739,
+              "max_dd_r": 117.2984,
+              "t_stat": -3.26
+            },
+            "TREND_SNIPER_H4": {
+              "trades": 285,
+              "win_rate": 0.2737,
+              "net_r": -63.5636,
+              "exp_r": -0.223,
+              "pf": 0.7,
+              "max_dd_r": 69.1676,
+              "t_stat": -2.77
+            }
+          }
+        },
+        "2024": {
+          "phase_share": {
+            "ACCUMULATION": 0.4574,
+            "MANIP_SPRING": 0.0813,
+            "MANIP_UPTHRUST": 0.0921,
+            "DIST_BULL": 0.2213,
+            "DIST_BEAR": 0.1478
+          },
+          "strategies": {
+            "PAC_RANGE_CONF": {
+              "trades": 823,
+              "win_rate": 0.3111,
+              "net_r": -220.5641,
+              "exp_r": -0.268,
+              "pf": 0.623,
+              "max_dd_r": 226.8654,
+              "t_stat": -6.54
+            },
+            "JUDAS_RAW": {
+              "trades": 536,
+              "win_rate": 0.2799,
+              "net_r": -112.3839,
+              "exp_r": -0.2097,
+              "pf": 0.718,
+              "max_dd_r": 117.1076,
+              "t_stat": -3.67
+            },
+            "JUDAS_MTF_S2": {
+              "trades": 223,
+              "win_rate": 0.2915,
+              "net_r": -37.9776,
+              "exp_r": -0.1703,
+              "pf": 0.767,
+              "max_dd_r": 44.2998,
+              "t_stat": -1.89
+            },
+            "TREND_SNIPER": {
+              "trades": 600,
+              "win_rate": 0.295,
+              "net_r": -106.7433,
+              "exp_r": -0.1779,
+              "pf": 0.752,
+              "max_dd_r": 111.5828,
+              "t_stat": -3.28
+            },
+            "TREND_SNIPER_H4": {
+              "trades": 305,
+              "win_rate": 0.3016,
+              "net_r": -47.9794,
+              "exp_r": -0.1573,
+              "pf": 0.779,
+              "max_dd_r": 47.9794,
+              "t_stat": -2.05
+            }
+          }
+        },
+        "2025": {
+          "phase_share": {
+            "ACCUMULATION": 0.4387,
+            "MANIP_SPRING": 0.084,
+            "MANIP_UPTHRUST": 0.0793,
+            "DIST_BULL": 0.256,
+            "DIST_BEAR": 0.142
+          },
+          "strategies": {
+            "PAC_RANGE_CONF": {
+              "trades": 724,
+              "win_rate": 0.3343,
+              "net_r": -164.241,
+              "exp_r": -0.2269,
+              "pf": 0.668,
+              "max_dd_r": 174.0987,
+              "t_stat": -5.26
+            },
+            "JUDAS_RAW": {
+              "trades": 531,
+              "win_rate": 0.2881,
+              "net_r": -84.3647,
+              "exp_r": -0.1589,
+              "pf": 0.781,
+              "max_dd_r": 86.9731,
+              "t_stat": -2.7
+            },
+            "JUDAS_MTF_S2": {
+              "trades": 207,
+              "win_rate": 0.3478,
+              "net_r": 4.9958,
+              "exp_r": 0.0241,
+              "pf": 1.036,
+              "max_dd_r": 18.4733,
+              "t_stat": 0.24
+            },
+            "TREND_SNIPER": {
+              "trades": 601,
+              "win_rate": 0.3045,
+              "net_r": -68.6465,
+              "exp_r": -0.1142,
+              "pf": 0.838,
+              "max_dd_r": 82.1868,
+              "t_stat": -2.0
+            },
+            "TREND_SNIPER_H4": {
+              "trades": 302,
+              "win_rate": 0.3146,
+              "net_r": -27.8066,
+              "exp_r": -0.0921,
+              "pf": 0.868,
+              "max_dd_r": 50.0593,
+              "t_stat": -1.14
+            }
+          }
+        }
+      }
+    },
+    "AMD_V7_HYBRID": {
+      "is_train_2020_2024": {
+        "phase_share": {
+          "ACCUMULATION": 0.6461,
+          "MANIP_SPRING": 0.0556,
+          "MANIP_UPTHRUST": 0.0528,
+          "DIST_BULL": 0.134,
+          "DIST_BEAR": 0.1114
+        },
+        "strategies": {
+          "PAC_RANGE_CONF": {
+            "trades": 5624,
+            "win_rate": 0.308,
+            "net_r": -1565.7134,
+            "exp_r": -0.2784,
+            "pf": 0.609,
+            "max_dd_r": 1565.7134,
+            "t_stat": -17.92
+          },
+          "JUDAS_RAW": {
+            "trades": 2494,
+            "win_rate": 0.2494,
+            "net_r": -731.8265,
+            "exp_r": -0.2934,
+            "pf": 0.622,
+            "max_dd_r": 733.7527,
+            "t_stat": -11.39
+          },
+          "JUDAS_MTF_S2": {
+            "trades": 988,
+            "win_rate": 0.2551,
+            "net_r": -269.2874,
+            "exp_r": -0.2726,
+            "pf": 0.646,
+            "max_dd_r": 273.9376,
+            "t_stat": -6.55
+          },
+          "TREND_SNIPER": {
+            "trades": 1946,
+            "win_rate": 0.2842,
+            "net_r": -376.3497,
+            "exp_r": -0.1934,
+            "pf": 0.736,
+            "max_dd_r": 383.7558,
+            "t_stat": -6.3
+          },
+          "TREND_SNIPER_H4": {
+            "trades": 955,
+            "win_rate": 0.2869,
+            "net_r": -175.077,
+            "exp_r": -0.1833,
+            "pf": 0.748,
+            "max_dd_r": 182.4831,
+            "t_stat": -4.16
+          }
+        }
+      },
+      "is_val_2025": {
+        "phase_share": {
+          "ACCUMULATION": 0.6565,
+          "MANIP_SPRING": 0.0468,
+          "MANIP_UPTHRUST": 0.0466,
+          "DIST_BULL": 0.1604,
+          "DIST_BEAR": 0.0897
+        },
+        "strategies": {
+          "PAC_RANGE_CONF": {
+            "trades": 1159,
+            "win_rate": 0.3425,
+            "net_r": -224.559,
+            "exp_r": -0.1938,
+            "pf": 0.71,
+            "max_dd_r": 240.4294,
+            "t_stat": -5.59
+          },
+          "JUDAS_RAW": {
+            "trades": 462,
+            "win_rate": 0.2706,
+            "net_r": -100.7887,
+            "exp_r": -0.2182,
+            "pf": 0.708,
+            "max_dd_r": 104.8424,
+            "t_stat": -3.52
+          },
+          "JUDAS_MTF_S2": {
+            "trades": 153,
+            "win_rate": 0.3072,
+            "net_r": -16.9709,
+            "exp_r": -0.1109,
+            "pf": 0.846,
+            "max_dd_r": 30.9555,
+            "t_stat": -0.98
+          },
+          "TREND_SNIPER": {
+            "trades": 396,
+            "win_rate": 0.2828,
+            "net_r": -73.5697,
+            "exp_r": -0.1858,
+            "pf": 0.744,
+            "max_dd_r": 85.7743,
+            "t_stat": -2.75
+          },
+          "TREND_SNIPER_H4": {
+            "trades": 190,
+            "win_rate": 0.3211,
+            "net_r": -14.6575,
+            "exp_r": -0.0771,
+            "pf": 0.888,
+            "max_dd_r": 36.4388,
+            "t_stat": -0.76
+          }
+        }
+      },
+      "by_year": {
+        "2020": {
+          "phase_share": {
+            "ACCUMULATION": 0.6453,
+            "MANIP_SPRING": 0.0601,
+            "MANIP_UPTHRUST": 0.0538,
+            "DIST_BULL": 0.1467,
+            "DIST_BEAR": 0.0941
+          },
+          "strategies": {
+            "PAC_RANGE_CONF": {
+              "trades": 1088,
+              "win_rate": 0.2987,
+              "net_r": -315.3027,
+              "exp_r": -0.2898,
+              "pf": 0.598,
+              "max_dd_r": 316.6937,
+              "t_stat": -8.19
+            },
+            "JUDAS_RAW": {
+              "trades": 470,
+              "win_rate": 0.2787,
+              "net_r": -92.7394,
+              "exp_r": -0.1973,
+              "pf": 0.735,
+              "max_dd_r": 92.7394,
+              "t_stat": -3.18
+            },
+            "JUDAS_MTF_S2": {
+              "trades": 179,
+              "win_rate": 0.2514,
+              "net_r": -47.8196,
+              "exp_r": -0.2671,
+              "pf": 0.656,
+              "max_dd_r": 47.8196,
+              "t_stat": -2.66
+            },
+            "TREND_SNIPER": {
+              "trades": 395,
+              "win_rate": 0.2658,
+              "net_r": -92.2588,
+              "exp_r": -0.2336,
+              "pf": 0.688,
+              "max_dd_r": 105.1243,
+              "t_stat": -3.46
+            },
+            "TREND_SNIPER_H4": {
+              "trades": 202,
+              "win_rate": 0.2673,
+              "net_r": -45.7287,
+              "exp_r": -0.2264,
+              "pf": 0.697,
+              "max_dd_r": 58.5942,
+              "t_stat": -2.38
+            }
+          }
+        },
+        "2021": {
+          "phase_share": {
+            "ACCUMULATION": 0.6546,
+            "MANIP_SPRING": 0.0537,
+            "MANIP_UPTHRUST": 0.0493,
+            "DIST_BULL": 0.1243,
+            "DIST_BEAR": 0.1182
+          },
+          "strategies": {
+            "PAC_RANGE_CONF": {
+              "trades": 1139,
+              "win_rate": 0.3047,
+              "net_r": -320.584,
+              "exp_r": -0.2815,
+              "pf": 0.608,
+              "max_dd_r": 321.5877,
+              "t_stat": -8.08
+            },
+            "JUDAS_RAW": {
+              "trades": 486,
+              "win_rate": 0.2551,
+              "net_r": -135.5392,
+              "exp_r": -0.2789,
+              "pf": 0.638,
+              "max_dd_r": 138.8931,
+              "t_stat": -4.76
+            },
+            "JUDAS_MTF_S2": {
+              "trades": 189,
+              "win_rate": 0.254,
+              "net_r": -53.32,
+              "exp_r": -0.2821,
+              "pf": 0.634,
+              "max_dd_r": 59.9137,
+              "t_stat": -3.0
+            },
+            "TREND_SNIPER": {
+              "trades": 383,
+              "win_rate": 0.2742,
+              "net_r": -93.2886,
+              "exp_r": -0.2436,
+              "pf": 0.674,
+              "max_dd_r": 101.7471,
+              "t_stat": -3.62
+            },
+            "TREND_SNIPER_H4": {
+              "trades": 173,
+              "win_rate": 0.2659,
+              "net_r": -42.1447,
+              "exp_r": -0.2436,
+              "pf": 0.678,
+              "max_dd_r": 45.902,
+              "t_stat": -2.36
+            }
+          }
+        },
+        "2022": {
+          "phase_share": {
+            "ACCUMULATION": 0.6344,
+            "MANIP_SPRING": 0.0583,
+            "MANIP_UPTHRUST": 0.0546,
+            "DIST_BULL": 0.1265,
+            "DIST_BEAR": 0.1261
+          },
+          "strategies": {
+            "PAC_RANGE_CONF": {
+              "trades": 1115,
+              "win_rate": 0.3049,
+              "net_r": -310.7184,
+              "exp_r": -0.2787,
+              "pf": 0.61,
+              "max_dd_r": 310.7184,
+              "t_stat": -7.93
+            },
+            "JUDAS_RAW": {
+              "trades": 545,
+              "win_rate": 0.2477,
+              "net_r": -165.8662,
+              "exp_r": -0.3043,
+              "pf": 0.609,
+              "max_dd_r": 170.1695,
+              "t_stat": -5.58
+            },
+            "JUDAS_MTF_S2": {
+              "trades": 213,
+              "win_rate": 0.277,
+              "net_r": -46.7672,
+              "exp_r": -0.2196,
+              "pf": 0.707,
+              "max_dd_r": 47.7152,
+              "t_stat": -2.42
+            },
+            "TREND_SNIPER": {
+              "trades": 401,
+              "win_rate": 0.2793,
+              "net_r": -85.5818,
+              "exp_r": -0.2134,
+              "pf": 0.71,
+              "max_dd_r": 85.7613,
+              "t_stat": -3.2
+            },
+            "TREND_SNIPER_H4": {
+              "trades": 204,
+              "win_rate": 0.299,
+              "net_r": -33.6198,
+              "exp_r": -0.1648,
+              "pf": 0.77,
+              "max_dd_r": 37.0815,
+              "t_stat": -1.74
+            }
+          }
+        },
+        "2023": {
+          "phase_share": {
+            "ACCUMULATION": 0.6463,
+            "MANIP_SPRING": 0.0553,
+            "MANIP_UPTHRUST": 0.0537,
+            "DIST_BULL": 0.1278,
+            "DIST_BEAR": 0.1169
+          },
+          "strategies": {
+            "PAC_RANGE_CONF": {
+              "trades": 1081,
+              "win_rate": 0.3154,
+              "net_r": -300.7884,
+              "exp_r": -0.2783,
+              "pf": 0.607,
+              "max_dd_r": 305.6526,
+              "t_stat": -8.0
+            },
+            "JUDAS_RAW": {
+              "trades": 483,
+              "win_rate": 0.2215,
+              "net_r": -181.0454,
+              "exp_r": -0.3748,
+              "pf": 0.535,
+              "max_dd_r": 182.9344,
+              "t_stat": -6.64
+            },
+            "JUDAS_MTF_S2": {
+              "trades": 209,
+              "win_rate": 0.2297,
+              "net_r": -72.0266,
+              "exp_r": -0.3446,
+              "pf": 0.568,
+              "max_dd_r": 74.2598,
+              "t_stat": -3.92
+            },
+            "TREND_SNIPER": {
+              "trades": 366,
+              "win_rate": 0.2978,
+              "net_r": -52.8433,
+              "exp_r": -0.1444,
+              "pf": 0.799,
+              "max_dd_r": 75.8208,
+              "t_stat": -1.98
+            },
+            "TREND_SNIPER_H4": {
+              "trades": 179,
+              "win_rate": 0.2905,
+              "net_r": -30.2474,
+              "exp_r": -0.169,
+              "pf": 0.767,
+              "max_dd_r": 41.0805,
+              "t_stat": -1.63
+            }
+          }
+        },
+        "2024": {
+          "phase_share": {
+            "ACCUMULATION": 0.65,
+            "MANIP_SPRING": 0.0506,
+            "MANIP_UPTHRUST": 0.0528,
+            "DIST_BULL": 0.1447,
+            "DIST_BEAR": 0.1019
+          },
+          "strategies": {
+            "PAC_RANGE_CONF": {
+              "trades": 1201,
+              "win_rate": 0.3156,
+              "net_r": -318.3199,
+              "exp_r": -0.265,
+              "pf": 0.624,
+              "max_dd_r": 322.26,
+              "t_stat": -7.88
+            },
+            "JUDAS_RAW": {
+              "trades": 510,
+              "win_rate": 0.2451,
+              "net_r": -156.6363,
+              "exp_r": -0.3071,
+              "pf": 0.606,
+              "max_dd_r": 158.5625,
+              "t_stat": -5.42
+            },
+            "JUDAS_MTF_S2": {
+              "trades": 198,
+              "win_rate": 0.2626,
+              "net_r": -49.354,
+              "exp_r": -0.2493,
+              "pf": 0.672,
+              "max_dd_r": 54.842,
+              "t_stat": -2.66
+            },
+            "TREND_SNIPER": {
+              "trades": 401,
+              "win_rate": 0.3042,
+              "net_r": -52.3772,
+              "exp_r": -0.1306,
+              "pf": 0.815,
+              "max_dd_r": 58.0533,
+              "t_stat": -1.9
+            },
+            "TREND_SNIPER_H4": {
+              "trades": 197,
+              "win_rate": 0.3096,
+              "net_r": -23.3363,
+              "exp_r": -0.1185,
+              "pf": 0.831,
+              "max_dd_r": 28.7774,
+              "t_stat": -1.2
+            }
+          }
+        },
+        "2025": {
+          "phase_share": {
+            "ACCUMULATION": 0.6565,
+            "MANIP_SPRING": 0.0468,
+            "MANIP_UPTHRUST": 0.0466,
+            "DIST_BULL": 0.1604,
+            "DIST_BEAR": 0.0897
+          },
+          "strategies": {
+            "PAC_RANGE_CONF": {
+              "trades": 1159,
+              "win_rate": 0.3425,
+              "net_r": -224.559,
+              "exp_r": -0.1938,
+              "pf": 0.71,
+              "max_dd_r": 240.4294,
+              "t_stat": -5.59
+            },
+            "JUDAS_RAW": {
+              "trades": 462,
+              "win_rate": 0.2706,
+              "net_r": -100.7887,
+              "exp_r": -0.2182,
+              "pf": 0.708,
+              "max_dd_r": 104.8424,
+              "t_stat": -3.52
+            },
+            "JUDAS_MTF_S2": {
+              "trades": 153,
+              "win_rate": 0.3072,
+              "net_r": -16.9709,
+              "exp_r": -0.1109,
+              "pf": 0.846,
+              "max_dd_r": 30.9555,
+              "t_stat": -0.98
+            },
+            "TREND_SNIPER": {
+              "trades": 396,
+              "win_rate": 0.2828,
+              "net_r": -73.5697,
+              "exp_r": -0.1858,
+              "pf": 0.744,
+              "max_dd_r": 85.7743,
+              "t_stat": -2.75
+            },
+            "TREND_SNIPER_H4": {
+              "trades": 190,
+              "win_rate": 0.3211,
+              "net_r": -14.6575,
+              "exp_r": -0.0771,
+              "pf": 0.888,
+              "max_dd_r": 36.4388,
+              "t_stat": -0.76
+            }
+          }
+        }
+      }
+    }
+  }
+}

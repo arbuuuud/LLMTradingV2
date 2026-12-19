@@ -314,13 +314,247 @@ def _eval_pivot_low(
     return None
 
 
+def _has_overlapping_same_dir_base(
+    existing_controls: Optional[Sequence[ControlZone]],
+    ctype: ControlType,
+    base_start_bar: int,
+    base_end_bar: int,
+) -> bool:
+    if not existing_controls:
+        return False
+    for ex in reversed(existing_controls):
+        if ex.control_type != ctype:
+            continue
+        if ex.base_end_bar < base_start_bar:
+            continue
+        if ex.base_start_bar <= base_end_bar and ex.base_end_bar >= base_start_bar:
+            return True
+    return False
+
+
+def _detect_control_multi_at_bar(
+    candles: Sequence[Candle],
+    idx: int,
+    cfg: Engine2Config,
+    next_control_id: Callable[[], int],
+    existing_controls: Optional[Sequence[ControlZone]] = None,
+) -> Optional[ControlZone]:
+    """Multi-Candle S&D DetectControl matching PAC_Engine2_Visual.mq5 1:1."""
+    if idx < 2 or idx < cfg.atr_period - 1:
+        return None
+    c0 = candles[idx]
+    if c0.atr14 <= 0.0:
+        return None
+
+    if c0.close > c0.open:
+        ctype = ControlType.RBR
+        is_rbr = True
+    elif c0.close < c0.open:
+        ctype = ControlType.DBD
+        is_rbr = False
+    else:
+        return None
+
+    max_lo = max(1, min(5, cfg.max_leg_out_candles))
+    min_b = max(1, cfg.min_base_candles)
+    max_b = max(min_b, min(6, cfg.max_base_candles))
+    max_li = max(1, min(5, cfg.max_leg_in_candles))
+
+    for lo_len in range(1, max_lo + 1):
+        lo_start_pos = idx - lo_len + 1
+        if lo_start_pos < min_b + 1:
+            break
+
+        lo_min_body = cfg.dominant_body_ratio if lo_len == 1 else cfg.multi_leg_min_body_ratio
+        lo_ok = True
+        lo_high = -1e18
+        lo_low = 1e18
+        for k in range(lo_start_pos, idx + 1):
+            ck = candles[k]
+            br, _, rng = candle_ratios(ck)
+            if rng <= 0.0 or br < lo_min_body:
+                lo_ok = False
+                break
+            if is_rbr and not (ck.close > ck.open):
+                lo_ok = False
+                break
+            if not is_rbr and not (ck.close < ck.open):
+                lo_ok = False
+                break
+            if k > lo_start_pos:
+                prev_c = candles[k - 1]
+                if (is_rbr and ck.close <= prev_c.close) or (not is_rbr and ck.close >= prev_c.close):
+                    lo_ok = False
+                    break
+            if ck.high > lo_high:
+                lo_high = ck.high
+            if ck.low < lo_low:
+                lo_low = ck.low
+        if not lo_ok:
+            continue
+
+        lo_span = lo_high - lo_low
+        lo_disp = (
+            c0.close - candles[lo_start_pos].open
+            if is_rbr
+            else candles[lo_start_pos].open - c0.close
+        )
+        if lo_span < cfg.min_leg_out_atr * c0.atr14 or lo_disp <= 0.0:
+            continue
+
+        for base_len in range(min_b, max_b + 1):
+            base_end_pos = lo_start_pos - 1
+            base_start_pos = lo_start_pos - base_len
+            if base_start_pos < 1:
+                break
+
+            b_start_bar = candles[base_start_pos].bar_index
+            b_end_bar = candles[base_end_pos].bar_index
+            if _has_overlapping_same_dir_base(existing_controls, ctype, b_start_bar, b_end_bar):
+                continue
+
+            base_candles = candles[base_start_pos : base_end_pos + 1]
+            base_high = max(b.high for b in base_candles)
+            base_low = min(b.low for b in base_candles)
+            base_height = base_high - base_low
+            if base_height <= 0.0:
+                continue
+            if is_rbr and c0.close <= base_high:
+                continue
+            if not is_rbr and c0.close >= base_low:
+                continue
+            if lo_span < cfg.min_departure_base_mult * base_height:
+                continue
+
+            for li_len in range(1, max_li + 1):
+                li_end_pos = base_start_pos - 1
+                li_start_pos = base_start_pos - li_len
+                if li_start_pos < 0:
+                    break
+
+                li_min_body = cfg.dominant_body_ratio if li_len == 1 else cfg.multi_leg_min_body_ratio
+                li_ok = True
+                li_high = -1e18
+                li_low = 1e18
+                for k in range(li_start_pos, li_end_pos + 1):
+                    lk = candles[k]
+                    br, _, rng = candle_ratios(lk)
+                    if rng <= 0.0 or br < li_min_body:
+                        li_ok = False
+                        break
+                    if is_rbr and not (lk.close > lk.open):
+                        li_ok = False
+                        break
+                    if not is_rbr and not (lk.close < lk.open):
+                        li_ok = False
+                        break
+                    if lk.high > li_high:
+                        li_high = lk.high
+                    if lk.low < li_low:
+                        li_low = lk.low
+                if not li_ok:
+                    continue
+
+                li_span = li_high - li_low
+                li_disp = (
+                    candles[li_end_pos].close - candles[li_start_pos].open
+                    if is_rbr
+                    else candles[li_start_pos].open - candles[li_end_pos].close
+                )
+                if li_span < cfg.min_leg_in_atr * c0.atr14 or li_disp <= 0.0:
+                    continue
+
+                li_start = candles[li_start_pos]
+                if is_rbr and base_low <= li_start.open:
+                    continue
+                if not is_rbr and base_high >= li_start.open:
+                    continue
+                if cfg.require_leg_out_break_leg_in:
+                    if is_rbr and c0.close <= li_high:
+                        continue
+                    if not is_rbr and c0.close >= li_low:
+                        continue
+
+                # Hybrid Base check: DomWick OR Small Base
+                min_leg_span = min(li_span, lo_span)
+                base_ok = True
+                for bc in base_candles:
+                    if is_dominant_wick(bc, cfg):
+                        continue
+                    bc_rng = bc.high - bc.low
+                    bc_atr = bc.atr14 if bc.atr14 > 0.0 else c0.atr14
+                    small_ok = (
+                        cfg.allow_small_base
+                        and bc_rng > 0.0
+                        and bc_atr > 0.0
+                        and min_leg_span > 0.0
+                        and bc_rng <= cfg.small_base_max_atr * bc_atr
+                        and bc_rng <= cfg.small_base_max_leg_ratio * min_leg_span
+                    )
+                    if not small_ok:
+                        base_ok = False
+                        break
+                if not base_ok:
+                    continue
+
+                if is_rbr:
+                    proximal = base_high
+                    distal = (
+                        min(base_low, lo_low)
+                        if cfg.control_boundary_rule == ControlBoundaryRule.BASE_PLUS_LEGOUT_DISTAL
+                        else base_low
+                    )
+                else:
+                    proximal = base_low
+                    distal = (
+                        max(base_high, lo_high)
+                        if cfg.control_boundary_rule == ControlBoundaryRule.BASE_PLUS_LEGOUT_DISTAL
+                        else base_high
+                    )
+
+                bwidth = abs(proximal - distal)
+                if bwidth <= 0.0:
+                    continue
+
+                return ControlZone(
+                    control_id=next_control_id(),
+                    control_type=ctype,
+                    birth_bar=c0.bar_index,
+                    birth_minute=c0.minute_epoch,
+                    leg_in_bar=li_start.bar_index,
+                    base_start_bar=b_start_bar,
+                    base_end_bar=b_end_bar,
+                    leg_out_bar=c0.bar_index,
+                    proximal=proximal,
+                    distal=distal,
+                    base_width=bwidth,
+                    atr_birth=c0.atr14,
+                    status=ControlStatus.CANDIDATE,
+                    point=distal,
+                    leg_in_cnt=li_len,
+                    base_cnt=base_len,
+                    leg_out_cnt=lo_len,
+                )
+
+    return None
+
+
 def detect_control_at_bar(
     candles: Sequence[Candle],
     idx: int,
     cfg: Engine2Config,
     next_control_id: Callable[[], int],
+    existing_controls: Optional[Sequence[ControlZone]] = None,
 ) -> Optional[ControlZone]:
-    """Run DetectControl(window=5) at c0=candles[idx] as Leg-Out (Q2, R1, R22.1)."""
+    """Run DetectControl at c0=candles[idx] as Leg-Out (Q2, R1, R22.1, or Multi-Candle S&D)."""
+    if cfg.multi_candle_control:
+        return _detect_control_multi_at_bar(
+            candles=candles,
+            idx=idx,
+            cfg=cfg,
+            next_control_id=next_control_id,
+            existing_controls=existing_controls,
+        )
     if idx < cfg.atr_period - 1:
         return None
     leg_out = candles[idx]
