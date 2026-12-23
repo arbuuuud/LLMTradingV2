@@ -1,0 +1,83 @@
+{
+  "period": "2026+ OOS (1x final exam)",
+  "max_timestamp": "2026-09-15 23:59:00",
+  "m1_bars": 250165,
+  "slippage_pts": 0.05,
+  "results": {
+    "F1_SESS_08_16": {
+      "trades": 31,
+      "wins": 10,
+      "losses": 21,
+      "win_rate": 0.3226,
+      "total_r": 3.4944,
+      "mean_r": 0.1127,
+      "profit_factor": 1.1318,
+      "max_dd_r": 6.8029,
+      "signals": 31,
+      "buy_r": -2.84,
+      "buy_n": 18,
+      "sell_r": 6.34,
+      "sell_n": 13
+    },
+    "F4_FRESH_POI_24": {
+      "trades": 25,
+      "wins": 9,
+      "losses": 16,
+      "win_rate": 0.36,
+      "total_r": 6.1537,
+      "mean_r": 0.2461,
+      "profit_factor": 1.2952,
+      "max_dd_r": 6.8272,
+      "signals": 25,
+      "buy_r": -0.83,
+      "buy_n": 16,
+      "sell_r": 6.98,
+      "sell_n": 9
+    },
+    "V2_BASELINE_C5": {
+      "trades": 31,
+      "wins": 10,
+      "losses": 21,
+      "win_rate": 0.3226,
+      "total_r": 3.4945,
+      "mean_r": 0.1127,
+      "profit_factor": 1.1318,
+      "max_dd_r": 6.8029,
+      "signals": 31,
+      "buy_r": -2.84,
+      "buy_n": 18,
+      "sell_r": 6.34,
+      "sell_n": 13
+    },
+    "C0_RAW_08_16_3R": {
+      "trades": 275,
+      "wins": 70,
+      "losses": 205,
+      "win_rate": 0.2545,
+      "total_r": 2.7594,
+      "mean_r": 0.01,
+      "profit_factor": 1.0133,
+      "max_dd_r": 21.2905,
+      "signals": 276,
+      "buy_r": -6.5,
+      "buy_n": 130,
+      "sell_r": 9.26,
+      "sell_n": 145
+    },
+    "PLACEBO_08_16_3R": {
+      "trades": 329,
+      "wins": 61,
+      "losses": 268,
+      "win_rate": 0.1854,
+      "total_r": -91.8555,
+      "mean_r": -0.2792,
+      "profit_factor": 0.6658,
+      "max_dd_r": 101.3013,
+      "signals": 330,
+      "buy_r": -51.69,
+      "buy_n": 163,
+      "sell_r": -40.17,
+      "sell_n": 166
+    }
+  }
+}

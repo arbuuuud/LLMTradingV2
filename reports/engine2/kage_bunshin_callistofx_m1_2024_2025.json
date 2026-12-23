@@ -1,0 +1,86 @@
+{
+  "trigger_tf": "M1",
+  "slippage_pts": 0.05,
+  "period": "2024-2025",
+  "m1_bars": 710328,
+  "chunking": "quarterly_10d_warmup",
+  "modes": {
+    "C0_RAW_SWEEP": {
+      "trades": 894,
+      "wins": 272,
+      "losses": 622,
+      "win_rate": 0.3043,
+      "total_r": -403.5238,
+      "mean_r": -0.4514,
+      "profit_factor": 0.3771,
+      "max_dd_r": 408.0193,
+      "signals": 2159
+    },
+    "C1_SWEEP_HTF": {
+      "trades": 187,
+      "wins": 57,
+      "losses": 130,
+      "win_rate": 0.3048,
+      "total_r": -90.6049,
+      "mean_r": -0.4845,
+      "profit_factor": 0.3294,
+      "max_dd_r": 91.0915,
+      "signals": 531
+    },
+    "C2_SWEEP_HTF_ZONE": {
+      "trades": 179,
+      "wins": 53,
+      "losses": 126,
+      "win_rate": 0.2961,
+      "total_r": -89.7494,
+      "mean_r": -0.5014,
+      "profit_factor": 0.3147,
+      "max_dd_r": 89.7494,
+      "signals": 514
+    },
+    "C3_SWEEP_HTF_CISD": {
+      "trades": 109,
+      "wins": 41,
+      "losses": 68,
+      "win_rate": 0.3761,
+      "total_r": -31.2055,
+      "mean_r": -0.2863,
+      "profit_factor": 0.5565,
+      "max_dd_r": 33.1894,
+      "signals": 397
+    },
+    "C3B_SWEEP_HTF_CHOCH": {
+      "trades": 59,
+      "wins": 19,
+      "losses": 40,
+      "win_rate": 0.322,
+      "total_r": -21.2172,
+      "mean_r": -0.3596,
+      "profit_factor": 0.4824,
+      "max_dd_r": 22.8825,
+      "signals": 324
+    },
+    "C4_APLUS_FULL": {
+      "trades": 109,
+      "wins": 37,
+      "losses": 72,
+      "win_rate": 0.3394,
+      "total_r": -39.5951,
+      "mean_r": -0.3633,
+      "profit_factor": 0.468,
+      "max_dd_r": 40.0709,
+      "signals": 399
+    },
+    "C5_APLUS_PLUS_RBR_DBD": {
+      "trades": 71,
+      "wins": 22,
+      "losses": 49,
+      "win_rate": 0.3099,
+      "total_r": -28.9865,
+      "mean_r": -0.4083,
+      "profit_factor": 0.4281,
+      "max_dd_r": 30.4707,
+      "signals": 334
+    }
+  }
+}
