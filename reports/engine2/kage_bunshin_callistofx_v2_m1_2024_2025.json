@@ -1,0 +1,788 @@
+{
+  "trigger_tf": "M1",
+  "period": "2024-2025",
+  "m1_bars": 710328,
+  "slippage_pts": 0.05,
+  "leaderboard": [
+    {
+      "trades": 74,
+      "wins": 17,
+      "losses": 57,
+      "win_rate": 0.2297,
+      "total_r": -4.9264,
+      "mean_r": -0.0666,
+      "profit_factor": 0.91,
+      "max_dd_r": 17.9346,
+      "name": "C5|RETEST|TRAIL_ATR3|GATED",
+      "signals": 294,
+      "by_year": {
+        "2024": 2.0387,
+        "2025": -6.9651
+      },
+      "pf_by_year": {
+        "2024": 1.0638,
+        "2025": 0.6944
+      }
+    },
+    {
+      "trades": 103,
+      "wins": 23,
+      "losses": 80,
+      "win_rate": 0.2233,
+      "total_r": -13.7495,
+      "mean_r": -0.1335,
+      "profit_factor": 0.831,
+      "max_dd_r": 20.5315,
+      "name": "C3|RETEST|FIXED_3R|GATED",
+      "signals": 346,
+      "by_year": {
+        "2024": -3.876,
+        "2025": -9.8735
+      },
+      "pf_by_year": {
+        "2024": 0.9137,
+        "2025": 0.7291
+      }
+    },
+    {
+      "trades": 103,
+      "wins": 21,
+      "losses": 82,
+      "win_rate": 0.2039,
+      "total_r": -14.369,
+      "mean_r": -0.1395,
+      "profit_factor": 0.8144,
+      "max_dd_r": 22.233,
+      "name": "C3|RETEST|TRAIL_ATR3|GATED",
+      "signals": 333,
+      "by_year": {
+        "2024": 0.7312,
+        "2025": -15.1002
+      },
+      "pf_by_year": {
+        "2024": 1.0164,
+        "2025": 0.5385
+      }
+    },
+    {
+      "trades": 1355,
+      "wins": 393,
+      "losses": 962,
+      "win_rate": 0.29,
+      "total_r": -190.5121,
+      "mean_r": -0.1406,
+      "profit_factor": 0.8049,
+      "max_dd_r": 208.4704,
+      "name": "PLACEBO|NEXT_OPEN|FIXED_2R|GATED",
+      "signals": 1355,
+      "by_year": {
+        "2024": -91.1638,
+        "2025": -99.3483
+      },
+      "pf_by_year": {
+        "2024": 0.8264,
+        "2025": 0.7799
+      }
+    },
+    {
+      "trades": 74,
+      "wins": 16,
+      "losses": 58,
+      "win_rate": 0.2162,
+      "total_r": -11.7181,
+      "mean_r": -0.1584,
+      "profit_factor": 0.8012,
+      "max_dd_r": 19.5186,
+      "name": "C5|RETEST|FIXED_3R|GATED",
+      "signals": 300,
+      "by_year": {
+        "2024": -7.103,
+        "2025": -4.6151
+      },
+      "pf_by_year": {
+        "2024": 0.7889,
+        "2025": 0.8174
+      }
+    },
+    {
+      "trades": 264,
+      "wins": 75,
+      "losses": 189,
+      "win_rate": 0.2841,
+      "total_r": -42.0922,
+      "mean_r": -0.1594,
+      "profit_factor": 0.7809,
+      "max_dd_r": 49.3588,
+      "name": "C3|NEXT_OPEN|FIXED_2R|RAW",
+      "signals": 264,
+      "by_year": {
+        "2024": -36.845,
+        "2025": -5.2471
+      },
+      "pf_by_year": {
+        "2024": 0.6615,
+        "2025": 0.937
+      }
+    },
+    {
+      "trades": 105,
+      "wins": 43,
+      "losses": 62,
+      "win_rate": 0.4095,
+      "total_r": -17.3154,
+      "mean_r": -0.1649,
+      "profit_factor": 0.7256,
+      "max_dd_r": 26.5091,
+      "name": "C3|RETEST|PARTIAL_BEP|GATED",
+      "signals": 344,
+      "by_year": {
+        "2024": -16.157,
+        "2025": -1.1584
+      },
+      "pf_by_year": {
+        "2024": 0.5723,
+        "2025": 0.9543
+      }
+    },
+    {
+      "trades": 1202,
+      "wins": 252,
+      "losses": 950,
+      "win_rate": 0.2097,
+      "total_r": -213.4553,
+      "mean_r": -0.1776,
+      "profit_factor": 0.7798,
+      "max_dd_r": 221.4334,
+      "name": "PLACEBO|NEXT_OPEN|FIXED_3R|GATED",
+      "signals": 1202,
+      "by_year": {
+        "2024": -108.7991,
+        "2025": -104.6562
+      },
+      "pf_by_year": {
+        "2024": 0.787,
+        "2025": 0.7718
+      }
+    },
+    {
+      "trades": 246,
+      "wins": 69,
+      "losses": 177,
+      "win_rate": 0.2805,
+      "total_r": -44.4684,
+      "mean_r": -0.1808,
+      "profit_factor": 0.7563,
+      "max_dd_r": 47.0756,
+      "name": "C3|NEXT_OPEN|FIXED_2R|GATED",
+      "signals": 246,
+      "by_year": {
+        "2024": -28.3597,
+        "2025": -16.1087
+      },
+      "pf_by_year": {
+        "2024": 0.7117,
+        "2025": 0.8085
+      }
+    },
+    {
+      "trades": 1121,
+      "wins": 240,
+      "losses": 881,
+      "win_rate": 0.2141,
+      "total_r": -203.3476,
+      "mean_r": -0.1814,
+      "profit_factor": 0.7576,
+      "max_dd_r": 218.2841,
+      "name": "PLACEBO|NEXT_OPEN|TRAIL_ATR3|GATED",
+      "signals": 1121,
+      "by_year": {
+        "2024": -89.9938,
+        "2025": -113.3538
+      },
+      "pf_by_year": {
+        "2024": 0.7987,
+        "2025": 0.7107
+      }
+    },
+    {
+      "trades": 103,
+      "wins": 20,
+      "losses": 83,
+      "win_rate": 0.1942,
+      "total_r": -18.7378,
+      "mean_r": -0.1819,
+      "profit_factor": 0.7667,
+      "max_dd_r": 25.1417,
+      "name": "C4|RETEST|TRAIL_ATR3|GATED",
+      "signals": 340,
+      "by_year": {
+        "2024": -2.8023,
+        "2025": -15.9356
+      },
+      "pf_by_year": {
+        "2024": 0.9409,
+        "2025": 0.5163
+      }
+    },
+    {
+      "trades": 195,
+      "wins": 41,
+      "losses": 154,
+      "win_rate": 0.2103,
+      "total_r": -36.0401,
+      "mean_r": -0.1848,
+      "profit_factor": 0.7734,
+      "max_dd_r": 42.9771,
+      "name": "C5|NEXT_OPEN|FIXED_3R|GATED",
+      "signals": 195,
+      "by_year": {
+        "2024": -33.0604,
+        "2025": -2.9797
+      },
+      "pf_by_year": {
+        "2024": 0.6203,
+        "2025": 0.9586
+      }
+    },
+    {
+      "trades": 219,
+      "wins": 57,
+      "losses": 162,
+      "win_rate": 0.2603,
+      "total_r": -43.8423,
+      "mean_r": -0.2002,
+      "profit_factor": 0.6803,
+      "max_dd_r": 52.7472,
+      "name": "C5|NEXT_OPEN|TRAIL_ATR3|GATED",
+      "signals": 219,
+      "by_year": {
+        "2024": -35.7177,
+        "2025": -8.1246
+      },
+      "pf_by_year": {
+        "2024": 0.5357,
+        "2025": 0.865
+      }
+    },
+    {
+      "trades": 229,
+      "wins": 47,
+      "losses": 182,
+      "win_rate": 0.2052,
+      "total_r": -46.5368,
+      "mean_r": -0.2032,
+      "profit_factor": 0.7519,
+      "max_dd_r": 48.5253,
+      "name": "C3|NEXT_OPEN|FIXED_3R|GATED",
+      "signals": 229,
+      "by_year": {
+        "2024": -28.3925,
+        "2025": -18.1443
+      },
+      "pf_by_year": {
+        "2024": 0.7172,
+        "2025": 0.7918
+      }
+    },
+    {
+      "trades": 229,
+      "wins": 47,
+      "losses": 182,
+      "win_rate": 0.2052,
+      "total_r": -46.5547,
+      "mean_r": -0.2033,
+      "profit_factor": 0.7518,
+      "max_dd_r": 51.4806,
+      "name": "C4|NEXT_OPEN|FIXED_3R|GATED",
+      "signals": 229,
+      "by_year": {
+        "2024": -34.3805,
+        "2025": -12.1743
+      },
+      "pf_by_year": {
+        "2024": 0.6575,
+        "2025": 0.8603
+      }
+    },
+    {
+      "trades": 244,
+      "wins": 99,
+      "losses": 145,
+      "win_rate": 0.4057,
+      "total_r": -49.8283,
+      "mean_r": -0.2042,
+      "profit_factor": 0.668,
+      "max_dd_r": 51.5192,
+      "name": "C3|NEXT_OPEN|PARTIAL_BEP|GATED",
+      "signals": 244,
+      "by_year": {
+        "2024": -33.9986,
+        "2025": -15.8297
+      },
+      "pf_by_year": {
+        "2024": 0.596,
+        "2025": 0.76
+      }
+    },
+    {
+      "trades": 103,
+      "wins": 28,
+      "losses": 75,
+      "win_rate": 0.2718,
+      "total_r": -21.4879,
+      "mean_r": -0.2086,
+      "profit_factor": 0.7184,
+      "max_dd_r": 28.9721,
+      "name": "C3|RETEST|FIXED_2R|GATED",
+      "signals": 353,
+      "by_year": {
+        "2024": -14.6791,
+        "2025": -6.8088
+      },
+      "pf_by_year": {
+        "2024": 0.6656,
+        "2025": 0.7899
+      }
+    },
+    {
+      "trades": 103,
+      "wins": 21,
+      "losses": 82,
+      "win_rate": 0.2039,
+      "total_r": -21.6471,
+      "mean_r": -0.2102,
+      "profit_factor": 0.7404,
+      "max_dd_r": 28.1249,
+      "name": "C4|RETEST|FIXED_3R|GATED",
+      "signals": 351,
+      "by_year": {
+        "2024": -9.8388,
+        "2025": -11.8083
+      },
+      "pf_by_year": {
+        "2024": 0.7949,
+        "2025": 0.6667
+      }
+    },
+    {
+      "trades": 75,
+      "wins": 28,
+      "losses": 47,
+      "win_rate": 0.3733,
+      "total_r": -16.1708,
+      "mean_r": -0.2156,
+      "profit_factor": 0.6618,
+      "max_dd_r": 23.1905,
+      "name": "C5|RETEST|PARTIAL_BEP|GATED",
+      "signals": 301,
+      "by_year": {
+        "2024": -15.8888,
+        "2025": -0.2819
+      },
+      "pf_by_year": {
+        "2024": 0.4631,
+        "2025": 0.9845
+      }
+    },
+    {
+      "trades": 75,
+      "wins": 20,
+      "losses": 55,
+      "win_rate": 0.2667,
+      "total_r": -16.6149,
+      "mean_r": -0.2215,
+      "profit_factor": 0.7027,
+      "max_dd_r": 24.1901,
+      "name": "C5|RETEST|FIXED_2R|GATED",
+      "signals": 305,
+      "by_year": {
+        "2024": -13.0325,
+        "2025": -3.5824
+      },
+      "pf_by_year": {
+        "2024": 0.6006,
+        "2025": 0.846
+      }
+    },
+    {
+      "trades": 244,
+      "wins": 65,
+      "losses": 179,
+      "win_rate": 0.2664,
+      "total_r": -54.5034,
+      "mean_r": -0.2234,
+      "profit_factor": 0.7046,
+      "max_dd_r": 57.4408,
+      "name": "C4|NEXT_OPEN|FIXED_2R|GATED",
+      "signals": 244,
+      "by_year": {
+        "2024": -35.3619,
+        "2025": -19.1415
+      },
+      "pf_by_year": {
+        "2024": 0.6441,
+        "2025": 0.7752
+      }
+    },
+    {
+      "trades": 258,
+      "wins": 65,
+      "losses": 193,
+      "win_rate": 0.2519,
+      "total_r": -58.1814,
+      "mean_r": -0.2255,
+      "profit_factor": 0.6579,
+      "max_dd_r": 64.6483,
+      "name": "C4|NEXT_OPEN|TRAIL_ATR3|GATED",
+      "signals": 258,
+      "by_year": {
+        "2024": -43.8672,
+        "2025": -14.3142
+      },
+      "pf_by_year": {
+        "2024": 0.538,
+        "2025": 0.8095
+      }
+    },
+    {
+      "trades": 207,
+      "wins": 55,
+      "losses": 152,
+      "win_rate": 0.2657,
+      "total_r": -46.9989,
+      "mean_r": -0.227,
+      "profit_factor": 0.7006,
+      "max_dd_r": 51.9475,
+      "name": "C5|NEXT_OPEN|FIXED_2R|GATED",
+      "signals": 207,
+      "by_year": {
+        "2024": -31.0246,
+        "2025": -15.9743
+      },
+      "pf_by_year": {
+        "2024": 0.6351,
+        "2025": 0.7781
+      }
+    },
+    {
+      "trades": 256,
+      "wins": 65,
+      "losses": 191,
+      "win_rate": 0.2539,
+      "total_r": -59.0571,
+      "mean_r": -0.2307,
+      "profit_factor": 0.6502,
+      "max_dd_r": 65.2285,
+      "name": "C3|NEXT_OPEN|TRAIL_ATR3|GATED",
+      "signals": 256,
+      "by_year": {
+        "2024": -42.7495,
+        "2025": -16.3075
+      },
+      "pf_by_year": {
+        "2024": 0.5495,
+        "2025": 0.7794
+      }
+    },
+    {
+      "trades": 105,
+      "wins": 39,
+      "losses": 66,
+      "win_rate": 0.3714,
+      "total_r": -24.7653,
+      "mean_r": -0.2359,
+      "profit_factor": 0.6312,
+      "max_dd_r": 31.0981,
+      "name": "C4|RETEST|PARTIAL_BEP|GATED",
+      "signals": 350,
+      "by_year": {
+        "2024": -18.169,
+        "2025": -6.5963
+      },
+      "pf_by_year": {
+        "2024": 0.5436,
+        "2025": 0.7588
+      }
+    },
+    {
+      "trades": 245,
+      "wins": 95,
+      "losses": 150,
+      "win_rate": 0.3878,
+      "total_r": -61.427,
+      "mean_r": -0.2507,
+      "profit_factor": 0.6042,
+      "max_dd_r": 62.0891,
+      "name": "C4|NEXT_OPEN|PARTIAL_BEP|GATED",
+      "signals": 245,
+      "by_year": {
+        "2024": -39.3431,
+        "2025": -22.0839
+      },
+      "pf_by_year": {
+        "2024": 0.5488,
+        "2025": 0.6752
+      }
+    },
+    {
+      "trades": 925,
+      "wins": 177,
+      "losses": 748,
+      "win_rate": 0.1914,
+      "total_r": -232.4499,
+      "mean_r": -0.2513,
+      "profit_factor": 0.6955,
+      "max_dd_r": 259.0249,
+      "name": "C0|NEXT_OPEN|FIXED_3R|GATED",
+      "signals": 925,
+      "by_year": {
+        "2024": -143.6996,
+        "2025": -88.7503
+      },
+      "pf_by_year": {
+        "2024": 0.6501,
+        "2025": 0.7484
+      }
+    },
+    {
+      "trades": 206,
+      "wins": 80,
+      "losses": 126,
+      "win_rate": 0.3883,
+      "total_r": -52.5669,
+      "mean_r": -0.2552,
+      "profit_factor": 0.598,
+      "max_dd_r": 54.3178,
+      "name": "C5|NEXT_OPEN|PARTIAL_BEP|GATED",
+      "signals": 206,
+      "by_year": {
+        "2024": -36.1317,
+        "2025": -16.4352
+      },
+      "pf_by_year": {
+        "2024": 0.5111,
+        "2025": 0.7109
+      }
+    },
+    {
+      "trades": 1105,
+      "wins": 278,
+      "losses": 827,
+      "win_rate": 0.2516,
+      "total_r": -287.2392,
+      "mean_r": -0.2599,
+      "profit_factor": 0.6594,
+      "max_dd_r": 309.8021,
+      "name": "C0|NEXT_OPEN|FIXED_2R|GATED",
+      "signals": 1105,
+      "by_year": {
+        "2024": -164.2188,
+        "2025": -123.0205
+      },
+      "pf_by_year": {
+        "2024": 0.6352,
+        "2025": 0.687
+      }
+    },
+    {
+      "trades": 824,
+      "wins": 308,
+      "losses": 516,
+      "win_rate": 0.3738,
+      "total_r": -229.5234,
+      "mean_r": -0.2785,
+      "profit_factor": 0.564,
+      "max_dd_r": 234.8728,
+      "name": "C0|RETEST|PARTIAL_BEP|GATED",
+      "signals": 1678,
+      "by_year": {
+        "2024": -123.5984,
+        "2025": -105.9251
+      },
+      "pf_by_year": {
+        "2024": 0.5643,
+        "2025": 0.5637
+      }
+    },
+    {
+      "trades": 271,
+      "wins": 60,
+      "losses": 211,
+      "win_rate": 0.2214,
+      "total_r": -76.5193,
+      "mean_r": -0.2824,
+      "profit_factor": 0.5967,
+      "max_dd_r": 81.4773,
+      "name": "C3|NEXT_OPEN|TRAIL_ATR3|RAW",
+      "signals": 271,
+      "by_year": {
+        "2024": -51.292,
+        "2025": -25.2273
+      },
+      "pf_by_year": {
+        "2024": 0.5202,
+        "2025": 0.6954
+      }
+    },
+    {
+      "trades": 1132,
+      "wins": 430,
+      "losses": 702,
+      "win_rate": 0.3799,
+      "total_r": -321.2865,
+      "mean_r": -0.2838,
+      "profit_factor": 0.5517,
+      "max_dd_r": 328.8425,
+      "name": "C0|NEXT_OPEN|PARTIAL_BEP|GATED",
+      "signals": 1132,
+      "by_year": {
+        "2024": -178.1979,
+        "2025": -143.0886
+      },
+      "pf_by_year": {
+        "2024": 0.5459,
+        "2025": 0.5586
+      }
+    },
+    {
+      "trades": 805,
+      "wins": 197,
+      "losses": 608,
+      "win_rate": 0.2447,
+      "total_r": -238.6955,
+      "mean_r": -0.2965,
+      "profit_factor": 0.6172,
+      "max_dd_r": 256.7562,
+      "name": "C0|RETEST|FIXED_2R|GATED",
+      "signals": 1748,
+      "by_year": {
+        "2024": -129.6555,
+        "2025": -109.04
+      },
+      "pf_by_year": {
+        "2024": 0.602,
+        "2025": 0.6338
+      }
+    },
+    {
+      "trades": 789,
+      "wins": 144,
+      "losses": 645,
+      "win_rate": 0.1825,
+      "total_r": -238.2877,
+      "mean_r": -0.302,
+      "profit_factor": 0.6397,
+      "max_dd_r": 261.081,
+      "name": "C0|RETEST|FIXED_3R|GATED",
+      "signals": 1679,
+      "by_year": {
+        "2024": -143.7222,
+        "2025": -94.5655
+      },
+      "pf_by_year": {
+        "2024": 0.591,
+        "2025": 0.6949
+      }
+    },
+    {
+      "trades": 104,
+      "wins": 25,
+      "losses": 79,
+      "win_rate": 0.2404,
+      "total_r": -31.4263,
+      "mean_r": -0.3022,
+      "profit_factor": 0.6089,
+      "max_dd_r": 37.935,
+      "name": "C4|RETEST|FIXED_2R|GATED",
+      "signals": 357,
+      "by_year": {
+        "2024": -19.6614,
+        "2025": -11.7649
+      },
+      "pf_by_year": {
+        "2024": 0.5811,
+        "2025": 0.6478
+      }
+    },
+    {
+      "trades": 1105,
+      "wins": 210,
+      "losses": 895,
+      "win_rate": 0.19,
+      "total_r": -348.5067,
+      "mean_r": -0.3154,
+      "profit_factor": 0.587,
+      "max_dd_r": 360.1172,
+      "name": "C0|NEXT_OPEN|TRAIL_ATR3|GATED",
+      "signals": 1105,
+      "by_year": {
+        "2024": -206.6712,
+        "2025": -141.8354
+      },
+      "pf_by_year": {
+        "2024": 0.5426,
+        "2025": 0.6382
+      }
+    },
+    {
+      "trades": 1308,
+      "wins": 292,
+      "losses": 1016,
+      "win_rate": 0.2232,
+      "total_r": -466.3629,
+      "mean_r": -0.3565,
+      "profit_factor": 0.556,
+      "max_dd_r": 471.2976,
+      "name": "C0|NEXT_OPEN|FIXED_2R|RAW",
+      "signals": 1308,
+      "by_year": {
+        "2024": -233.0776,
+        "2025": -233.2853
+      },
+      "pf_by_year": {
+        "2024": 0.5708,
+        "2025": 0.5401
+      }
+    },
+    {
+      "trades": 753,
+      "wins": 112,
+      "losses": 641,
+      "win_rate": 0.1487,
+      "total_r": -275.4501,
+      "mean_r": -0.3658,
+      "profit_factor": 0.5726,
+      "max_dd_r": 281.914,
+      "name": "C0|RETEST|TRAIL_ATR3|GATED",
+      "signals": 1521,
+      "by_year": {
+        "2024": -152.9216,
+        "2025": -122.5285
+      },
+      "pf_by_year": {
+        "2024": 0.5426,
+        "2025": 0.6048
+      }
+    },
+    {
+      "trades": 1319,
+      "wins": 199,
+      "losses": 1120,
+      "win_rate": 0.1509,
+      "total_r": -591.2616,
+      "mean_r": -0.4483,
+      "profit_factor": 0.4614,
+      "max_dd_r": 595.9506,
+      "name": "C0|NEXT_OPEN|TRAIL_ATR3|RAW",
+      "signals": 1320,
+      "by_year": {
+        "2024": -306.2331,
+        "2025": -285.0285
+      },
+      "pf_by_year": {
+        "2024": 0.4517,
+        "2025": 0.4715
+      }
+    }
+  ]
+}
