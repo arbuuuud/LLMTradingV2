@@ -7,7 +7,7 @@
 #property copyright "LLMTradingV2"
 #property link      "https://github.com/arbuuuud/LLMTradingV2"
 #property version   "1.10"
-#property description "Unified PAC HTF v1.1: M15_PIV + M30_PIV + H1_PDHL + Wick>=0.30 + Trail 3.5xATR + 1x Reclaim Re-entry 4B (magic=2004). Set Wick=0, Trail=3.0, Reentry=false for v1.0 parity."
+#property description "Unified PAC HTF v1.1 (Anti-Overfit Clean): M15_PIV + M30_PIV + H1_PDHL + Wick>=0.30 + EUDST + DEAL_POSITION_ID fix (magic=2004). Trail=3.0 default (A/B 3.5), Reentry=false (overfit RE4 off)."
 
 #include <Trade\Trade.mqh>
 #include <Trade\PositionInfo.mqh>
@@ -16,7 +16,8 @@
 input group "=== Execution & Portfolio ==="
 input double InpRiskPct           = 0.50;   // Risk Per Trade (% Equity)
 input ulong  InpMagic             = 2004;   // Unified PAC HTF v1.1 Magic Number
-input int    InpBrokerUTCOffset   = 2;      // Broker Server UTC Offset (Hours, e.g. 2=Winter/3=Summer EET)
+input int    InpBrokerUTCOffset   = 2;      // Broker Winter UTC Offset (Hours, EET=2)
+input bool   InpUseEUDST          = true;   // Apply EU DST (+1h Summer Mar-Oct, historical-safe in Tester)
 input bool   InpUseAutoUTCOffset  = false;  // Auto UTC Offset (Live Only; keep false in Strategy Tester!)
 input int    InpMaxPerDirection   = 2;      // Max Open Positions Per Direction (MAX_2_PER_DIR)
 input int    InpCooldownBarsSL    = 2;      // Post-SL Cooldown (TF Bars, bypassed by 1x Re-entry watch)
@@ -24,8 +25,8 @@ input int    InpSlippagePoints    = 30;     // Max Deviation (Points)
 
 input group "=== v1.1 Upgrades (A/B Toggles vs Frozen v1.0) ==="
 input double InpMinWickFav        = 0.30;   // H1: Min Favorable Wick / Bar Range (0.0 = v1.0 Off)
-input double InpTrailATRMult      = 3.50;   // H2: Monotonic Trailing Stop x TF ATR14 (3.0 = v1.0, 0=Off)
-input bool   InpAllowReentry      = true;   // H3: Allow 1x Reclaim Re-entry After SL (false = v1.0 Off)
+input double InpTrailATRMult      = 3.00;   // H2: Monotonic Trailing Stop x TF ATR14 (3.0=v1.0, test 3.5 A/B, 0=Off)
+input bool   InpAllowReentry      = false;  // H3: 1x Reclaim Re-entry After SL (OFF: proved overfit in 2004-2015)
 input int    InpMaxReentryBars    = 4;      // H3: Max Closed TF Bars After SL to Reclaim
 
 input group "=== Module Toggles ==="
@@ -144,15 +145,30 @@ int    g_stat_orders    = 0;
 int    g_stat_reentries = 0;
 string g_last_desc      = "NONE";
 
-//--- Time helpers
-int GetUTCOffsetSec()
+//--- Time helpers (with historical EU/EET DST for Strategy Tester accuracy)
+bool IsEUSummer(datetime srv_ts)
+{
+   MqlDateTime dt;
+   TimeToStruct(srv_ts, dt);
+   if(dt.mon > 3 && dt.mon < 10) return true;
+   if(dt.mon < 3 || dt.mon > 10) return false;
+   // March & October both have 31 days; find last Sunday date
+   int last_sun = 31 - ((dt.day_of_week + (31 - dt.day)) % 7);
+   if(dt.mon == 3)
+      return (dt.day > last_sun) || (dt.day == last_sun && dt.hour >= 3);
+   // October: DST ends at 04:00 EEST (01:00 UTC)
+   return (dt.day < last_sun) || (dt.day == last_sun && dt.hour < 4);
+}
+
+int GetUTCOffsetSec(datetime srv_ts)
 {
    if(InpUseAutoUTCOffset && !MQLInfoInteger(MQL_TESTER))
       return (int)(TimeTradeServer() - TimeGMT());
-   return InpBrokerUTCOffset * 3600;
+   int hrs = InpBrokerUTCOffset + ((InpUseEUDST && IsEUSummer(srv_ts)) ? 1 : 0);
+   return hrs * 3600;
 }
 
-datetime ToUTC(datetime srv_ts) { return srv_ts - GetUTCOffsetSec(); }
+datetime ToUTC(datetime srv_ts) { return srv_ts - GetUTCOffsetSec(srv_ts); }
 int UTCDay(datetime utc_ts)     { return (int)((long)utc_ts / 86400); }
 int UTCHour(datetime utc_ts)    { return (int)(((long)utc_ts % 86400) / 3600); }
 
@@ -469,8 +485,9 @@ void UpdateTrailing(int mod_id, double tf_atr)
    }
 }
 
-bool OpenUnifiedOrder(TFState &st, int dir, double sl_raw, double anchor, bool is_re)
+bool OpenUnifiedOrder(TFState &st, int dir, double sl_raw, double anchor, bool is_re, bool &mark_swept)
 {
+   mark_swept = false;
    if(CountOpenDir(dir) >= InpMaxPerDirection) return false;
    if(HasOpenModDir(st.mod_id, dir)) return false;
    int digits = (int)SymbolInfoInteger(_Symbol, SYMBOL_DIGITS);
@@ -483,7 +500,11 @@ bool OpenUnifiedOrder(TFState &st, int dir, double sl_raw, double anchor, bool i
    double sl_px = NormalizeDouble(sl_raw, digits);
    double risk = (dir == 1) ? (entry_px - sl_px) : (sl_px - entry_px);
    double min_buf = MathMax(stops_lvl, 2 * _Point);
-   if(risk < InpMinRiskATR * st.atr14 || risk <= min_buf) return false;
+   if(risk < InpMinRiskATR * st.atr14 || risk <= min_buf)
+   {
+      mark_swept = true;  // valid sweep rejected by risk filter (matches Python)
+      return false;
+   }
 
    double tp_px = 0.0;
    if(InpFixedTPR > 0.0)
@@ -504,6 +525,7 @@ bool OpenUnifiedOrder(TFState &st, int dir, double sl_raw, double anchor, bool i
              : g_trade.Sell(lots, _Symbol, entry_px, sl_px, tp_px, cmt);
    if(ok)
    {
+      mark_swept = true;
       g_stat_orders++;
       if(is_re) g_stat_reentries++;
       ulong ord_tk  = g_trade.ResultOrder();
@@ -603,7 +625,8 @@ void EvaluateTFBar(TFState &st, const BarLite &c, bool allow_trade)
                        WickFavRatio(c, 1) >= InpMinWickFav)
                {
                   double sl = MathMin(c.low - 0.30 * st.atr14, c.close - InpPivSLATR * st.atr14);
-                  OpenUnifiedOrder(st, 1, sl, st.re_buy_anc, true);
+                  bool dummy_sw = false;
+                  OpenUnifiedOrder(st, 1, sl, st.re_buy_anc, true, dummy_sw);
                   st.re_buy_on = false;
                   re_fired_buy = true;
                }
@@ -619,7 +642,8 @@ void EvaluateTFBar(TFState &st, const BarLite &c, bool allow_trade)
                        WickFavRatio(c, -1) >= InpMinWickFav)
                {
                   double sl = MathMax(c.high + spread + 0.30 * st.atr14, c.close + spread + InpPivSLATR * st.atr14);
-                  OpenUnifiedOrder(st, -1, sl, st.re_sell_anc, true);
+                  bool dummy_sw = false;
+                  OpenUnifiedOrder(st, -1, sl, st.re_sell_anc, true, dummy_sw);
                   st.re_sell_on = false;
                   re_fired_sell = true;
                }
@@ -639,8 +663,9 @@ void EvaluateTFBar(TFState &st, const BarLite &c, bool allow_trade)
                   WickFavRatio(c, 1) >= InpMinWickFav)
                {
                   double sl = MathMin(c.low - 0.30 * st.atr14, c.close - InpPivSLATR * st.atr14);
-                  OpenUnifiedOrder(st, 1, sl, p, false);
-                  st.pivs[i].swept = true;
+                  bool mark_sw = false;
+                  OpenUnifiedOrder(st, 1, sl, p, false, mark_sw);
+                  if(mark_sw) st.pivs[i].swept = true;
                   break;
                }
                if(st.pivs[i].is_high && allow_sell && !re_fired_sell && c.bar_idx >= st.cd_sell_bar &&
@@ -649,27 +674,29 @@ void EvaluateTFBar(TFState &st, const BarLite &c, bool allow_trade)
                   WickFavRatio(c, -1) >= InpMinWickFav)
                {
                   double sl = MathMax(c.high + spread + 0.30 * st.atr14, c.close + spread + InpPivSLATR * st.atr14);
-                  OpenUnifiedOrder(st, -1, sl, p, false);
-                  st.pivs[i].swept = true;
+                  bool mark_sw = false;
+                  OpenUnifiedOrder(st, -1, sl, p, false, mark_sw);
+                  if(mark_sw) st.pivs[i].swept = true;
                   break;
                }
             }
          }
          else if(st.mod_id == 3)
          {
+            bool dummy_sw = false;
             if(allow_buy && !re_fired_buy && c.bar_idx >= st.cd_buy_bar &&
                c.low < g_pdl && c.close > g_pdl && c.close > c.open &&
                WickFavRatio(c, 1) >= InpMinWickFav)
             {
                double sl = MathMin(c.low - 0.30 * st.atr14, c.close - InpPivSLATR * st.atr14);
-               OpenUnifiedOrder(st, 1, sl, g_pdl, false);
+               OpenUnifiedOrder(st, 1, sl, g_pdl, false, dummy_sw);
             }
             else if(allow_sell && !re_fired_sell && c.bar_idx >= st.cd_sell_bar &&
                     c.high > g_pdh && c.close < g_pdh && c.close < c.open &&
                     WickFavRatio(c, -1) >= InpMinWickFav)
             {
                double sl = MathMax(c.high + spread + 0.30 * st.atr14, c.close + spread + InpPivSLATR * st.atr14);
-               OpenUnifiedOrder(st, -1, sl, g_pdh, false);
+               OpenUnifiedOrder(st, -1, sl, g_pdh, false, dummy_sw);
             }
          }
       }
@@ -719,7 +746,9 @@ void OnTradeTransaction(const MqlTradeTransaction &trans, const MqlTradeRequest 
    if((ulong)HistoryDealGetInteger(trans.deal, DEAL_MAGIC) != InpMagic) return;
    if(HistoryDealGetInteger(trans.deal, DEAL_ENTRY) != DEAL_ENTRY_OUT) return;
 
-   double profit = HistoryDealGetDouble(trans.deal, DEAL_PROFIT);
+   double profit = HistoryDealGetDouble(trans.deal, DEAL_PROFIT)
+                 + HistoryDealGetDouble(trans.deal, DEAL_SWAP)
+                 + HistoryDealGetDouble(trans.deal, DEAL_COMMISSION);
    ulong  pos_id = (ulong)HistoryDealGetInteger(trans.deal, DEAL_POSITION_ID);
    long   dtype  = HistoryDealGetInteger(trans.deal, DEAL_TYPE);
    int    dir    = (dtype == DEAL_TYPE_SELL) ? 1 : -1;
