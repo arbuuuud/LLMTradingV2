@@ -1,0 +1,1149 @@
+{
+  "study": "CallistoFX F4_FRESH_POI_24 Optimization & SELL-Side Audit",
+  "period": "2020-2025",
+  "m1_bars": 2127623,
+  "slippage_pts": 0.05,
+  "warmup_days": 35,
+  "leaderboard": [
+    {
+      "trades": 304,
+      "wins": 85,
+      "losses": 219,
+      "win_rate": 0.2796,
+      "total_r": 33.9862,
+      "mean_r": 0.1118,
+      "profit_factor": 1.1538,
+      "max_dd_r": 16.1151,
+      "name": "B2_F4_TTL_12_3R",
+      "signals": 306,
+      "early_2020_2023": {
+        "trades": 212,
+        "wins": 56,
+        "losses": 156,
+        "win_rate": 0.2642,
+        "total_r": 10.527,
+        "mean_r": 0.0497,
+        "profit_factor": 1.0668,
+        "max_dd_r": 16.1151
+      },
+      "late_2024_2025": {
+        "trades": 92,
+        "wins": 29,
+        "losses": 63,
+        "win_rate": 0.3152,
+        "total_r": 23.4592,
+        "mean_r": 0.255,
+        "profit_factor": 1.3692,
+        "max_dd_r": 8.0784
+      },
+      "buy": {
+        "trades": 169,
+        "win_rate": 0.3018,
+        "total_r": 33.9775,
+        "mean_r": 0.2011,
+        "profit_factor": 1.2855,
+        "max_dd_r": 17.2083
+      },
+      "sell": {
+        "trades": 135,
+        "win_rate": 0.2519,
+        "total_r": 0.0086,
+        "mean_r": 0.0001,
+        "profit_factor": 1.0001,
+        "max_dd_r": 14.1368
+      },
+      "by_year": {
+        "2020": -10.32,
+        "2021": 14.65,
+        "2022": -0.39,
+        "2023": 6.59,
+        "2024": -0.24,
+        "2025": 23.7
+      },
+      "pos_years": 3
+    },
+    {
+      "trades": 305,
+      "wins": 85,
+      "losses": 220,
+      "win_rate": 0.2787,
+      "total_r": 32.972,
+      "mean_r": 0.1081,
+      "profit_factor": 1.1485,
+      "max_dd_r": 16.1151,
+      "name": "B1_F4_24_CTRL_3R",
+      "signals": 307,
+      "early_2020_2023": {
+        "trades": 213,
+        "wins": 56,
+        "losses": 157,
+        "win_rate": 0.2629,
+        "total_r": 9.5128,
+        "mean_r": 0.0447,
+        "profit_factor": 1.06,
+        "max_dd_r": 16.1151
+      },
+      "late_2024_2025": {
+        "trades": 92,
+        "wins": 29,
+        "losses": 63,
+        "win_rate": 0.3152,
+        "total_r": 23.4592,
+        "mean_r": 0.255,
+        "profit_factor": 1.3692,
+        "max_dd_r": 8.0784
+      },
+      "buy": {
+        "trades": 170,
+        "win_rate": 0.3,
+        "total_r": 32.9634,
+        "mean_r": 0.1939,
+        "profit_factor": 1.2746,
+        "max_dd_r": 17.2083
+      },
+      "sell": {
+        "trades": 135,
+        "win_rate": 0.2519,
+        "total_r": 0.0086,
+        "mean_r": 0.0001,
+        "profit_factor": 1.0001,
+        "max_dd_r": 14.1368
+      },
+      "by_year": {
+        "2020": -10.32,
+        "2021": 13.63,
+        "2022": -0.39,
+        "2023": 6.59,
+        "2024": -0.24,
+        "2025": 23.7
+      },
+      "pos_years": 3
+    },
+    {
+      "trades": 305,
+      "wins": 85,
+      "losses": 220,
+      "win_rate": 0.2787,
+      "total_r": 32.972,
+      "mean_r": 0.1081,
+      "profit_factor": 1.1485,
+      "max_dd_r": 16.1151,
+      "name": "B2_F4_TTL_36_3R",
+      "signals": 307,
+      "early_2020_2023": {
+        "trades": 213,
+        "wins": 56,
+        "losses": 157,
+        "win_rate": 0.2629,
+        "total_r": 9.5128,
+        "mean_r": 0.0447,
+        "profit_factor": 1.06,
+        "max_dd_r": 16.1151
+      },
+      "late_2024_2025": {
+        "trades": 92,
+        "wins": 29,
+        "losses": 63,
+        "win_rate": 0.3152,
+        "total_r": 23.4592,
+        "mean_r": 0.255,
+        "profit_factor": 1.3692,
+        "max_dd_r": 8.0784
+      },
+      "buy": {
+        "trades": 170,
+        "win_rate": 0.3,
+        "total_r": 32.9634,
+        "mean_r": 0.1939,
+        "profit_factor": 1.2746,
+        "max_dd_r": 17.2083
+      },
+      "sell": {
+        "trades": 135,
+        "win_rate": 0.2519,
+        "total_r": 0.0086,
+        "mean_r": 0.0001,
+        "profit_factor": 1.0001,
+        "max_dd_r": 14.1368
+      },
+      "by_year": {
+        "2020": -10.32,
+        "2021": 13.63,
+        "2022": -0.39,
+        "2023": 6.59,
+        "2024": -0.24,
+        "2025": 23.7
+      },
+      "pos_years": 3
+    },
+    {
+      "trades": 162,
+      "wins": 45,
+      "losses": 117,
+      "win_rate": 0.2778,
+      "total_r": 17.2003,
+      "mean_r": 0.1062,
+      "profit_factor": 1.146,
+      "max_dd_r": 16.3606,
+      "name": "B3_F4_DISP_15ATR_3R",
+      "signals": 163,
+      "early_2020_2023": {
+        "trades": 120,
+        "wins": 30,
+        "losses": 90,
+        "win_rate": 0.25,
+        "total_r": -0.6833,
+        "mean_r": -0.0057,
+        "profit_factor": 0.9925,
+        "max_dd_r": 16.3606
+      },
+      "late_2024_2025": {
+        "trades": 42,
+        "wins": 15,
+        "losses": 27,
+        "win_rate": 0.3571,
+        "total_r": 17.8837,
+        "mean_r": 0.4258,
+        "profit_factor": 1.6595,
+        "max_dd_r": 5.0227
+      },
+      "buy": {
+        "trades": 92,
+        "win_rate": 0.2717,
+        "total_r": 7.5437,
+        "mean_r": 0.082,
+        "profit_factor": 1.1118,
+        "max_dd_r": 17.2082
+      },
+      "sell": {
+        "trades": 70,
+        "win_rate": 0.2857,
+        "total_r": 9.6567,
+        "mean_r": 0.138,
+        "profit_factor": 1.1918,
+        "max_dd_r": 8.1496
+      },
+      "by_year": {
+        "2020": -0.12,
+        "2021": 7.77,
+        "2022": -3.2,
+        "2023": -5.13,
+        "2024": 1.93,
+        "2025": 15.95
+      },
+      "pos_years": 3
+    },
+    {
+      "trades": 356,
+      "wins": 98,
+      "losses": 258,
+      "win_rate": 0.2753,
+      "total_r": 33.4477,
+      "mean_r": 0.094,
+      "profit_factor": 1.1284,
+      "max_dd_r": 18.3304,
+      "name": "B0_F1_CTRL_3R",
+      "signals": 359,
+      "early_2020_2023": {
+        "trades": 247,
+        "wins": 65,
+        "losses": 182,
+        "win_rate": 0.2632,
+        "total_r": 11.1247,
+        "mean_r": 0.045,
+        "profit_factor": 1.0605,
+        "max_dd_r": 18.3304
+      },
+      "late_2024_2025": {
+        "trades": 109,
+        "wins": 33,
+        "losses": 76,
+        "win_rate": 0.3028,
+        "total_r": 22.323,
+        "mean_r": 0.2048,
+        "profit_factor": 1.2911,
+        "max_dd_r": 10.0413
+      },
+      "buy": {
+        "trades": 195,
+        "win_rate": 0.2872,
+        "total_r": 27.73,
+        "mean_r": 0.1422,
+        "profit_factor": 1.1977,
+        "max_dd_r": 16.3084
+      },
+      "sell": {
+        "trades": 161,
+        "win_rate": 0.2609,
+        "total_r": 5.7177,
+        "mean_r": 0.0355,
+        "profit_factor": 1.0475,
+        "max_dd_r": 17.1941
+      },
+      "by_year": {
+        "2020": -10.42,
+        "2021": 14.58,
+        "2022": 0.49,
+        "2023": 6.48,
+        "2024": -1.34,
+        "2025": 23.66
+      },
+      "pos_years": 4
+    },
+    {
+      "trades": 274,
+      "wins": 74,
+      "losses": 200,
+      "win_rate": 0.2701,
+      "total_r": 20.1988,
+      "mean_r": 0.0737,
+      "profit_factor": 1.1001,
+      "max_dd_r": 17.4743,
+      "name": "B3_F4_DISP_065_3R",
+      "signals": 276,
+      "early_2020_2023": {
+        "trades": 190,
+        "wins": 48,
+        "losses": 142,
+        "win_rate": 0.2526,
+        "total_r": 0.7054,
+        "mean_r": 0.0037,
+        "profit_factor": 1.0049,
+        "max_dd_r": 17.4743
+      },
+      "late_2024_2025": {
+        "trades": 84,
+        "wins": 26,
+        "losses": 58,
+        "win_rate": 0.3095,
+        "total_r": 19.4934,
+        "mean_r": 0.2321,
+        "profit_factor": 1.3332,
+        "max_dd_r": 9.1193
+      },
+      "buy": {
+        "trades": 152,
+        "win_rate": 0.3026,
+        "total_r": 31.0876,
+        "mean_r": 0.2045,
+        "profit_factor": 1.2908,
+        "max_dd_r": 17.145
+      },
+      "sell": {
+        "trades": 122,
+        "win_rate": 0.2295,
+        "total_r": -10.8888,
+        "mean_r": -0.0893,
+        "profit_factor": 0.8852,
+        "max_dd_r": 13.1891
+      },
+      "by_year": {
+        "2020": -13.28,
+        "2021": 14.68,
+        "2022": -3.34,
+        "2023": 2.64,
+        "2024": -4.22,
+        "2025": 23.72
+      },
+      "pos_years": 3
+    },
+    {
+      "trades": 242,
+      "wins": 65,
+      "losses": 177,
+      "win_rate": 0.2686,
+      "total_r": 16.3603,
+      "mean_r": 0.0676,
+      "profit_factor": 1.0916,
+      "max_dd_r": 23.6247,
+      "name": "B4_F4_FADLI_S2_3R",
+      "signals": 244,
+      "early_2020_2023": {
+        "trades": 173,
+        "wins": 42,
+        "losses": 131,
+        "win_rate": 0.2428,
+        "total_r": -6.2043,
+        "mean_r": -0.0359,
+        "profit_factor": 0.9531,
+        "max_dd_r": 23.6247
+      },
+      "late_2024_2025": {
+        "trades": 69,
+        "wins": 23,
+        "losses": 46,
+        "win_rate": 0.3333,
+        "total_r": 22.5645,
+        "mean_r": 0.327,
+        "profit_factor": 1.4859,
+        "max_dd_r": 6.0368
+      },
+      "buy": {
+        "trades": 125,
+        "win_rate": 0.312,
+        "total_r": 30.2328,
+        "mean_r": 0.2419,
+        "profit_factor": 1.3484,
+        "max_dd_r": 15.1701
+      },
+      "sell": {
+        "trades": 117,
+        "win_rate": 0.2222,
+        "total_r": -13.8725,
+        "mean_r": -0.1186,
+        "profit_factor": 0.849,
+        "max_dd_r": 15.862
+      },
+      "by_year": {
+        "2020": -3.23,
+        "2021": 8.75,
+        "2022": -6.3,
+        "2023": -5.42,
+        "2024": 6.83,
+        "2025": 15.73
+      },
+      "pos_years": 3
+    },
+    {
+      "trades": 257,
+      "wins": 67,
+      "losses": 190,
+      "win_rate": 0.2607,
+      "total_r": 9.2143,
+      "mean_r": 0.0359,
+      "profit_factor": 1.048,
+      "max_dd_r": 28.0941,
+      "name": "B5_F4_H4EMA_SELL_3R",
+      "signals": 259,
+      "early_2020_2023": {
+        "trades": 185,
+        "wins": 44,
+        "losses": 141,
+        "win_rate": 0.2378,
+        "total_r": -10.3064,
+        "mean_r": -0.0557,
+        "profit_factor": 0.9276,
+        "max_dd_r": 28.0941
+      },
+      "late_2024_2025": {
+        "trades": 72,
+        "wins": 23,
+        "losses": 49,
+        "win_rate": 0.3194,
+        "total_r": 19.5207,
+        "mean_r": 0.2711,
+        "profit_factor": 1.3945,
+        "max_dd_r": 9.0797
+      },
+      "buy": {
+        "trades": 177,
+        "win_rate": 0.2938,
+        "total_r": 29.9254,
+        "mean_r": 0.1691,
+        "profit_factor": 1.2374,
+        "max_dd_r": 20.7079
+      },
+      "sell": {
+        "trades": 80,
+        "win_rate": 0.1875,
+        "total_r": -20.7112,
+        "mean_r": -0.2589,
+        "profit_factor": 0.6848,
+        "max_dd_r": 20.7112
+      },
+      "by_year": {
+        "2020": -10.26,
+        "2021": 5.66,
+        "2022": -8.37,
+        "2023": 2.66,
+        "2024": 0.79,
+        "2025": 18.73
+      },
+      "pos_years": 4
+    },
+    {
+      "trades": 213,
+      "wins": 55,
+      "losses": 158,
+      "win_rate": 0.2582,
+      "total_r": 5.4429,
+      "mean_r": 0.0256,
+      "profit_factor": 1.0341,
+      "max_dd_r": 33.9403,
+      "name": "B5_F4_H4EMA_BOTH_3R",
+      "signals": 215,
+      "early_2020_2023": {
+        "trades": 152,
+        "wins": 34,
+        "losses": 118,
+        "win_rate": 0.2237,
+        "total_r": -17.1342,
+        "mean_r": -0.1127,
+        "profit_factor": 0.8562,
+        "max_dd_r": 33.9403
+      },
+      "late_2024_2025": {
+        "trades": 61,
+        "wins": 21,
+        "losses": 40,
+        "win_rate": 0.3443,
+        "total_r": 22.5771,
+        "mean_r": 0.3701,
+        "profit_factor": 1.5585,
+        "max_dd_r": 8.0735
+      },
+      "buy": {
+        "trades": 129,
+        "win_rate": 0.3101,
+        "total_r": 30.1798,
+        "mean_r": 0.234,
+        "profit_factor": 1.336,
+        "max_dd_r": 21.5124
+      },
+      "sell": {
+        "trades": 84,
+        "win_rate": 0.1786,
+        "total_r": -24.7369,
+        "mean_r": -0.2945,
+        "profit_factor": 0.6453,
+        "max_dd_r": 24.7369
+      },
+      "by_year": {
+        "2020": -7.23,
+        "2021": -5.29,
+        "2022": -8.3,
+        "2023": 3.69,
+        "2024": 5.83,
+        "2025": 16.75
+      },
+      "pos_years": 3
+    },
+    {
+      "trades": 254,
+      "wins": 65,
+      "losses": 189,
+      "win_rate": 0.2559,
+      "total_r": 4.0744,
+      "mean_r": 0.016,
+      "profit_factor": 1.0213,
+      "max_dd_r": 30.0734,
+      "name": "B5_F1_H4EMA_BOTH_3R",
+      "signals": 257,
+      "early_2020_2023": {
+        "trades": 180,
+        "wins": 40,
+        "losses": 140,
+        "win_rate": 0.2222,
+        "total_r": -21.4182,
+        "mean_r": -0.119,
+        "profit_factor": 0.8485,
+        "max_dd_r": 30.0734
+      },
+      "late_2024_2025": {
+        "trades": 74,
+        "wins": 25,
+        "losses": 49,
+        "win_rate": 0.3378,
+        "total_r": 25.4926,
+        "mean_r": 0.3445,
+        "profit_factor": 1.5149,
+        "max_dd_r": 10.0833
+      },
+      "buy": {
+        "trades": 150,
+        "win_rate": 0.2867,
+        "total_r": 21.0022,
+        "mean_r": 0.14,
+        "profit_factor": 1.1945,
+        "max_dd_r": 25.6391
+      },
+      "sell": {
+        "trades": 104,
+        "win_rate": 0.2115,
+        "total_r": -16.9278,
+        "mean_r": -0.1628,
+        "profit_factor": 0.7959,
+        "max_dd_r": 17.5364
+      },
+      "by_year": {
+        "2020": -12.35,
+        "2021": -5.33,
+        "2022": -5.36,
+        "2023": 1.61,
+        "2024": 7.77,
+        "2025": 17.72
+      },
+      "pos_years": 3
+    },
+    {
+      "trades": 217,
+      "wins": 55,
+      "losses": 162,
+      "win_rate": 0.2535,
+      "total_r": 1.5458,
+      "mean_r": 0.0071,
+      "profit_factor": 1.0095,
+      "max_dd_r": 32.6669,
+      "name": "B4_F4_FADLI_S2_DISP",
+      "signals": 220,
+      "early_2020_2023": {
+        "trades": 151,
+        "wins": 35,
+        "losses": 116,
+        "win_rate": 0.2318,
+        "total_r": -12.0297,
+        "mean_r": -0.0797,
+        "profit_factor": 0.8972,
+        "max_dd_r": 29.56
+      },
+      "late_2024_2025": {
+        "trades": 66,
+        "wins": 20,
+        "losses": 46,
+        "win_rate": 0.303,
+        "total_r": 13.5754,
+        "mean_r": 0.2057,
+        "profit_factor": 1.2924,
+        "max_dd_r": 6.0891
+      },
+      "buy": {
+        "trades": 110,
+        "win_rate": 0.3091,
+        "total_r": 25.3317,
+        "mean_r": 0.2303,
+        "profit_factor": 1.3304,
+        "max_dd_r": 17.1312
+      },
+      "sell": {
+        "trades": 107,
+        "win_rate": 0.1963,
+        "total_r": -23.7859,
+        "mean_r": -0.2223,
+        "profit_factor": 0.7259,
+        "max_dd_r": 25.7754
+      },
+      "by_year": {
+        "2020": -3.18,
+        "2021": 9.79,
+        "2022": -9.27,
+        "2023": -9.37,
+        "2024": 0.84,
+        "2025": 12.74
+      },
+      "pos_years": 3
+    },
+    {
+      "trades": 168,
+      "wins": 42,
+      "losses": 126,
+      "win_rate": 0.25,
+      "total_r": -1.2428,
+      "mean_r": -0.0074,
+      "profit_factor": 0.9902,
+      "max_dd_r": 34.8287,
+      "name": "B7_F4_S2_H4EMA_3R",
+      "signals": 170,
+      "early_2020_2023": {
+        "trades": 120,
+        "wins": 25,
+        "losses": 95,
+        "win_rate": 0.2083,
+        "total_r": -20.8798,
+        "mean_r": -0.174,
+        "profit_factor": 0.7822,
+        "max_dd_r": 32.7772
+      },
+      "late_2024_2025": {
+        "trades": 48,
+        "wins": 17,
+        "losses": 31,
+        "win_rate": 0.3542,
+        "total_r": 19.6369,
+        "mean_r": 0.4091,
+        "profit_factor": 1.6261,
+        "max_dd_r": 5.0423
+      },
+      "buy": {
+        "trades": 96,
+        "win_rate": 0.3333,
+        "total_r": 31.3797,
+        "mean_r": 0.3269,
+        "profit_factor": 1.4856,
+        "max_dd_r": 15.3243
+      },
+      "sell": {
+        "trades": 72,
+        "win_rate": 0.1389,
+        "total_r": -32.6225,
+        "mean_r": -0.4531,
+        "profit_factor": 0.4791,
+        "max_dd_r": 32.6225
+      },
+      "by_year": {
+        "2020": -0.17,
+        "2021": -2.17,
+        "2022": -9.24,
+        "2023": -9.31,
+        "2024": 8.88,
+        "2025": 10.76
+      },
+      "pos_years": 2
+    },
+    {
+      "trades": 285,
+      "wins": 94,
+      "losses": 191,
+      "win_rate": 0.3298,
+      "total_r": -4.7306,
+      "mean_r": -0.0166,
+      "profit_factor": 0.9755,
+      "max_dd_r": 19.7925,
+      "name": "B7_F4_TTL12_DISP_2R",
+      "signals": 286,
+      "early_2020_2023": {
+        "trades": 198,
+        "wins": 66,
+        "losses": 132,
+        "win_rate": 0.3333,
+        "total_r": -1.2167,
+        "mean_r": -0.0061,
+        "profit_factor": 0.9909,
+        "max_dd_r": 16.327
+      },
+      "late_2024_2025": {
+        "trades": 87,
+        "wins": 28,
+        "losses": 59,
+        "win_rate": 0.3218,
+        "total_r": -3.5138,
+        "mean_r": -0.0404,
+        "profit_factor": 0.941,
+        "max_dd_r": 13.1748
+      },
+      "buy": {
+        "trades": 157,
+        "win_rate": 0.3503,
+        "total_r": 7.1187,
+        "mean_r": 0.0453,
+        "profit_factor": 1.0692,
+        "max_dd_r": 14.1416
+      },
+      "sell": {
+        "trades": 128,
+        "win_rate": 0.3047,
+        "total_r": -11.8493,
+        "mean_r": -0.0926,
+        "profit_factor": 0.8681,
+        "max_dd_r": 17.2067
+      },
+      "by_year": {
+        "2020": -11.25,
+        "2021": 9.7,
+        "2022": 0.67,
+        "2023": -0.33,
+        "2024": -10.23,
+        "2025": 6.71
+      },
+      "pos_years": 3
+    },
+    {
+      "trades": 286,
+      "wins": 94,
+      "losses": 192,
+      "win_rate": 0.3287,
+      "total_r": -5.7448,
+      "mean_r": -0.0201,
+      "profit_factor": 0.9703,
+      "max_dd_r": 19.7925,
+      "name": "B6_F4_DISP_065_2R",
+      "signals": 287,
+      "early_2020_2023": {
+        "trades": 199,
+        "wins": 66,
+        "losses": 133,
+        "win_rate": 0.3317,
+        "total_r": -2.2309,
+        "mean_r": -0.0112,
+        "profit_factor": 0.9834,
+        "max_dd_r": 16.327
+      },
+      "late_2024_2025": {
+        "trades": 87,
+        "wins": 28,
+        "losses": 59,
+        "win_rate": 0.3218,
+        "total_r": -3.5138,
+        "mean_r": -0.0404,
+        "profit_factor": 0.941,
+        "max_dd_r": 13.1748
+      },
+      "buy": {
+        "trades": 158,
+        "win_rate": 0.3481,
+        "total_r": 6.1045,
+        "mean_r": 0.0386,
+        "profit_factor": 1.0588,
+        "max_dd_r": 14.5407
+      },
+      "sell": {
+        "trades": 128,
+        "win_rate": 0.3047,
+        "total_r": -11.8493,
+        "mean_r": -0.0926,
+        "profit_factor": 0.8681,
+        "max_dd_r": 17.2067
+      },
+      "by_year": {
+        "2020": -11.25,
+        "2021": 8.68,
+        "2022": 0.67,
+        "2023": -0.33,
+        "2024": -10.23,
+        "2025": 6.71
+      },
+      "pos_years": 3
+    },
+    {
+      "trades": 317,
+      "wins": 103,
+      "losses": 214,
+      "win_rate": 0.3249,
+      "total_r": -9.9817,
+      "mean_r": -0.0315,
+      "profit_factor": 0.9538,
+      "max_dd_r": 20.9026,
+      "name": "B6_F4_24_2R",
+      "signals": 318,
+      "early_2020_2023": {
+        "trades": 223,
+        "wins": 73,
+        "losses": 150,
+        "win_rate": 0.3274,
+        "total_r": -5.4357,
+        "mean_r": -0.0244,
+        "profit_factor": 0.9641,
+        "max_dd_r": 16.591
+      },
+      "late_2024_2025": {
+        "trades": 94,
+        "wins": 30,
+        "losses": 64,
+        "win_rate": 0.3191,
+        "total_r": -4.5461,
+        "mean_r": -0.0484,
+        "profit_factor": 0.9296,
+        "max_dd_r": 11.1797
+      },
+      "buy": {
+        "trades": 176,
+        "win_rate": 0.3523,
+        "total_r": 8.9937,
+        "mean_r": 0.0511,
+        "profit_factor": 1.0782,
+        "max_dd_r": 14.2006
+      },
+      "sell": {
+        "trades": 141,
+        "win_rate": 0.2908,
+        "total_r": -18.9755,
+        "mean_r": -0.1346,
+        "profit_factor": 0.8121,
+        "max_dd_r": 20.392
+      },
+      "by_year": {
+        "2020": -13.3,
+        "2021": 10.64,
+        "2022": -0.37,
+        "2023": -2.4,
+        "2024": -10.24,
+        "2025": 5.7
+      },
+      "pos_years": 2
+    },
+    {
+      "trades": 225,
+      "wins": 54,
+      "losses": 171,
+      "win_rate": 0.24,
+      "total_r": -10.4836,
+      "mean_r": -0.0466,
+      "profit_factor": 0.9392,
+      "max_dd_r": 35.1682,
+      "name": "B3_F4_C5_065_3R",
+      "signals": 228,
+      "early_2020_2023": {
+        "trades": 156,
+        "wins": 36,
+        "losses": 120,
+        "win_rate": 0.2308,
+        "total_r": -13.0329,
+        "mean_r": -0.0835,
+        "profit_factor": 0.8923,
+        "max_dd_r": 23.8425
+      },
+      "late_2024_2025": {
+        "trades": 69,
+        "wins": 18,
+        "losses": 51,
+        "win_rate": 0.2609,
+        "total_r": 2.5493,
+        "mean_r": 0.0369,
+        "profit_factor": 1.0495,
+        "max_dd_r": 17.2083
+      },
+      "buy": {
+        "trades": 124,
+        "win_rate": 0.2823,
+        "total_r": 15.2267,
+        "mean_r": 0.1228,
+        "profit_factor": 1.1696,
+        "max_dd_r": 21.4549
+      },
+      "sell": {
+        "trades": 101,
+        "win_rate": 0.1881,
+        "total_r": -25.7104,
+        "mean_r": -0.2546,
+        "profit_factor": 0.6892,
+        "max_dd_r": 27.6997
+      },
+      "by_year": {
+        "2020": -10.22,
+        "2021": 5.73,
+        "2022": -7.28,
+        "2023": -1.27,
+        "2024": -16.19,
+        "2025": 18.74
+      },
+      "pos_years": 2
+    },
+    {
+      "trades": 217,
+      "wins": 67,
+      "losses": 150,
+      "win_rate": 0.3088,
+      "total_r": -17.4946,
+      "mean_r": -0.0806,
+      "profit_factor": 0.8845,
+      "max_dd_r": 30.1876,
+      "name": "B6_F4_H4EMA_BOTH_2R",
+      "signals": 218,
+      "early_2020_2023": {
+        "trades": 156,
+        "wins": 46,
+        "losses": 110,
+        "win_rate": 0.2949,
+        "total_r": -19.0717,
+        "mean_r": -0.1223,
+        "profit_factor": 0.8283,
+        "max_dd_r": 27.8592
+      },
+      "late_2024_2025": {
+        "trades": 61,
+        "wins": 21,
+        "losses": 40,
+        "win_rate": 0.3443,
+        "total_r": 1.5771,
+        "mean_r": 0.0259,
+        "profit_factor": 1.039,
+        "max_dd_r": 9.0735
+      },
+      "buy": {
+        "trades": 133,
+        "win_rate": 0.3534,
+        "total_r": 7.2017,
+        "mean_r": 0.0541,
+        "profit_factor": 1.083,
+        "max_dd_r": 19.4905
+      },
+      "sell": {
+        "trades": 84,
+        "win_rate": 0.2381,
+        "total_r": -24.6963,
+        "mean_r": -0.294,
+        "profit_factor": 0.6183,
+        "max_dd_r": 24.6963
+      },
+      "by_year": {
+        "2020": -12.22,
+        "2021": -4.28,
+        "2022": -2.29,
+        "2023": -0.28,
+        "2024": -4.17,
+        "2025": 5.75
+      },
+      "pos_years": 1
+    },
+    {
+      "trades": 455,
+      "wins": 106,
+      "losses": 349,
+      "win_rate": 0.233,
+      "total_r": -37.4669,
+      "mean_r": -0.0823,
+      "profit_factor": 0.8946,
+      "max_dd_r": 86.4608,
+      "name": "PLACEBO_F4_BUY_3R",
+      "signals": 457,
+      "early_2020_2023": {
+        "trades": 329,
+        "wins": 66,
+        "losses": 263,
+        "win_rate": 0.2006,
+        "total_r": -70.1893,
+        "mean_r": -0.2133,
+        "profit_factor": 0.7383,
+        "max_dd_r": 76.1049
+      },
+      "late_2024_2025": {
+        "trades": 126,
+        "wins": 40,
+        "losses": 86,
+        "win_rate": 0.3175,
+        "total_r": 32.7223,
+        "mean_r": 0.2597,
+        "profit_factor": 1.3749,
+        "max_dd_r": 11.3018
+      },
+      "buy": {
+        "trades": 455,
+        "win_rate": 0.233,
+        "total_r": -37.4669,
+        "mean_r": -0.0823,
+        "profit_factor": 0.8946,
+        "max_dd_r": 86.4608
+      },
+      "sell": {
+        "trades": 0,
+        "win_rate": 0.0,
+        "total_r": 0.0,
+        "mean_r": 0.0,
+        "profit_factor": 0.0,
+        "max_dd_r": 0.0
+      },
+      "by_year": {
+        "2020": -17.98,
+        "2021": -6.64,
+        "2022": -20.32,
+        "2023": -25.25,
+        "2024": 3.08,
+        "2025": 29.64
+      },
+      "pos_years": 2
+    },
+    {
+      "trades": 460,
+      "wins": 89,
+      "losses": 371,
+      "win_rate": 0.1935,
+      "total_r": -111.775,
+      "mean_r": -0.243,
+      "profit_factor": 0.7049,
+      "max_dd_r": 126.6867,
+      "name": "PLACEBO_F4_COIN_3R",
+      "signals": 461,
+      "early_2020_2023": {
+        "trades": 336,
+        "wins": 58,
+        "losses": 278,
+        "win_rate": 0.1726,
+        "total_r": -110.2865,
+        "mean_r": -0.3282,
+        "profit_factor": 0.6121,
+        "max_dd_r": 113.2865
+      },
+      "late_2024_2025": {
+        "trades": 124,
+        "wins": 31,
+        "losses": 93,
+        "win_rate": 0.25,
+        "total_r": -1.4885,
+        "mean_r": -0.012,
+        "profit_factor": 0.9842,
+        "max_dd_r": 20.6171
+      },
+      "buy": {
+        "trades": 229,
+        "win_rate": 0.214,
+        "total_r": -36.2162,
+        "mean_r": -0.1581,
+        "profit_factor": 0.8023,
+        "max_dd_r": 70.7648
+      },
+      "sell": {
+        "trades": 231,
+        "win_rate": 0.1732,
+        "total_r": -75.5588,
+        "mean_r": -0.3271,
+        "profit_factor": 0.6136,
+        "max_dd_r": 75.5588
+      },
+      "by_year": {
+        "2020": -27.43,
+        "2021": -17.84,
+        "2022": -27.52,
+        "2023": -37.5,
+        "2024": -10.04,
+        "2025": 8.55
+      },
+      "pos_years": 1
+    },
+    {
+      "trades": 489,
+      "wins": 87,
+      "losses": 402,
+      "win_rate": 0.1779,
+      "total_r": -150.6563,
+      "mean_r": -0.3081,
+      "profit_factor": 0.634,
+      "max_dd_r": 150.6563,
+      "name": "PLACEBO_F4_SELL_3R",
+      "signals": 491,
+      "early_2020_2023": {
+        "trades": 357,
+        "wins": 66,
+        "losses": 291,
+        "win_rate": 0.1849,
+        "total_r": -100.8732,
+        "mean_r": -0.2826,
+        "profit_factor": 0.6625,
+        "max_dd_r": 108.4795
+      },
+      "late_2024_2025": {
+        "trades": 132,
+        "wins": 21,
+        "losses": 111,
+        "win_rate": 0.1591,
+        "total_r": -49.7831,
+        "mean_r": -0.3771,
+        "profit_factor": 0.5586,
+        "max_dd_r": 49.7831
+      },
+      "buy": {
+        "trades": 0,
+        "win_rate": 0.0,
+        "total_r": 0.0,
+        "mean_r": 0.0,
+        "profit_factor": 0.0,
+        "max_dd_r": 0.0
+      },
+      "sell": {
+        "trades": 489,
+        "win_rate": 0.1779,
+        "total_r": -150.6563,
+        "mean_r": -0.3081,
+        "profit_factor": 0.634,
+        "max_dd_r": 150.6563
+      },
+      "by_year": {
+        "2020": -31.82,
+        "2021": -31.5,
+        "2022": -25.6,
+        "2023": -11.95,
+        "2024": -36.16,
+        "2025": -13.62
+      },
+      "pos_years": 0
+    }
+  ]
+}
